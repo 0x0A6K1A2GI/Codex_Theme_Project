@@ -1650,9 +1650,10 @@ input {
   box-shadow: var(--cp-sheet-shadow);
 }
 
-/* Focus rings (quiet terracotta halo; excludes rich composer inputs, sliders,
- * and scrollable transcript regions where a sharp rectangle looks harsh) */
-:is(button, a, input, select, [tabindex]):not([data-codex-composer="true"]):not(.ProseMirror):not([type="range"]):not([role="slider"]):not([role="region"]):not(.thread-scroll-container):focus-visible {
+/* Focus rings (zero-specificity fallback via :where() so component-specific
+ * outline: none rules on tool slips, turn disclosures, sliders & scroll regions
+ * always win instead of being clobbered by global specificity) */
+:where(button, a, input, select, [tabindex]):not(:where([data-codex-composer="true"], .ProseMirror, [type="range"], [role="slider"], [role="region"], .thread-scroll-container)):focus-visible {
   outline: 1.5px solid var(--cp-accent);
   outline-offset: 2px;
 }
