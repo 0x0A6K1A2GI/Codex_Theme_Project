@@ -15,14 +15,37 @@
 | 路径 | 用途 |
 | --- | --- |
 | `themes/warm-paper.css` | 温暖纸质感主题（双模式：暖宣纸 Light / 烛光墨纸 Dark） |
+| `themes/warm-paper.js` | `warm-paper` 单行顶栏配套脚本（隐藏菜单栏并挂载 `≡` 折叠按钮） |
 | `themes/monolith-minimal.css` | 现代极简主义主题（双模式 + 高对比度 + 4 款强调色） |
+| `install.sh` / `uninstall.sh` | 用户级无 root 持久化安装 / 卸载脚本（基于 Btrfs reflink CoW） |
+| `scripts/patch_app.py` | 修补用户副本的 `app.asar`（注入 `early-bootstrap.js` 钩子并清除对应字节码缓存） |
 | `scripts/inject_theme.py` | 零依赖 Python CDP 热注入 / 监听重载 / 一键还原脚本 |
 | `scripts/scan_tokens.py` | ASAR Token 扫描器（升级后 `--diff` 对比差异） |
 | `preview/index.html` | 离线交互式预览工作台（支持「暖纸 / 静界」与模式切换） |
 | `data/` | 扫描产出的 5 份结构化 JSON 数据集 |
 | `THEME_SPEC.md` | 完整 Token 分层与主题编写规范 |
 
-## 快速使用
+## 持久化安装 / 卸载（推荐）
+
+参照 `claude-desktop` 的用户级修补方案，**完全不修改 `/usr/lib/chatgpt`**，无需 `sudo`，也不影响 `pacman` 升级：
+
+```bash
+# 安装（首次约 0.5s，Btrfs CoW 几乎不额外占空间）
+./install.sh
+
+# 卸载（自动清理副本、配置、启动器并恢复 .desktop 备份）
+./uninstall.sh
+```
+
+安装内容：
+- 修补副本：`~/.local/opt/chatgpt-warm-paper/chatgpt`（仅 `resources/app.asar` 与系统原版不同）
+- 实时主题配置：`~/.config/chatgpt-warm-paper/warm-paper.{css,js}`（改完 CSS/JS 重跑 `./install.sh` 秒级同步）
+- 启动器：`~/.local/bin/chatgpt`（沿用 `codex-launcher` 读取 `~/.config/chatgpt-flags.conf`；临时绕过可用 `CHATGPT_NO_THEME=1 chatgpt`）
+- 桌面入口：自动更新 `~/.local/share/applications/chatgpt.desktop` 的 `Exec`（原文件备份为 `.pre-warm-paper.bak`）
+
+系统包更新 `chatgpt-desktop` 或修改 `scripts/patch_app.py` 后，重新执行 `./install.sh` 即可按新的 SHA256 自动重建修补副本。
+
+## 调试与热注入
 
 ```bash
 # 1) 启动并实时注入「暖纸」主题（保留 ~/.config/chatgpt-flags.conf）
