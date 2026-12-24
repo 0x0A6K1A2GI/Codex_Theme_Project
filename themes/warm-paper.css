@@ -1016,6 +1016,32 @@ kbd {
   box-sizing: border-box;
 }
 
+/* Fix Codex's native expand snap: Framer Motion locks its height animation
+ * target to the initial placeholder scrollHeight (~185px) before the real
+ * shell output mounts ~4ms later (~292px), then snaps to height: auto.
+ * CSS Animations outrank non-!important inline styles, so interpolate-size:
+ * allow-keywords lets the expanding panel smoothly track its live auto height
+ * (skipping .disclosure-fA_nMK image galleries, which use grid-template-rows). */
+@keyframes cp-slip-expand {
+  from {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  to {
+    height: auto;
+    opacity: 1;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) .group\/activity-header:has(> button[aria-expanded="true"]) + div:not(.disclosure-fA_nMK) {
+    interpolate-size: allow-keywords;
+    animation: cp-slip-expand var(--cp-dur-enter) var(--cp-ease-out) forwards;
+  }
+}
+
 /* Keep collapsed mounted disclosure nodes completely invisible (no 2px seam) */
 .group\/activity-header:has(> button[aria-expanded="false"]) + .disclosure-fA_nMK {
   border: 0 !important;
@@ -1189,6 +1215,9 @@ kbd {
   .group\/activity-header,
   .steps-SF26rj .group\/activity-header::before {
     transition: none !important;
+  }
+  .group\/activity-header:has(> button[aria-expanded="true"]) + div:not(.disclosure-fA_nMK) {
+    animation: none !important;
   }
 }
 
