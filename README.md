@@ -67,3 +67,7 @@ python3 scripts/inject_theme.py --reset
 ```bash
 python3 scripts/scan_tokens.py --out-dir data-next --diff data/tokens.json
 ```
+
+## License
+
+本仓库内容采用 GNU General Public License v3.0 only（GPL-3.0-only）授权，详见 [LICENSE](LICENSE)。
