@@ -1,0 +1,916 @@
+/* ============================================================================
+ * CLAUDE · 暖纸 (Warm Paper) for ChatGPT Desktop (Owl/Electron)
+ * Adapted from: /home/akagisan/AAAmySpace/Project/Original/Theme_Project/claude-desktop
+ * Target: chatgpt-desktop 26.1215.41732 (Tailwind v4.3.3, Chromium 159)
+ *
+ * Scope:
+ *   Colors, surfaces, three-layer pure-alpha paper texture, borders, shadows,
+ *   terracotta accent details, markdown flourishes, and calm paper-settle motion
+ *   ONLY. Zero font-family, font-size, font-weight, font-style or letter-spacing
+ *   declarations — typography stays completely native to ChatGPT Desktop and
+ *   your fontconfig / config.toml setup (e.g., LXGW WenKai Screen).
+ *
+ * Cascade Strategy:
+ *   Intentionally UNLAYERED so it cleanly overrides @layer properties, theme,
+ *   base, components, utilities, AND runtime <style data-codex-app-themes>.
+ * ============================================================================ */
+
+/* --------------------------------------------------------------------------
+ * 0. Shared ramps, timings & pure-alpha paper texture assets
+ * -------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme],
+:root[data-appearance-preset],
+.dashboard-data-root {
+  /* Motion: calm paper-settle timings */
+  --cp-dur-micro: 130ms;
+  --cp-dur-lift: 150ms;
+  --cp-dur-enter: 220ms;
+  --cp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cp-ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Terracotta accent ramp */
+  --cp-terracotta-50: #fbf1ea;
+  --cp-terracotta-100: #f7e4d9;
+  --cp-terracotta-250: #e8a184;
+  --cp-terracotta-300: #d97757;
+  --cp-terracotta-400: #ce6b4b;
+  --cp-terracotta-450: #c4653f;
+  --cp-terracotta-600: #b85534;
+  --cp-terracotta-700: #a64b2a;
+  --cp-terracotta-800: #8e3f24;
+  --cp-terracotta-850: #7d3720;
+
+  /* Supporting warm brick, sage, amber, heather roles */
+  --cp-danger-light: #b04c34;
+  --cp-danger-dark: #e08770;
+  --cp-success-light: #4e6e46;
+  --cp-success-dark: #a9c4a3;
+  --cp-warning-light: #946717;
+  --cp-warning-dark: #d9b86c;
+  --cp-skill-light: #755f96;
+  --cp-skill-dark: #d0a9d8;
+
+  /* Warm-neutral fixed gray ramp */
+  --gray-fixed-0: #fffcf5;
+  --gray-fixed-25: #fcf9f2;
+  --gray-fixed-50: #f9f5ec;
+  --gray-fixed-75: #f2eee4;
+  --gray-fixed-100: #ede7da;
+  --gray-fixed-150: #e4dccd;
+  --gray-fixed-200: #d1c8b6;
+  --gray-fixed-300: #b3a893;
+  --gray-fixed-400: #958974;
+  --gray-fixed-500: #6c6454;
+  --gray-fixed-600: #524c40;
+  --gray-fixed-700: #3d3a34;
+  --gray-fixed-750: #35312b;
+  --gray-fixed-800: #2c2824;
+  --gray-fixed-850: #26221e;
+  --gray-fixed-900: #1e1b18;
+  --gray-fixed-950: #181512;
+  --gray-fixed-1000: #12100d;
+
+  /* Default warm paper texture assets (light; dark overrides below) */
+  --cp-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --cp-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.208%200%200%200%200.112'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --cp-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.204%200%200%200%200.1105'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+  --cp-grain-opacity: 0.14;
+}
+
+/* --------------------------------------------------------------------------
+ * 1. Light palette — warm paper, terracotta ink
+ * -------------------------------------------------------------------------- */
+
+:root,
+:root:not([data-theme]),
+:root[data-theme=""],
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --cp-surface-0: #faf7f0;
+  --cp-surface-1: #fffcf5;
+  --cp-surface-sidebar: #f2eee4;
+  --cp-surface-popover: #fffcf5;
+  --cp-card: #fffcf5;
+  --cp-composer-bg: #fffefa;
+
+  --cp-ink: #171512;
+  --cp-ink-2: #45413a;
+  --cp-ink-3: #69645a;
+  --cp-ink-placeholder: #8a8478;
+
+  --cp-border: #e4ded1;
+  --cp-border-strong: #d3ccbc;
+  --cp-border-stronger: #bfb6a3;
+  --cp-hover: rgba(23, 21, 18, 0.045);
+  --cp-active: rgba(23, 21, 18, 0.08);
+  --cp-selected: rgba(184, 85, 52, 0.11);
+  --cp-scrim: rgba(23, 21, 18, 0.42);
+
+  --cp-accent: #b85534;
+  --cp-accent-hover: #a64b2a;
+  --cp-accent-active: #8e3f24;
+  --cp-accent-ink: #a64b2a;
+  --cp-accent-soft: rgba(184, 85, 52, 0.10);
+  --cp-accent-line: rgba(184, 85, 52, 0.30);
+  --cp-on-accent: #fffbf5;
+
+  --cp-danger: var(--cp-danger-light);
+  --cp-success: var(--cp-success-light);
+  --cp-diff-add-ink: #385331;
+  --cp-diff-del-ink: #8f3722;
+  --cp-warning: var(--cp-warning-light);
+  --cp-skill: var(--cp-skill-light);
+  --cp-info: #4f6b82;
+
+  --cp-link: #a64b2a;
+  --cp-link-hover: #b85534;
+  --cp-link-underline: rgba(166, 75, 42, 0.35);
+  --cp-selection: rgba(184, 85, 52, 0.20);
+  --cp-quote-bg: rgba(184, 85, 52, 0.08);
+  --cp-code-bg: #f2eee4;
+  --cp-code-border: rgba(184, 85, 52, 0.16);
+  --cp-code-ink: #8e3f24;
+  --cp-mark: rgba(232, 183, 94, 0.40);
+  --cp-mark-ink: #2a1a08;
+  --cp-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
+
+  --cp-kbd-bg: #fffcf5;
+  --cp-kbd-ink: #3d3a34;
+  --cp-kbd-border: #d3ccbc;
+  --cp-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
+
+  --cp-scroll-thumb: rgba(120, 95, 60, 0.24);
+  --cp-scroll-thumb-hover: rgba(184, 85, 52, 0.72);
+
+  --cp-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+  --cp-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+
+  --cp-shadow-rgb: 74 52 30;
+  --cp-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.06);
+  --cp-popover-shadow: 0 8px 24px rgba(74, 52, 30, 0.14), 0 2px 6px rgba(74, 52, 30, 0.08);
+  --cp-sheet-shadow: 0 12px 36px rgba(74, 52, 30, 0.16), 0 2px 8px rgba(74, 52, 30, 0.08);
+  --cp-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+
+  --cp-bubble-frame-start: rgba(184, 85, 52, 0.48);
+  --cp-bubble-frame-end: rgba(184, 85, 52, 0.16);
+
+  --cp-table-head-rule: 2px solid rgba(184, 85, 52, 0.55);
+  --cp-table-border: rgba(120, 95, 60, 0.10);
+  --cp-table-hover: rgba(184, 85, 52, 0.055);
+  --cp-table-top-rule: 0px solid transparent;
+  --cp-table-bottom-rule: 0px solid transparent;
+  --cp-table-shadow: 0 1px 2px rgba(74, 52, 30, 0.06), 0 6px 14px -8px rgba(74, 52, 30, 0.22), inset 0 -1px 0 rgba(120, 95, 60, 0.18);
+
+  --cp-composer-shadow:
+    0 0 0 1px rgba(74, 52, 30, 0.065),
+    0 3px 10px -2px rgba(74, 52, 30, 0.11),
+    0 16px 34px -14px rgba(74, 52, 30, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 0 transparent;
+  --cp-composer-shadow-focus:
+    0 0 0 1px rgba(184, 85, 52, 0.28),
+    0 4px 14px -2px rgba(74, 52, 30, 0.13),
+    0 18px 36px -14px rgba(74, 52, 30, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 var(--cp-accent);
+
+  --cp-focus-halo: rgba(184, 85, 52, 0.16);
+  --cp-seg-track: rgba(184, 85, 52, 0.10);
+  --cp-seg-thumb: #fffcf5;
+
+  --cp-syn-keyword: #9e3d21;
+  --cp-syn-string: #3e5e38;
+  --cp-syn-number: #855a14;
+  --cp-syn-func: #3f5c73;
+  --cp-syn-type: #645082;
+  --cp-syn-comment: #69645a;
+  --cp-syn-attr: #7a5718;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Dark palette — candle-lit ink paper
+ * -------------------------------------------------------------------------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cp-surface-0: #1e1b18;
+  --cp-surface-1: #26221e;
+  --cp-surface-sidebar: #181512;
+  --cp-surface-popover: #2c2722;
+  --cp-card: #26221e;
+  --cp-composer-bg: #292521;
+
+  --cp-ink: #f4efe6;
+  --cp-ink-2: #d7d0c4;
+  --cp-ink-3: #a69e92;
+  --cp-ink-placeholder: #8a8276;
+
+  --cp-border: #38322b;
+  --cp-border-strong: #4d453b;
+  --cp-border-stronger: #5e5548;
+  --cp-hover: rgba(244, 239, 230, 0.055);
+  --cp-active: rgba(244, 239, 230, 0.10);
+  --cp-selected: rgba(217, 119, 87, 0.17);
+  --cp-scrim: rgba(0, 0, 0, 0.58);
+
+  --cp-accent: #d97757;
+  --cp-accent-hover: #e28b6d;
+  --cp-accent-active: #c4653f;
+  --cp-accent-ink: #e8a184;
+  --cp-accent-soft: rgba(217, 119, 87, 0.14);
+  --cp-accent-line: rgba(217, 119, 87, 0.38);
+  --cp-on-accent: #1e1b18;
+
+  --cp-danger: var(--cp-danger-dark);
+  --cp-success: var(--cp-success-dark);
+  --cp-diff-add-ink: #b8d2b2;
+  --cp-diff-del-ink: #eda08c;
+  --cp-warning: var(--cp-warning-dark);
+  --cp-skill: var(--cp-skill-dark);
+  --cp-info: #96b4c8;
+
+  --cp-link: #e8a184;
+  --cp-link-hover: #f2b59c;
+  --cp-link-underline: rgba(217, 119, 87, 0.40);
+  --cp-selection: rgba(217, 119, 87, 0.27);
+  --cp-quote-bg: rgba(217, 119, 87, 0.11);
+  --cp-code-bg: #181512;
+  --cp-code-border: rgba(217, 119, 87, 0.20);
+  --cp-code-ink: #e6a48b;
+  --cp-mark: rgba(217, 184, 108, 0.28);
+  --cp-mark-ink: #f7ebd9;
+  --cp-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
+
+  --cp-kbd-bg: #2a2622;
+  --cp-kbd-ink: #d7d0c4;
+  --cp-kbd-border: #4d453b;
+  --cp-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.30);
+
+  --cp-scroll-thumb: rgba(244, 239, 230, 0.16);
+  --cp-scroll-thumb-hover: rgba(217, 119, 87, 0.72);
+
+  --cp-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+  --cp-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+
+  --cp-shadow-rgb: 0 0 0;
+  --cp-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --cp-popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.30);
+  --cp-sheet-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --cp-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --cp-bubble-frame-start: rgba(217, 119, 87, 0.55);
+  --cp-bubble-frame-end: rgba(217, 119, 87, 0.20);
+
+  --cp-table-head-rule: 2px solid rgba(217, 119, 87, 0.55);
+  --cp-table-border: rgba(244, 239, 230, 0.085);
+  --cp-table-hover: rgba(217, 119, 87, 0.075);
+  --cp-table-top-rule: 1.5px solid rgba(244, 239, 230, 0.26);
+  --cp-table-bottom-rule: 1px solid rgba(244, 239, 230, 0.18);
+  --cp-table-shadow: 0 1px 1px rgba(0, 0, 0, 0.30), 0 3px 9px -4px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  --cp-composer-shadow:
+    0 0 0 1px rgba(244, 239, 230, 0.075),
+    0 4px 12px -2px rgba(0, 0, 0, 0.48),
+    0 18px 36px -14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 transparent;
+  --cp-composer-shadow-focus:
+    0 0 0 1px rgba(217, 119, 87, 0.34),
+    0 5px 16px -2px rgba(0, 0, 0, 0.52),
+    0 20px 38px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -2px 0 var(--cp-accent);
+
+  --cp-focus-halo: rgba(217, 119, 87, 0.22);
+  --cp-seg-track: rgba(217, 119, 87, 0.14);
+  --cp-seg-thumb: #2e2924;
+
+  --cp-syn-keyword: #e8a184;
+  --cp-syn-string: #a9c4a3;
+  --cp-syn-number: #d9b86c;
+  --cp-syn-func: #96b4c8;
+  --cp-syn-type: #d0a9d8;
+  --cp-syn-comment: #9c9487;
+  --cp-syn-attr: #e3c57e;
+
+  --cp-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --cp-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.08%200%200%200%20-0.036'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --cp-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.0765%200%200%200%20-0.034'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+ * 3. ChatGPT Desktop Design Token Mapping (NO font overrides!)
+ * -------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme],
+:root[data-theme="light"],
+:root[data-theme="dark"],
+:root[data-appearance-preset],
+.dashboard-data-root {
+  /* L0 runtime base inputs */
+  --codex-base-accent: var(--cp-accent);
+  --codex-base-ink: var(--cp-ink);
+  --codex-base-surface: var(--cp-surface-0);
+
+  /* Surfaces & shell */
+  --color-surface: var(--cp-surface-0);
+  --color-surface-secondary: var(--cp-surface-sidebar);
+  --color-surface-tertiary: var(--cp-surface-sidebar);
+  --app-color-background-surface: var(--cp-surface-0);
+  --app-color-background-surface-under: var(--cp-surface-sidebar);
+  --app-color-background-elevated-primary: var(--cp-card);
+  --app-color-background-elevated-primary-opaque: var(--cp-surface-popover);
+  --app-color-background-elevated-secondary: var(--cp-hover);
+  --app-color-background-elevated-secondary-opaque: var(--cp-surface-sidebar);
+  --app-color-background-elevated-tertiary-opaque: var(--cp-code-bg);
+  --app-color-background-editor-opaque: var(--cp-code-bg);
+  --app-color-background-control: var(--cp-card);
+  --color-background-control-opaque: var(--cp-card);
+  --color-background-panel: var(--cp-surface-sidebar);
+  --color-background-callout-surface: var(--cp-card);
+  --app-color-background-application-menu: var(--cp-surface-popover);
+  --app-color-simple-scrim: var(--cp-scrim);
+
+  --app-shell-page-window-fill: var(--cp-surface-0);
+  --app-shell-sidebar-docked-background: var(--cp-surface-sidebar);
+  --app-shell-sidebar-divider: var(--cp-border);
+  --app-shell-panel-background: transparent;
+
+  /* Compatibility editor tokens */
+  --color-token-main-surface-primary: var(--cp-surface-0);
+  --color-token-side-bar-background: var(--cp-surface-sidebar);
+  --color-token-bg-primary: var(--cp-surface-0);
+  --color-token-bg-secondary: var(--cp-surface-sidebar);
+  --color-token-bg-tertiary: var(--cp-code-bg);
+  --color-token-foreground: var(--cp-ink);
+  --color-token-description-foreground: var(--cp-ink-3);
+  --color-token-border: var(--cp-border);
+  --color-token-border-default: var(--cp-border);
+  --color-token-border-light: var(--cp-border);
+  --color-token-border-heavy: var(--cp-border-strong);
+  --color-token-dropdown-background: var(--cp-surface-popover);
+  --color-token-dropdown-foreground: var(--cp-ink);
+  --color-token-input-border: var(--cp-border-strong);
+  --color-token-focus-border: var(--cp-accent);
+  --color-token-diff-surface: var(--cp-surface-0);
+  --color-token-scrollbar-slider: var(--cp-scroll-thumb);
+  --color-token-scrollbar-slider-hover: var(--cp-scroll-thumb-hover);
+
+  /* Ink & icons */
+  --color-text: var(--cp-ink);
+  --color-text-secondary: var(--cp-ink-2);
+  --color-text-tertiary: var(--cp-ink-3);
+  --app-color-text-foreground: var(--cp-ink);
+  --app-color-text-foreground-secondary: var(--cp-ink-2);
+  --app-color-text-foreground-tertiary: var(--cp-ink-3);
+  --app-color-foreground-application-menu: var(--cp-ink);
+  --app-color-icon-primary: var(--cp-ink);
+  --app-color-icon-secondary: var(--cp-ink-2);
+  --app-color-icon-tertiary: var(--cp-ink-3);
+  --color-codex-icon: var(--cp-ink-3);
+  --color-codex-icon-active: var(--cp-accent-ink);
+  --color-codex-description: var(--cp-ink-3);
+
+  /* Borders & focus */
+  --color-border: var(--cp-border);
+  --app-color-border: var(--cp-border);
+  --app-color-border-light: var(--cp-border);
+  --app-color-border-heavy: var(--cp-border-strong);
+  --app-color-border-focus: var(--cp-accent);
+  --app-color-border-application-menu-separator: var(--cp-border);
+  --color-border-button-outline: var(--cp-border-strong);
+  --color-border-mode-toggle-selected: var(--cp-accent-line);
+  --color-ring: var(--cp-accent);
+  --color-ring-accent: var(--cp-accent);
+  --focus-outline-color: var(--cp-accent);
+
+  /* Terracotta accent across controls */
+  --color-accent: var(--cp-accent);
+  --codex-theme-accent-color: var(--cp-accent);
+  --codex-theme-accent-text: var(--cp-accent-ink);
+  --app-color-text-accent: var(--cp-accent-ink);
+  --app-color-icon-accent: var(--cp-accent);
+  --app-color-background-accent: var(--cp-accent-soft);
+  --app-color-background-accent-hover: color-mix(in oklab, var(--cp-accent) 16%, transparent);
+  --app-color-background-accent-active: color-mix(in oklab, var(--cp-accent) 22%, transparent);
+  --color-background-accent-solid: var(--cp-accent);
+  --color-background-accent-solid-hover: var(--cp-accent-hover);
+  --color-background-accent-solid-active: var(--cp-accent-active);
+  --color-background-accent-action: var(--cp-accent);
+  --color-background-accent-action-hover: var(--cp-accent-hover);
+  --color-background-accent-action-active: var(--cp-accent-active);
+  --color-background-accent-soft-alpha: var(--cp-accent-soft);
+  --color-background-accent-soft-alpha-hover: color-mix(in oklab, var(--cp-accent) 15%, transparent);
+  --color-background-accent-soft-alpha-active: color-mix(in oklab, var(--cp-accent) 22%, transparent);
+  --color-text-accent: var(--cp-accent-ink);
+  --color-text-on-accent: var(--cp-on-accent);
+  --app-color-text-on-accent: var(--cp-on-accent);
+  --link-primary-text-color: var(--cp-link);
+  --link-primary-text-color-hover: var(--cp-link-hover);
+  --color-unread: var(--cp-accent);
+
+  /* Primary solid buttons adopt warm terracotta */
+  --color-background-primary-solid: var(--cp-accent);
+  --color-background-neutral-solid: var(--cp-accent);
+  --color-background-neutral-solid-hover: var(--cp-accent-hover);
+  --color-text-primary-solid: var(--cp-on-accent);
+  --app-color-background-button-primary: var(--cp-accent);
+  --app-color-background-button-primary-hover: var(--cp-accent-hover);
+  --app-color-background-button-primary-active: var(--cp-accent-active);
+  --app-color-background-button-primary-inactive: var(--cp-hover);
+  --app-color-text-button-primary: var(--cp-on-accent);
+
+  /* Soft, ghost & secondary washes */
+  --color-background-neutral-soft-alpha: var(--cp-hover);
+  --color-background-secondary-ghost-hover: var(--cp-hover);
+  --color-background-secondary-ghost-active: var(--cp-active);
+  --color-background-secondary-soft: var(--cp-surface-sidebar);
+  --color-background-secondary-soft-hover: var(--cp-active);
+  --color-background-secondary-soft-alpha: var(--cp-hover);
+  --color-background-secondary-soft-alpha-hover: var(--cp-active);
+  --color-background-primary-soft: var(--cp-selected);
+  --color-background-primary-soft-active: color-mix(in oklab, var(--cp-accent) 20%, transparent);
+  --color-background-primary-soft-alpha: var(--cp-hover);
+  --color-background-primary-ghost-hover: var(--cp-hover);
+  --color-background-primary-ghost-active: var(--cp-active);
+
+  --app-color-background-button-secondary: var(--cp-hover);
+  --app-color-background-button-secondary-hover: var(--cp-active);
+  --app-color-background-button-secondary-active: color-mix(in oklab, var(--cp-ink) 12%, transparent);
+  --app-color-text-button-secondary: var(--cp-ink);
+  --app-color-background-button-tertiary: transparent;
+  --app-color-background-button-tertiary-hover: var(--cp-hover);
+  --app-color-background-button-tertiary-active: var(--cp-active);
+  --app-color-text-button-tertiary: var(--cp-ink-2);
+
+  /* Composer, bubbles & selection */
+  --color-background-composer-surface: var(--cp-composer-bg);
+  --color-background-composer-action-bar: transparent;
+  --color-background-composer-primary: var(--cp-accent);
+  --color-text-composer-primary: var(--cp-on-accent);
+  --color-background-user-message: var(--cp-card);
+  --color-background-user-message-compact: var(--cp-card);
+  --color-text-user-message: var(--cp-ink);
+  --color-background-text-selection: var(--cp-selection);
+  --color-background-attribution-highlight: var(--cp-selection);
+
+  /* Mode toggle */
+  --color-background-mode-toggle-track: var(--cp-seg-track);
+  --color-background-mode-toggle-selected: var(--cp-seg-thumb);
+  --color-text-mode-toggle-inactive: var(--cp-ink-2);
+  --color-text-mode-toggle-primary: var(--cp-accent-ink);
+  --shadow-mode-toggle-selected: inset 0 0 0 1px var(--cp-accent-line), var(--cp-shadow-s);
+
+  /* Shadows */
+  --shadow-color: var(--cp-shadow-rgb);
+  --shadow-sm: var(--cp-shadow-s);
+  --shadow-md: var(--cp-popover-shadow);
+  --shadow-lg: var(--cp-sheet-shadow);
+  --shadow-xl: var(--cp-sheet-shadow);
+  --shadow-card: var(--cp-shadow-s);
+
+  /* Diff, Git & editor semantics */
+  --app-color-decoration-added: var(--cp-diff-add-ink);
+  --app-color-decoration-deleted: var(--cp-diff-del-ink);
+  --app-color-editor-added: color-mix(in oklab, var(--cp-success) 10%, transparent);
+  --app-color-editor-deleted: color-mix(in oklab, var(--cp-danger) 10%, transparent);
+  --color-codex-diff-surface: var(--cp-code-bg);
+  --color-codex-diff-added: var(--app-color-editor-added);
+  --color-codex-diff-deleted: var(--app-color-editor-deleted);
+  --color-codex-git-added: var(--cp-success);
+  --color-codex-git-deleted: var(--cp-danger);
+  --color-codex-git-modified: var(--cp-warning);
+  --color-codex-editor-cursor: var(--cp-accent);
+  --color-codex-editor-inline-code-background: transparent;
+  --color-codex-editor-inline-code-foreground: var(--cp-code-ink);
+  --color-codex-editor-line-highlight: var(--cp-hover);
+
+  /* Syntax fallbacks */
+  --color-codex-syntax-attribute: var(--cp-syn-attr);
+  --color-codex-syntax-comment: var(--cp-syn-comment);
+  --color-codex-syntax-function: var(--cp-syn-func);
+  --color-codex-syntax-keyword: var(--cp-syn-keyword);
+  --color-codex-syntax-number: var(--cp-syn-number);
+  --color-codex-syntax-string: var(--cp-syn-string);
+  --color-codex-syntax-type: var(--cp-syn-type);
+
+  /* Semantic statuses */
+  --color-background-danger-solid: var(--cp-danger);
+  --color-background-danger-soft: color-mix(in oklab, var(--cp-danger) 10%, transparent);
+  --color-background-success-solid: var(--cp-success);
+  --color-background-success-soft: color-mix(in oklab, var(--cp-success) 10%, transparent);
+  --color-background-warning-soft: color-mix(in oklab, var(--cp-warning) 12%, transparent);
+  --color-text-danger: var(--cp-danger);
+  --color-text-success: var(--cp-success);
+  --color-text-warning: var(--cp-warning);
+  --color-text-info: var(--cp-info);
+
+  /* Composer radius matches Claude warm-paper 10px slip */
+  --radius-composer: 10px;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Selection, warm glow & three-layer pure-alpha paper texture overlays
+ * -------------------------------------------------------------------------- */
+
+html,
+body {
+  background-color: var(--cp-surface-0);
+  color: var(--cp-ink);
+}
+
+body {
+  background-image: var(--cp-paper-glow);
+  background-repeat: no-repeat;
+}
+
+/* Pure-alpha paper fibers, mottle clouds & gentle vignette (zero mix-blend-mode) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  contain: strict;
+  background-image: var(--cp-fiber-image), var(--cp-mottle-image), var(--cp-vignette);
+  background-size: 320px 320px, 600px 600px, cover;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+/* Fine warm speckle grain over the entire window */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  contain: strict;
+  background-image: var(--cp-grain-image);
+  background-size: 220px 220px;
+  opacity: var(--cp-grain-opacity, 0.14);
+}
+
+::selection {
+  background-color: var(--cp-selection);
+  color: var(--cp-ink);
+}
+
+mark {
+  background: var(--cp-mark);
+  color: var(--cp-mark-ink);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. App shell, sidebar paper seam & terracotta active markers
+ * -------------------------------------------------------------------------- */
+
+:root[data-codex-window-type="electron"] [data-app-shell-frame],
+:root[data-codex-window-type="electron"] [data-app-shell-page-surface="true"] {
+  background-color: var(--cp-surface-sidebar);
+  border: 0;
+}
+
+:root[data-codex-window-type="electron"] [data-sidebar-navigation-root] {
+  background-color: var(--cp-surface-sidebar);
+  box-shadow: inset -1px 0 0 var(--cp-border);
+}
+
+:root[data-codex-window-type="electron"] main[data-app-shell-main-surface] {
+  background-color: var(--cp-surface-0);
+  background-image: var(--cp-paper-glow);
+  background-repeat: no-repeat;
+  border-top: 1px solid var(--cp-border) !important;
+  border-left: 1px solid var(--cp-border) !important;
+  border-radius: 10px 0 0 0;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"] {
+  color: var(--cp-ink-2);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"]:hover {
+  background-color: var(--cp-hover);
+  color: var(--cp-accent-ink);
+}
+
+/* Sidebar primary "New chat" action highlighted in terracotta */
+[data-sidebar-primary-navigation] button:first-of-type,
+[data-sidebar-primary-navigation] button:first-of-type svg {
+  color: var(--cp-accent);
+}
+
+[data-sidebar-navigation-root] button:hover svg {
+  color: var(--cp-accent-ink);
+}
+
+/* Selected sidebar thread row — warm paper card with 2px terracotta rail */
+[data-app-action-sidebar-thread-selected="true"] {
+  background-color: var(--cp-card);
+  box-shadow: inset 2px 0 0 0 var(--cp-accent), inset 0 0 0 1px var(--cp-accent-line), var(--cp-shadow-s);
+  border-radius: 8px;
+}
+
+/* Breathing cinnabar dot for unread/running indicators */
+@keyframes cp-cinnabar-breathe {
+  0%, 100% { opacity: 1; scale: 1; }
+  50% { opacity: 0.55; scale: 1.18; }
+}
+
+.unread-dot,
+[data-sidebar-navigation-root] [data-status="running"] {
+  background-color: var(--cp-accent);
+  color: var(--cp-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) .unread-dot {
+    animation: cp-cinnabar-breathe 2.6s ease-in-out infinite;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 6. User message bubble — warm card with fading terracotta frame & 2px rail
+ * -------------------------------------------------------------------------- */
+
+[data-user-message-bubble] {
+  color: var(--cp-ink);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--cp-card), var(--cp-card)) padding-box,
+    linear-gradient(90deg, var(--cp-bubble-frame-start), var(--cp-bubble-frame-end)) border-box;
+  box-shadow: inset 2px 0 0 0 var(--cp-accent), var(--cp-edge-light), var(--cp-shadow-s);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Assistant markdown — rules, blockquotes, plain terracotta inline code,
+ *    paper keycaps, hand-ruled dividers & ledger tables
+ * -------------------------------------------------------------------------- */
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) :is(h1, h2) {
+  border-bottom: 1px solid var(--cp-accent-line);
+  padding-bottom: 0.22em;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) :is(strong, b) {
+  color: var(--cp-ink);
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) a {
+  color: var(--cp-link);
+  text-decoration-color: var(--cp-link-underline);
+  text-underline-offset: 2px;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) a:hover {
+  color: var(--cp-link-hover);
+  text-decoration-color: currentColor;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) blockquote {
+  border-left: 3px solid var(--cp-accent);
+  background: var(--cp-quote-bg);
+  color: var(--cp-ink-2);
+  padding: 0.55em 0.95em;
+  border-radius: 0 8px 8px 0;
+  margin-inline: 0;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) blockquote p:first-child {
+  margin-top: 0;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) li::marker {
+  color: var(--cp-accent);
+}
+
+/* Hand-ruled divider that fades out at both ends */
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) hr {
+  border: none;
+  height: 1px;
+  background: var(--cp-rule);
+}
+
+@keyframes cp-rule-draw {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduced-motion="true"]) :is([class*="MarkdownRoot"], .prose, [data-search-markdown]) hr {
+      animation: cp-rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Inline code: plain terracotta ink — no chip box (signature of the Claude paper theme) */
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) :not(pre) > code {
+  background-color: transparent;
+  color: var(--cp-code-ink);
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0.1em;
+}
+
+/* Code blocks: recessed warm slip with delicate terracotta hairline */
+:is([data-code-block], [class*="MarkdownRoot"] pre, .prose pre) {
+  background-color: var(--cp-code-bg);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--cp-code-border), var(--cp-shadow-s);
+}
+
+[data-code-block] pre,
+:is([class*="MarkdownRoot"], .prose) pre code {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Keyboard keycaps: tiny raised paper keys */
+kbd {
+  background-color: var(--cp-kbd-bg);
+  color: var(--cp-kbd-ink);
+  border: 1px solid var(--cp-kbd-border);
+  border-radius: 5px;
+  padding: 0.06em 0.42em 0.1em;
+  box-shadow: var(--cp-kbd-shadow);
+}
+
+/* Tables: warm paper slip (light) / ledger rules (dark) with 2px terracotta head rule */
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0;
+  border-top: var(--cp-table-top-rule);
+  border-bottom: var(--cp-table-bottom-rule);
+  border-radius: 10px;
+  background-color: var(--cp-card);
+  box-shadow: var(--cp-table-shadow);
+  overflow: hidden;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) thead th {
+  background-color: transparent;
+  color: var(--cp-ink-2);
+  border-block-end: var(--cp-table-head-rule);
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) tbody tr:hover td {
+  background-color: var(--cp-table-hover);
+}
+
+/* Turn disclosure / activity summary slips */
+[data-turn-disclosure-button] {
+  color: var(--cp-ink-2);
+  background-color: var(--cp-card);
+  border: 1px solid var(--cp-border);
+  border-radius: 8px;
+  box-shadow: var(--cp-shadow-s), var(--cp-edge-light);
+}
+
+[data-turn-disclosure-button]:hover {
+  color: var(--cp-ink);
+  border-color: var(--cp-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Composer — borderless floating paper slip with bottom terracotta underline
+ * -------------------------------------------------------------------------- */
+
+[data-codex-composer-root] [data-composer-surface-variant] {
+  background-color: var(--cp-composer-bg);
+  background-image: none;
+  border: 0;
+  border-radius: 12px;
+  outline: none;
+  box-shadow: var(--cp-composer-shadow);
+  transition:
+    box-shadow 180ms ease-out,
+    background-color 180ms ease-out,
+    translate 180ms var(--cp-ease-settle);
+}
+
+[data-codex-composer-root] [data-composer-surface-variant]:has([data-codex-composer="true"]:focus),
+[data-codex-composer-root] [data-composer-surface-variant]:focus-within {
+  box-shadow: var(--cp-composer-shadow-focus);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) [data-codex-composer-root] [data-composer-surface-variant]:focus-within {
+    translate: 0 -1px;
+  }
+}
+
+[data-codex-composer-root] [data-composer-input] {
+  border-radius: 12px 12px 0 0;
+}
+
+[data-codex-composer="true"],
+textarea,
+input {
+  caret-color: var(--cp-accent);
+}
+
+/* Suppress inner editor focus ring so only the floating paper slip lifts & underlines */
+[data-codex-composer="true"]:focus,
+[data-codex-composer="true"]:focus-visible,
+[data-codex-composer-root] .ProseMirror:focus,
+[data-codex-composer-root] .ProseMirror:focus-visible,
+[data-codex-composer-root] textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Popovers & dialogs inherit warm paper elevation */
+:is([data-menu-overlay-surface], [role="menu"], [role="dialog"], [popover]) {
+  background-color: var(--cp-surface-popover);
+  border-color: var(--cp-border-strong);
+  box-shadow: var(--cp-sheet-shadow);
+}
+
+/* Focus rings (quiet terracotta halo; excludes rich composer inputs) */
+:is(button, a, input, select, [tabindex]):not([data-codex-composer="true"]):not(.ProseMirror):focus-visible {
+  outline: 1.5px solid var(--cp-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Scrollbars — quiet umber thumb, terracotta when hovered
+ * -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--cp-scroll-thumb);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cp-scroll-thumb-hover);
+}
+
+/* --------------------------------------------------------------------------
+ * 10. Calm paper motion & print hygiene
+ * -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) :is(button, a, [role="menuitem"], [role="option"], [role="tab"], [data-turn-disclosure-button]) {
+    transition-property: background-color, border-color, box-shadow, opacity, translate;
+    transition-duration: var(--cp-dur-micro);
+    transition-timing-function: var(--cp-ease-out);
+  }
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body::before,
+  body::after {
+    display: none !important;
+  }
+}

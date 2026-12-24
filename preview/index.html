@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MONOLITH · 静界 — ChatGPT Desktop 极简主题预览</title>
-    <link rel="stylesheet" href="../themes/monolith-minimal.css" id="theme-sheet" />
+    <title>ChatGPT Desktop 主题预览 — 暖纸 / MONOLITH</title>
+    <link rel="stylesheet" href="../themes/warm-paper.css" id="theme-sheet" />
     <style>
       /* Preview-only structural layout (mirrors ChatGPT Desktop shell) */
       *, *::before, *::after { box-sizing: border-box; }
@@ -282,7 +282,7 @@
       .transcript {
         flex: 1;
         overflow-y: auto;
-        padding: 28px 24px 20px;
+        padding: 18px 24px 12px;
         min-height: 0;
       }
       .measure {
@@ -290,7 +290,7 @@
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 16px;
       }
 
       .user-row { display: flex; justify-content: flex-end; }
@@ -486,6 +486,13 @@
         color: var(--color-text);
       }
 
+      .assistant-turn blockquote {
+        margin: 0;
+      }
+      .assistant-turn hr {
+        margin: 4px 0;
+        width: 100%;
+      }
       /* Baseline fallback when custom CSS is toggled off */
       .baseline-mode .app { background: #212121; color: #ededed; }
       .baseline-mode .sidebar { background: #181818; }
@@ -546,7 +553,7 @@
             <div class="avatar">AK</div>
             <div>
               <div class="profile-name">Akagisan</div>
-              <div class="profile-meta">Monolith · 静界</div>
+              <div class="profile-meta" id="skin-label">暖纸 · 赤陶</div>
             </div>
           </div>
           <button class="icon-btn" type="button" aria-label="设置">设置</button>
@@ -564,7 +571,11 @@
               <span class="thread-meta tabular-nums">2,109 tokens mapped · 95 / 4 / 1</span>
             </div>
             <div class="controls">
-              <div class="swatches" role="group" aria-label="强调色变体">
+              <div class="segmented" role="group" aria-label="主题皮肤">
+                <button class="seg-btn active" type="button" data-skin="warm-paper">暖纸</button>
+                <button class="seg-btn" type="button" data-skin="monolith-minimal">静界</button>
+              </div>
+              <div class="swatches" id="monolith-swatches" role="group" aria-label="强调色变体" style="display:none">
                 <button class="swatch" type="button" data-accent="vermilion" style="background:#d94e28" aria-pressed="true" title="Braun 朱砂"></button>
                 <button class="swatch" type="button" data-accent="cobalt" style="background:#1d5bd6" aria-pressed="false" title="建筑钴蓝"></button>
                 <button class="swatch" type="button" data-accent="sage" style="background:#2c6e53" aria-pressed="false" title="苔藓墨绿"></button>
@@ -587,10 +598,16 @@
                 </div>
               </div>
 
-              <article class="assistant-turn">
+              <article class="assistant-turn prose">
                 <p>
-                  已按 <strong>95 / 4 / 1</strong> 的建筑中性色比例重塑全部语义 Token：画布与主阅读面保持温润低对比，结构通过 <code>1px</code> 极细描边区分，强调色只用于焦点、激活态、未读圆点与选区高亮。
+                  已按 <strong>95 / 4 / 1</strong> 的中性色与赤陶比例重塑全部语义 Token：支持在右上角切换「暖纸 · 赤陶」（三层纯 alpha 纸纹 + 保留原生字体）与「静界 · 极简」（现代无衬线 + 精密细线）。
                 </p>
+
+                <blockquote>
+                  <p>行内代码如 <code>--color-surface</code> 在暖纸模式下保持无底框赤陶墨色，搭配 <kbd>⌘</kbd> <kbd>K</kbd> 立体纸键帽与 <mark>琥珀荧光高亮</mark>。</p>
+                </blockquote>
+
+                <hr />
 
                 <h2>层叠与对比度基线</h2>
                 <table class="spec-list">
@@ -652,8 +669,8 @@
             </div>
           </div>
 
-          <div class="composer-wrap">
-            <div class="composer">
+          <div class="composer-wrap" data-codex-composer-root>
+            <div class="composer" data-composer-surface-variant>
               <textarea placeholder="输入消息，或拖入文件开始对话…" aria-label="对话输入框"></textarea>
               <div class="composer-bar">
                 <div class="bar-left">
@@ -676,8 +693,22 @@
     <script>
       const root = document.documentElement;
       const sheet = document.getElementById('theme-sheet');
-      const modeBtns = document.querySelectorAll('.seg-btn');
+      const skinBtns = document.querySelectorAll('[data-skin]');
+      const modeBtns = document.querySelectorAll('[data-mode]');
+      const swatchesWrap = document.getElementById('monolith-swatches');
       const swatches = document.querySelectorAll('.swatch');
+
+      const skinLabel = document.getElementById('skin-label');
+      skinBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          skinBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          const skin = btn.dataset.skin;
+          sheet.href = `../themes/${skin}.css`;
+          swatchesWrap.style.display = skin === 'monolith-minimal' ? 'inline-flex' : 'none';
+          skinLabel.textContent = skin === 'warm-paper' ? '暖纸 · 赤陶' : 'Monolith · 静界';
+          if (skin !== 'monolith-minimal') root.removeAttribute('data-monolith-accent');
+        });
+      });
 
       modeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {

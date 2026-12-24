@@ -165,8 +165,14 @@ def fetch_targets(port: int) -> list[dict[str, Any]]:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def build_inject_js(css: str, accent: str | None = None, force_theme: str | None = None) -> str:
+def build_inject_js(
+    css: str,
+    theme_name: str = "custom",
+    accent: str | None = None,
+    force_theme: str | None = None,
+) -> str:
     css_json = json.dumps(css)
+    name_json = json.dumps(theme_name)
     accent_js = (
         f"root.setAttribute('data-monolith-accent', {json.dumps(accent)});"
         if accent and accent != "vermilion"
@@ -187,8 +193,8 @@ def build_inject_js(css: str, accent: str | None = None, force_theme: str | None
   if (!el) {{
     el = document.createElement('style');
     el.id = id;
-    el.setAttribute('data-custom-theme', 'monolith-minimal');
   }}
+  el.setAttribute('data-custom-theme', {name_json});
   if (el.textContent !== css) el.textContent = css;
   const head = document.head || document.documentElement;
   if (head.lastElementChild !== el) head.appendChild(el);
@@ -333,7 +339,9 @@ def main() -> int:
 
     def _inject() -> None:
         css = css_path.read_text(encoding="utf-8")
-        expr = build_inject_js(css, accent=args.accent, force_theme=force_theme)
+        expr = build_inject_js(
+            css, theme_name=css_path.stem, accent=args.accent, force_theme=force_theme
+        )
         res = apply_to_all_targets(args.port, expr, persist_on_load=True)
         print(f"[{time.strftime('%H:%M:%S')}] Injected {css_path.name} ({len(css):,} chars) -> {len(res)} target(s)")
         for item in res:

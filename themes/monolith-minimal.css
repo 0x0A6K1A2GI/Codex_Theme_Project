@@ -523,9 +523,16 @@ a {
   text-decoration-thickness: 1px;
 }
 
-:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+:is(button, a, input, select, [tabindex]):not([data-codex-composer="true"]):not(.ProseMirror):focus-visible {
   outline: 1.5px solid color-mix(in oklab, var(--mn-accent) 75%, transparent);
   outline-offset: 2px;
+}
+
+[data-codex-composer="true"]:focus,
+[data-codex-composer="true"]:focus-visible,
+[data-codex-composer-root] .ProseMirror:focus,
+[data-codex-composer-root] .ProseMirror:focus-visible {
+  outline: none;
 }
 
 /* Ultra-quiet minimalist scrollbars */
