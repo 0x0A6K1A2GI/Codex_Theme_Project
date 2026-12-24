@@ -1085,7 +1085,7 @@ mark {
 }
 
 /* Inline code: plain terracotta ink — no chip box (signature of the Claude paper theme) */
-:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) :not(pre) > code {
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) :not(pre):not([data-code-block-source]) > code {
   background-color: transparent;
   color: var(--cp-code-ink);
   border: 0;
@@ -1093,17 +1093,50 @@ mark {
   padding-inline: 0.1em;
 }
 
-/* Code blocks: recessed warm slip with delicate terracotta hairline */
+/* Code blocks: unified warm-paper stitched slip matching tool cards & tables
+ * (replaces Codex's stark cold-gray 48px header and duplicate native border). */
 :is([data-code-block], [class*="MarkdownRoot"] pre, .prose pre) {
-  background-color: var(--cp-code-bg);
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px var(--cp-code-border), var(--cp-shadow-s);
+  background-color: var(--cp-code-bg) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--cp-code-border), var(--cp-shadow-s) !important;
 }
 
+[data-code-block] > [data-markdown-copy="exclude"] {
+  background-color: var(--cp-tool-cap-bg) !important;
+  border-bottom: 1px solid var(--cp-tool-divider) !important;
+  min-height: 34px !important;
+  padding: 4px 8px 4px 14px !important;
+  color: var(--cp-ink-2) !important;
+}
+
+[data-code-block] > [data-markdown-copy="exclude"] > svg {
+  color: var(--cp-accent) !important;
+  opacity: 0.9;
+}
+
+[data-code-block] [data-code-block-controls] button {
+  color: var(--cp-ink-3) !important;
+  border-radius: 6px !important;
+}
+
+[data-code-block] [data-code-block-controls] button:hover {
+  background-color: var(--cp-sidebar-hover) !important;
+  color: var(--cp-accent-ink) !important;
+}
+
+[data-code-block] [data-code-block-source="true"] {
+  padding: 10px 14px 12px 14px !important;
+  background-color: transparent !important;
+}
+
+[data-code-block] [data-code-block-source="true"] > code,
 [data-code-block] pre,
 :is([class*="MarkdownRoot"], .prose) pre code {
-  background-color: transparent;
-  box-shadow: none;
+  background-color: transparent !important;
+  color: var(--cp-ink);
+  box-shadow: none !important;
+  padding-inline: 0;
 }
 
 /* Keyboard keycaps: tiny raised paper keys */
