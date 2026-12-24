@@ -170,6 +170,7 @@ def build_inject_js(
     theme_name: str = "custom",
     accent: str | None = None,
     force_theme: str | None = None,
+    companion_js: str = "",
 ) -> str:
     css_json = json.dumps(css)
     name_json = json.dumps(theme_name)
@@ -182,6 +183,22 @@ def build_inject_js(
         f"root.setAttribute('data-theme', {json.dumps(force_theme)});"
         if force_theme in ("light", "dark")
         else ""
+    )
+    js_block = (
+        f"""
+  if (window.__codexThemeCleanup) {{
+    try {{ window.__codexThemeCleanup(); }} catch (_) {{}}
+    delete window.__codexThemeCleanup;
+  }}
+  (() => {{
+{companion_js}
+  }})();"""
+        if companion_js
+        else """
+  if (window.__codexThemeCleanup) {
+    try { window.__codexThemeCleanup(); } catch (_) {}
+    delete window.__codexThemeCleanup;
+  }"""
     )
     return f"""(() => {{
   const id = {json.dumps(STYLE_ID)};
@@ -209,8 +226,8 @@ def build_inject_js(
     if (document.head) {{
       window.__codexThemeObserver.observe(document.head, {{ childList: true }});
     }}
-  }}
-  return {{ ok: true, bytes: css.length, theme: root.dataset.theme || null, title: document.title }};
+  }}{js_block}
+  return {{ ok: true, bytes: css.length, jsBytes: {len(companion_js)}, theme: root.dataset.theme || null, title: document.title }};
 }})()"""
 
 
@@ -219,6 +236,10 @@ def build_reset_js() -> str:
   if (window.__codexThemeObserver) {{
     window.__codexThemeObserver.disconnect();
     delete window.__codexThemeObserver;
+  }}
+  if (window.__codexThemeCleanup) {{
+    try {{ window.__codexThemeCleanup(); }} catch (_) {{}}
+    delete window.__codexThemeCleanup;
   }}
   const el = document.getElementById({json.dumps(STYLE_ID)});
   if (el) el.remove();
@@ -336,26 +357,37 @@ def main() -> int:
         return 1
 
     force_theme = None if args.theme == "auto" else args.theme
+    js_path = css_path.with_suffix(".js")
 
     def _inject() -> None:
         css = css_path.read_text(encoding="utf-8")
+        companion_js = js_path.read_text(encoding="utf-8") if js_path.is_file() else ""
         expr = build_inject_js(
-            css, theme_name=css_path.stem, accent=args.accent, force_theme=force_theme
+            css,
+            theme_name=css_path.stem,
+            accent=args.accent,
+            force_theme=force_theme,
+            companion_js=companion_js,
         )
         res = apply_to_all_targets(args.port, expr, persist_on_load=True)
-        print(f"[{time.strftime('%H:%M:%S')}] Injected {css_path.name} ({len(css):,} chars) -> {len(res)} target(s)")
+        extra = f" + {js_path.name} ({len(companion_js):,} chars)" if companion_js else ""
+        print(f"[{time.strftime('%H:%M:%S')}] Injected {css_path.name} ({len(css):,} chars){extra} -> {len(res)} target(s)")
         for item in res:
             print(" ", json.dumps(item, ensure_ascii=False))
 
     _inject()
     if args.watch and not args.once:
         print(f"Watching {css_path} and new windows on port {args.port} (Ctrl+C to stop)...")
-        last_mtime = css_path.stat().st_mtime_ns
+        def _sig() -> tuple[int, int]:
+            c_m = css_path.stat().st_mtime_ns
+            j_m = js_path.stat().st_mtime_ns if js_path.is_file() else 0
+            return (c_m, j_m)
+        last_mtime = _sig()
         seen_ids: set[str] = {t["id"] for t in fetch_targets(args.port) if is_app_target(t)}
         try:
             while True:
                 time.sleep(0.6)
-                mtime = css_path.stat().st_mtime_ns
+                mtime = _sig()
                 targets = fetch_targets(args.port)
                 app_ids = {t["id"] for t in targets if is_app_target(t)}
                 if mtime != last_mtime or not app_ids.issubset(seen_ids):

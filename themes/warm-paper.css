@@ -604,7 +604,7 @@ mark {
  * -------------------------------------------------------------------------- */
 
 :root[data-codex-window-type="electron"] [data-app-shell-frame] {
-  --app-shell-application-menu-height: 28px !important;
+  --app-shell-application-menu-height: 0px !important;
   background-color: var(--cp-surface-sidebar);
   border: 0;
 }
@@ -637,25 +637,220 @@ mark {
   box-shadow: none !important;
 }
 
-/* Quiet slim application menubar so it recedes into the top paper edge */
-:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] {
-  opacity: 0.68;
-  transition: opacity var(--cp-dur-micro) var(--cp-ease-out);
+/* --------------------------------------------------------------------------
+ * 5a. Single-row Claude Desktop header (Plan B — paired with warm-paper.js)
+ *     Collapses the top application-menu bar to 0px, pins [≡][◧][<][>] cleanly
+ *     at the top-left of Row 1 (survives sidebar collapse), moves drag region
+ *     onto Row 1, and reveals File/Edit/View/Help as a floating warm-paper pill.
+ *     (100% unhashed semantic selectors — zero CSS Module hashes!)
+ * -------------------------------------------------------------------------- */
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
 }
 
-:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"]:hover,
-:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"]:focus-within {
+/* Claude-style hamburger trigger injected by warm-paper.js */
+#cp-menu-toggle {
+  position: fixed;
+  left: 8px;
+  top: 10px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--cp-ink-2);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  transition: background-color var(--cp-dur-micro) var(--cp-ease-out), color var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+#cp-menu-toggle:hover,
+:root[data-cp-menu-open="true"] #cp-menu-toggle {
+  background-color: var(--cp-hover);
+  color: var(--cp-accent-ink);
+}
+
+/* Pin native sidebar toggle & back/forward right beside [≡] on Row 1 */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-toggle="true"] {
+  position: fixed !important;
+  left: 36px !important;
+  top: 10px !important;
+  z-index: 60 !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  color: var(--cp-ink-2);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] {
+  position: fixed !important;
+  left: 64px !important;
+  top: 10px !important;
+  z-index: 60 !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button {
+  width: 24px !important;
+  height: 26px !important;
+  min-width: 24px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  -webkit-app-region: no-drag !important;
+  color: var(--cp-ink-2);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-toggle="true"]:hover,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button:hover {
+  color: var(--cp-accent-ink);
+}
+
+/* Floating File / Edit / View / Help warm-paper pill anchored under [≡] */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] {
+  position: fixed !important;
+  left: 8px !important;
+  top: 42px !important;
+  z-index: 70 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 4px !important;
+  background-color: var(--cp-surface-popover) !important;
+  border: 1px solid var(--cp-border-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--cp-sheet-shadow) !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 -4px;
+  -webkit-app-region: no-drag !important;
+  transition:
+    opacity var(--cp-dur-micro) var(--cp-ease-out),
+    translate var(--cp-dur-micro) var(--cp-ease-out),
+    visibility 0s linear var(--cp-dur-micro);
+}
+
+:root[data-cp-menu-open="true"][data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0 0;
+  transition:
+    opacity var(--cp-dur-micro) var(--cp-ease-out),
+    translate var(--cp-dur-micro) var(--cp-ease-out),
+    visibility 0s linear 0s;
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"] {
   color: var(--cp-ink-2);
-  border-radius: 5px;
+  border-radius: 6px;
+  padding: 3px 9px !important;
+  -webkit-app-region: no-drag !important;
 }
 
-:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"]:hover {
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"]:hover,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"][data-state="open"] {
   background-color: var(--cp-hover);
   color: var(--cp-accent-ink);
+}
+
+/* Flush Row 1 alignment across sidebar & main pane + restored window drag region */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] {
+  padding-top: 0 !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child {
+  height: 46px !important;
+  min-height: 46px !important;
+  margin-inline-start: 0 !important;
+  padding-left: 118px !important;
+  padding-right: 6px !important;
+  gap: 2px !important;
+  align-items: center !important;
+  -webkit-app-region: drag;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child button,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child a {
+  -webkit-app-region: no-drag;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] button[aria-label^="Switch mode"] {
+  padding: 0 3px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  min-width: 0 !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] button[aria-label^="Switch mode"] svg:first-of-type {
+  height: 11px !important;
+  width: auto !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child .ms-auto {
+  gap: 2px !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] button[aria-label="View activity"],
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] button[aria-label="Search"] {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+}
+
+/* Main header bar (unhashed semantic attribute): match Row 1 drag region &
+ * reserve space for outer window controls on the far right */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-header-toolbar="true"] {
+  height: 46px !important;
+  padding-right: max(var(--spacing-token-safe-header-right, 46px), 46px) !important;
+  -webkit-app-region: drag;
+  transition: padding-left var(--cp-dur-enter) var(--cp-ease-out);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-header-toolbar="true"] button,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-header-toolbar="true"] a,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-header-toolbar="true"] input {
+  -webkit-app-region: no-drag;
+}
+
+/* When sidebar is collapsed, keep [≡][◧][<][>] clear of Codex's collapsed
+ * "New chat" icon button ([data-app-shell-control-edge="left"]) and the title */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-frame][data-app-shell-sidebar-open="false"] [data-app-shell-control-edge="left"] {
+  padding-left: 116px !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-frame][data-app-shell-sidebar-open="false"] [data-app-shell-control-edge="left"] button[aria-label="New chat"] {
+  color: var(--cp-accent);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-app-shell-frame][data-app-shell-sidebar-open="false"] [data-app-shell-header-toolbar="true"] {
+  padding-left: 14px !important;
 }
 
 /* Calm sidebar header & secondary nav icons (matches Claude Desktop: ONLY
