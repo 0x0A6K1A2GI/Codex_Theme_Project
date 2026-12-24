@@ -1,0 +1,661 @@
+/* ============================================================================
+ * MONOLITH · 静界 — Modern Minimalist Theme for ChatGPT Desktop (Owl/Electron)
+ * Target: chatgpt-desktop 26.1215.41732 (Tailwind v4.3.3, Chromium 159)
+ * Spec:   THEME_SPEC.md
+ *
+ * Design Language:
+ *   Architectural Minimalism (Swiss Grid × Anodized Aluminum × Warm Plaster)
+ *   - 95% calibrated warm-neutral surfaces (no harsh #000/#fff glare)
+ *   -  4% crisp 1px hairlines & tonal elevation (minimal shadow noise)
+ *   -  1% signal accent: Braun Vermilion (#D94E28 light / #F06440 dark)
+ *         (optional variants via html[data-monolith-accent="cobalt|sage|ink"])
+ *
+ * Cascade Strategy:
+ *   Intentionally UNLAYERED so it cleanly overrides @layer properties, theme,
+ *   base, components, utilities, AND runtime <style data-codex-app-themes>
+ *   without spamming !important.
+ * ============================================================================ */
+
+/* --------------------------------------------------------------------------
+ * 1. Palette & Semantic Core (L0 custom palette)
+ * -------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme=""],
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Architectural warm-plaster surfaces */
+  --mn-canvas: #f3f2ee;              /* Window frame / sidebar / under-layer */
+  --mn-surface: #fbfbfa;             /* Primary reading & workspace plane */
+  --mn-elevated: #ffffff;            /* Composer, popovers, dialogs, cards */
+  --mn-recessed: #ecebe6;            /* Code blocks, subtle wells, tracks */
+
+  /* Ink hierarchy (calibrated for >= 4.5:1 on surface & canvas) */
+  --mn-ink: #171715;                 /* Primary text (17.2:1 on #fbfbfa) */
+  --mn-ink-2: #55534e;               /* Secondary text (7.4:1 on #fbfbfa) */
+  --mn-ink-3: #6c6962;               /* Tertiary / placeholder (5.2:1 on #fbfbfa) */
+
+  /* Hairlines & alpha interaction washes */
+  --mn-hairline: rgb(23 23 21 / 0.085);
+  --mn-hairline-strong: rgb(23 23 21 / 0.155);
+  --mn-hairline-faint: rgb(23 23 21 / 0.05);
+  --mn-hover: rgb(23 23 21 / 0.045);
+  --mn-active: rgb(23 23 21 / 0.08);
+  --mn-scrim: rgb(23 23 21 / 0.28);
+
+  /* 1% Signal Accent — Braun Vermilion */
+  --mn-accent: #d94e28;
+  --mn-accent-hover: #c4421f;
+  --mn-accent-active: #aa3718;
+  --mn-on-accent: #ffffff;
+  --mn-accent-soft: rgb(217 78 40 / 0.09);
+  --mn-accent-soft-hover: rgb(217 78 40 / 0.14);
+  --mn-accent-text: #bd401d;         /* >= 5.1:1 on #fbfbfa */
+
+  /* Restrained semantic states (desaturated architectural pigments, AA >= 4.5:1) */
+  --mn-added: #14643c;
+  --mn-removed: #9e2821;
+  --mn-warning: #835805;
+  --mn-info: #224f91;
+  --mn-skill: #5b4099;
+
+  /* Shadows — soft offset, strictly structural */
+  --mn-shadow-rgb: 23 23 21;
+  --mn-shadow-sm: 0 1px 2px rgb(var(--mn-shadow-rgb) / 0.045);
+  --mn-shadow-md: 0 4px 12px -2px rgb(var(--mn-shadow-rgb) / 0.065), 0 1px 2px rgb(var(--mn-shadow-rgb) / 0.04);
+  --mn-shadow-lg: 0 14px 36px -8px rgb(var(--mn-shadow-rgb) / 0.12), 0 2px 6px rgb(var(--mn-shadow-rgb) / 0.045);
+  --mn-shadow-composer: 0 1px 2px rgb(var(--mn-shadow-rgb) / 0.04), 0 8px 24px -10px rgb(var(--mn-shadow-rgb) / 0.08);
+  --mn-user-bubble: #ecebe6;
+  --mn-user-bubble-border: rgb(23 23 21 / 0.06);
+
+  /* Syntax (restrained ink palette, >= 5:1 on --mn-recessed) */
+  --mn-syn-keyword: #a83316;
+  --mn-syn-string: #14613b;
+  --mn-syn-number: #7a4e07;
+  --mn-syn-func: #1f4c8d;
+  --mn-syn-type: #553c91;
+  --mn-syn-comment: #5b5851;
+  --mn-syn-attr: #6d4f0c;
+
+  /* Scrollbar */
+  --mn-scroll-thumb: rgb(23 23 21 / 0.16);
+  --mn-scroll-thumb-hover: rgb(23 23 21 / 0.30);
+
+  /* Precision radii & motion */
+  --mn-radius-xs: 4px;
+  --mn-radius-sm: 6px;
+  --mn-radius-md: 8px;
+  --mn-radius-lg: 10px;
+  --mn-radius-xl: 12px;
+  --mn-radius-2xl: 14px;
+  --mn-radius-3xl: 16px;
+  --mn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mn-dur-fast: 140ms;
+  --mn-dur-base: 190ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Anodized graphite & obsidian surfaces */
+  --mn-canvas: #0f0f11;              /* Sidebar / window chrome */
+  --mn-surface: #151518;             /* Primary reading & workspace plane */
+  --mn-elevated: #1c1c20;            /* Composer, popovers, dialogs */
+  --mn-recessed: #0b0b0d;            /* Code blocks, subtle wells, tracks */
+
+  /* Silver-fog ink hierarchy (no harsh pure #fff glare) */
+  --mn-ink: #ececef;                 /* Primary text (15.7:1 on #151518) */
+  --mn-ink-2: #a3a3ab;               /* Secondary text (7.1:1 on #151518) */
+  --mn-ink-3: #83838c;               /* Tertiary / placeholder (4.7:1 on #151518) */
+
+  /* Hairlines & alpha interaction washes */
+  --mn-hairline: rgb(255 255 255 / 0.08);
+  --mn-hairline-strong: rgb(255 255 255 / 0.15);
+  --mn-hairline-faint: rgb(255 255 255 / 0.045);
+  --mn-hover: rgb(255 255 255 / 0.055);
+  --mn-active: rgb(255 255 255 / 0.095);
+  --mn-scrim: rgb(0 0 0 / 0.62);
+
+  /* 1% Signal Accent — Warm Braun Coral-Orange */
+  --mn-accent: #f06440;
+  --mn-accent-hover: #f57958;
+  --mn-accent-active: #db502d;
+  --mn-on-accent: #101012;
+  --mn-accent-soft: rgb(240 100 64 / 0.13);
+  --mn-accent-soft-hover: rgb(240 100 64 / 0.20);
+  --mn-accent-text: #f58465;
+
+  /* Restrained semantic states */
+  --mn-added: #4ec283;
+  --mn-removed: #f26c63;
+  --mn-warning: #e0ad48;
+  --mn-info: #6ea4f2;
+  --mn-skill: #b293f0;
+
+  /* Shadows — dark mode relies on tone + 1px hairline rim */
+  --mn-shadow-rgb: 0 0 0;
+  --mn-shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --mn-shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.065);
+  --mn-shadow-lg: 0 20px 52px -12px rgb(0 0 0 / 0.72), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --mn-shadow-composer: 0 1px 0 inset rgb(255 255 255 / 0.04), 0 10px 30px -14px rgb(0 0 0 / 0.65);
+  --mn-user-bubble: #1e1e23;
+  --mn-user-bubble-border: rgb(255 255 255 / 0.075);
+
+  /* Syntax */
+  --mn-syn-keyword: #f28466;
+  --mn-syn-string: #6cc997;
+  --mn-syn-number: #e0b35e;
+  --mn-syn-func: #7fb2f5;
+  --mn-syn-type: #bfa3f5;
+  --mn-syn-comment: #858590;
+  --mn-syn-attr: #e6c677;
+
+  /* Scrollbar */
+  --mn-scroll-thumb: rgb(255 255 255 / 0.14);
+  --mn-scroll-thumb-hover: rgb(255 255 255 / 0.28);
+}
+
+/* Optional Accent Variants — switch via html[data-monolith-accent="..."] */
+:root[data-monolith-accent="cobalt"] {
+  --mn-accent: #1d5bd6;
+  --mn-accent-hover: #174ab3;
+  --mn-accent-active: #123b8f;
+  --mn-on-accent: #ffffff;
+  --mn-accent-soft: rgb(29 91 214 / 0.09);
+  --mn-accent-soft-hover: rgb(29 91 214 / 0.14);
+  --mn-accent-text: #1a51c2;
+}
+:root[data-theme="dark"][data-monolith-accent="cobalt"] {
+  --mn-accent: #5e97ff;
+  --mn-accent-hover: #7aa8ff;
+  --mn-accent-active: #4580f0;
+  --mn-on-accent: #0d111a;
+  --mn-accent-soft: rgb(94 151 255 / 0.14);
+  --mn-accent-soft-hover: rgb(94 151 255 / 0.22);
+  --mn-accent-text: #85b0ff;
+}
+
+:root[data-monolith-accent="sage"] {
+  --mn-accent: #2c6e53;
+  --mn-accent-hover: #235943;
+  --mn-accent-active: #1c4736;
+  --mn-on-accent: #ffffff;
+  --mn-accent-soft: rgb(44 110 83 / 0.09);
+  --mn-accent-soft-hover: rgb(44 110 83 / 0.14);
+  --mn-accent-text: #255d46;
+}
+:root[data-theme="dark"][data-monolith-accent="sage"] {
+  --mn-accent: #68b895;
+  --mn-accent-hover: #80c7a8;
+  --mn-accent-active: #4fa17d;
+  --mn-on-accent: #0e1713;
+  --mn-accent-soft: rgb(104 184 149 / 0.14);
+  --mn-accent-soft-hover: rgb(104 184 149 / 0.21);
+  --mn-accent-text: #80c7a8;
+}
+
+:root[data-monolith-accent="ink"] {
+  --mn-accent: #171715;
+  --mn-accent-hover: #2d2d29;
+  --mn-accent-active: #000000;
+  --mn-on-accent: #ffffff;
+  --mn-accent-soft: rgb(23 23 21 / 0.07);
+  --mn-accent-soft-hover: rgb(23 23 21 / 0.11);
+  --mn-accent-text: #171715;
+}
+:root[data-theme="dark"][data-monolith-accent="ink"] {
+  --mn-accent: #ececef;
+  --mn-accent-hover: #ffffff;
+  --mn-accent-active: #d1d1d6;
+  --mn-on-accent: #101012;
+  --mn-accent-soft: rgb(255 255 255 / 0.10);
+  --mn-accent-soft-hover: rgb(255 255 255 / 0.16);
+  --mn-accent-text: #ececef;
+}
+
+/* High contrast safeguard */
+:root[data-contrast="high"],
+:root[data-contrast="high"][data-theme="light"] {
+  --mn-ink-2: #363531;
+  --mn-ink-3: #4b4944;
+  --mn-hairline: rgb(23 23 21 / 0.24);
+  --mn-hairline-strong: rgb(23 23 21 / 0.38);
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --mn-ink-2: #c8c8cf;
+  --mn-ink-3: #a8a8b2;
+  --mn-hairline: rgb(255 255 255 / 0.22);
+  --mn-hairline-strong: rgb(255 255 255 / 0.36);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Design Token Mapping (Overrides @layer theme + runtime injected styles)
+ * -------------------------------------------------------------------------- */
+
+:root,
+body,
+:root[data-theme],
+:root[data-theme="light"],
+:root[data-theme="dark"],
+:root[data-appearance-preset],
+.dashboard-data-root {
+  /* L0 runtime base inputs */
+  --codex-base-accent: var(--mn-accent);
+  --codex-base-ink: var(--mn-ink);
+  --codex-base-surface: var(--mn-surface);
+
+  /* Typography — single clean family pairing (local + bundled OpenAI Sans).
+   * !important is required ONLY because ChatGPT Desktop writes --font-ui-family
+   * inline on html.style & body.style from ~/.codex/config.toml. */
+  --font-ui-family: "OpenAI Sans", "Sarasa Gothic SC", "Noto Sans CJK SC", -apple-system, sans-serif !important;
+  --font-code-family: "JetBrainsMono Nerd Font", "Maple Mono NF CN", ui-monospace, "SFMono-Regular", monospace !important;
+  --font-sans: var(--font-ui-family) !important;
+  --font-mono: var(--font-code-family) !important;
+  --font-content: var(--font-ui-family) !important;
+  --codex-content-font-family: var(--font-ui-family) !important;
+  --font-ui-weight: 400;
+
+  /* Precision radii (overrides --radius-*-base & unlayered corner scale) */
+  --radius-2xs-base: 2px;
+  --radius-xs-base: var(--mn-radius-xs);
+  --radius-sm-base: var(--mn-radius-sm);
+  --radius-md-base: var(--mn-radius-md);
+  --radius-lg-base: var(--mn-radius-lg);
+  --radius-xl-base: var(--mn-radius-xl);
+  --radius-2xl-base: var(--mn-radius-2xl);
+  --radius-3xl-base: var(--mn-radius-3xl);
+  --radius-4xl-base: 18px;
+  --radius-suggestion-menu: var(--mn-radius-xl);
+  --radius-token-row: var(--mn-radius-sm);
+  --radius-button-action: var(--mn-radius-md);
+  --radius-button-toolbar: var(--mn-radius-md);
+  --codex-corner-radius-scale: 0.72;
+  --codex-corner-shape: round;
+
+  /* Shadows */
+  --shadow-color: var(--mn-shadow-rgb);
+  --shadow-sm: var(--mn-shadow-sm);
+  --shadow-md: var(--mn-shadow-md);
+  --shadow-lg: var(--mn-shadow-lg);
+  --shadow-xl: var(--mn-shadow-lg);
+  --shadow-card: var(--mn-shadow-md);
+  --shadow-mode-toggle-selected: var(--mn-shadow-sm);
+
+  /* Motion */
+  --default-transition-duration: var(--mn-dur-fast);
+  --default-transition-timing-function: var(--mn-ease);
+
+  /* Core surfaces */
+  --color-surface: var(--mn-surface);
+  --color-surface-secondary: var(--mn-canvas);
+  --color-surface-tertiary: var(--mn-recessed);
+  --app-color-background-surface: var(--mn-surface);
+  --app-color-background-surface-under: var(--mn-canvas);
+  --app-color-background-elevated-primary: var(--mn-elevated);
+  --app-color-background-elevated-primary-opaque: var(--mn-elevated);
+  --app-color-background-elevated-secondary: var(--mn-hover);
+  --app-color-background-elevated-secondary-opaque: var(--mn-recessed);
+  --app-color-background-elevated-tertiary-opaque: var(--mn-recessed);
+  --app-color-background-editor-opaque: var(--mn-recessed);
+  --app-color-background-control: var(--mn-elevated);
+  --color-background-control-opaque: var(--mn-elevated);
+  --color-background-panel: var(--mn-canvas);
+  --color-background-callout-surface: var(--mn-elevated);
+  --app-color-background-application-menu: var(--mn-elevated);
+  --app-color-simple-scrim: var(--mn-scrim);
+
+  /* App shell & sidebar layers */
+  --app-shell-page-window-fill: var(--mn-canvas);
+  --app-shell-sidebar-docked-background: var(--mn-canvas);
+  --app-shell-sidebar-divider: var(--mn-hairline);
+  --app-shell-panel-background: transparent;
+  --app-shell-main-content-border-width: 1px;
+
+  /* Compatibility editor tokens (--color-token-*) */
+  --color-token-main-surface-primary: var(--mn-surface);
+  --color-token-side-bar-background: var(--mn-canvas);
+  --color-token-bg-primary: var(--mn-surface);
+  --color-token-bg-secondary: var(--mn-canvas);
+  --color-token-bg-tertiary: var(--mn-recessed);
+  --color-token-foreground: var(--mn-ink);
+  --color-token-description-foreground: var(--mn-ink-3);
+  --color-token-border: var(--mn-hairline);
+  --color-token-border-default: var(--mn-hairline);
+  --color-token-border-light: var(--mn-hairline-faint);
+  --color-token-border-heavy: var(--mn-hairline-strong);
+  --color-token-dropdown-background: var(--mn-elevated);
+  --color-token-dropdown-foreground: var(--mn-ink);
+  --color-token-input-border: var(--mn-hairline-strong);
+  --color-token-focus-border: var(--mn-accent);
+  --color-token-diff-surface: var(--mn-surface);
+  --color-token-scrollbar-slider: var(--mn-scroll-thumb);
+  --color-token-scrollbar-slider-hover: var(--mn-scroll-thumb-hover);
+
+  /* Text & icon hierarchy */
+  --color-text: var(--mn-ink);
+  --color-text-secondary: var(--mn-ink-2);
+  --color-text-tertiary: var(--mn-ink-3);
+  --app-color-text-foreground: var(--mn-ink);
+  --app-color-text-foreground-secondary: var(--mn-ink-2);
+  --app-color-text-foreground-tertiary: var(--mn-ink-3);
+  --app-color-foreground-application-menu: var(--mn-ink);
+  --app-color-icon-primary: var(--mn-ink);
+  --app-color-icon-secondary: var(--mn-ink-2);
+  --app-color-icon-tertiary: var(--mn-ink-3);
+  --color-codex-icon: var(--mn-ink-2);
+  --color-codex-icon-active: var(--mn-ink);
+  --color-codex-description: var(--mn-ink-3);
+
+  /* Borders & focus rings */
+  --color-border: var(--mn-hairline);
+  --app-color-border: var(--mn-hairline);
+  --app-color-border-light: var(--mn-hairline-faint);
+  --app-color-border-heavy: var(--mn-hairline-strong);
+  --app-color-border-focus: var(--mn-accent);
+  --app-color-border-application-menu-separator: var(--mn-hairline);
+  --color-border-button-outline: var(--mn-hairline-strong);
+  --color-border-mode-toggle-selected: var(--mn-hairline);
+  --color-ring: var(--mn-accent);
+  --color-ring-accent: var(--mn-accent);
+  --focus-outline-color: var(--mn-accent);
+
+  /* Accent (strictly restrained) */
+  --color-accent: var(--mn-accent);
+  --codex-theme-accent-color: var(--mn-accent);
+  --codex-theme-accent-text: var(--mn-accent-text);
+  --app-color-text-accent: var(--mn-accent-text);
+  --app-color-icon-accent: var(--mn-accent-text);
+  --app-color-background-accent: var(--mn-accent-soft);
+  --app-color-background-accent-hover: var(--mn-accent-soft-hover);
+  --app-color-background-accent-active: color-mix(in oklab, var(--mn-accent) 22%, transparent);
+  --color-background-accent-solid: var(--mn-accent);
+  --color-background-accent-solid-hover: var(--mn-accent-hover);
+  --color-background-accent-solid-active: var(--mn-accent-active);
+  --color-background-accent-action: var(--mn-accent);
+  --color-background-accent-action-hover: var(--mn-accent-hover);
+  --color-background-accent-action-active: var(--mn-accent-active);
+  --color-background-accent-soft-alpha: var(--mn-accent-soft);
+  --color-background-accent-soft-alpha-hover: var(--mn-accent-soft-hover);
+  --color-background-accent-soft-alpha-active: color-mix(in oklab, var(--mn-accent) 20%, transparent);
+  --color-text-accent: var(--mn-accent-text);
+  --color-text-on-accent: var(--mn-on-accent);
+  --app-color-text-on-accent: var(--mn-on-accent);
+  --link-primary-text-color: var(--mn-accent-text);
+  --link-primary-text-color-hover: var(--mn-accent-hover);
+  --color-unread: var(--mn-accent);
+
+  /* Neutral buttons & ghost/soft interaction states */
+  --color-background-neutral-solid: var(--mn-ink);
+  --color-background-neutral-solid-hover: color-mix(in oklab, var(--mn-ink) 86%, var(--mn-surface));
+  --color-background-neutral-soft-alpha: var(--mn-hover);
+  --color-background-secondary-ghost-hover: var(--mn-hover);
+  --color-background-secondary-ghost-active: var(--mn-active);
+  --color-background-secondary-soft: var(--mn-recessed);
+  --color-background-secondary-soft-hover: var(--mn-active);
+  --color-background-secondary-soft-alpha: var(--mn-hover);
+  --color-background-secondary-soft-alpha-hover: var(--mn-active);
+  --color-background-primary-soft: var(--mn-recessed);
+  --color-background-primary-soft-active: var(--mn-active);
+  --color-background-primary-soft-alpha: var(--mn-hover);
+  --color-background-primary-ghost-hover: var(--mn-hover);
+  --color-background-primary-ghost-active: var(--mn-active);
+  --color-background-primary-solid: var(--mn-ink);
+  --color-text-primary-solid: var(--mn-surface);
+
+  --app-color-background-button-primary: var(--mn-ink);
+  --app-color-background-button-primary-hover: color-mix(in oklab, var(--mn-ink) 88%, var(--mn-surface));
+  --app-color-background-button-primary-active: color-mix(in oklab, var(--mn-ink) 78%, var(--mn-surface));
+  --app-color-background-button-primary-inactive: var(--mn-hover);
+  --app-color-text-button-primary: var(--mn-surface);
+  --app-color-background-button-secondary: var(--mn-hover);
+  --app-color-background-button-secondary-hover: var(--mn-active);
+  --app-color-background-button-secondary-active: color-mix(in oklab, var(--mn-ink) 12%, transparent);
+  --app-color-text-button-secondary: var(--mn-ink);
+  --app-color-background-button-tertiary: transparent;
+  --app-color-background-button-tertiary-hover: var(--mn-hover);
+  --app-color-background-button-tertiary-active: var(--mn-active);
+  --app-color-text-button-tertiary: var(--mn-ink-2);
+
+  /* Composer & messages */
+  --color-background-composer-surface: var(--mn-elevated);
+  --color-background-composer-action-bar: var(--mn-recessed);
+  --color-background-composer-primary: var(--mn-ink);
+  --color-text-composer-primary: var(--mn-surface);
+  --color-background-user-message: var(--mn-user-bubble);
+  --color-background-user-message-compact: var(--mn-user-bubble);
+  --color-text-user-message: var(--mn-ink);
+  --color-background-text-selection: color-mix(in oklab, var(--mn-accent) 20%, transparent);
+  --color-background-attribution-highlight: color-mix(in oklab, var(--mn-accent) 16%, transparent);
+
+  /* Mode toggle */
+  --color-background-mode-toggle-track: var(--mn-recessed);
+  --color-background-mode-toggle-selected: var(--mn-elevated);
+  --color-text-mode-toggle-inactive: var(--mn-ink-2);
+  --color-text-mode-toggle-primary: var(--mn-ink);
+
+  /* Diff, Git & editor semantics */
+  --app-color-decoration-added: var(--mn-added);
+  --app-color-decoration-deleted: var(--mn-removed);
+  --app-color-editor-added: color-mix(in oklab, var(--mn-added) 9%, transparent);
+  --app-color-editor-deleted: color-mix(in oklab, var(--mn-removed) 9%, transparent);
+  --color-codex-diff-surface: var(--mn-recessed);
+  --color-codex-diff-added: var(--app-color-editor-added);
+  --color-codex-diff-deleted: var(--app-color-editor-deleted);
+  --color-codex-git-added: var(--mn-added);
+  --color-codex-git-deleted: var(--mn-removed);
+  --color-codex-git-modified: var(--mn-warning);
+  --color-codex-editor-cursor: var(--mn-accent);
+  --color-codex-editor-inline-code-background: var(--mn-recessed);
+  --color-codex-editor-inline-code-foreground: var(--mn-ink);
+  --color-codex-editor-line-highlight: var(--mn-hover);
+
+  /* Syntax fallbacks */
+  --color-codex-syntax-attribute: var(--mn-syn-attr);
+  --color-codex-syntax-comment: var(--mn-syn-comment);
+  --color-codex-syntax-function: var(--mn-syn-func);
+  --color-codex-syntax-keyword: var(--mn-syn-keyword);
+  --color-codex-syntax-number: var(--mn-syn-number);
+  --color-codex-syntax-string: var(--mn-syn-string);
+  --color-codex-syntax-type: var(--mn-syn-type);
+
+  /* Semantic status & alert washes */
+  --color-background-danger-solid: var(--mn-removed);
+  --color-background-danger-soft: color-mix(in oklab, var(--mn-removed) 10%, transparent);
+  --color-background-success-solid: var(--mn-added);
+  --color-background-success-soft: color-mix(in oklab, var(--mn-added) 10%, transparent);
+  --color-background-warning-soft: color-mix(in oklab, var(--mn-warning) 11%, transparent);
+  --color-text-danger: var(--mn-removed);
+  --color-text-success: var(--mn-added);
+  --color-text-warning: var(--mn-warning);
+  --color-text-info: var(--mn-info);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Architectural Refinements & Browser Surfaces
+ * -------------------------------------------------------------------------- */
+
+html,
+body {
+  background-color: var(--mn-canvas);
+  color: var(--mn-ink);
+  font-family: var(--font-ui-family);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Keep tabular alignment for timestamps, counters, metrics, diffs */
+time,
+kbd,
+code,
+pre,
+[data-tabular-nums],
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography rhythm inside prose & messages */
+:is(code, pre, kbd, samp) {
+  font-family: var(--font-code-family);
+}
+
+:not(pre) > code {
+  background-color: var(--mn-recessed);
+  border: 1px solid var(--mn-hairline-faint);
+  border-radius: var(--mn-radius-xs);
+  padding: 0.12em 0.38em;
+  font-size: 0.875em;
+}
+
+/* Browser surfaces: selection, caret, links, focus ring */
+::selection {
+  background-color: color-mix(in oklab, var(--mn-accent) 22%, transparent);
+  color: var(--mn-ink);
+}
+
+:is(input, textarea, [contenteditable="true"]) {
+  caret-color: var(--mn-accent);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 1.5px solid color-mix(in oklab, var(--mn-accent) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Ultra-quiet minimalist scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mn-scroll-thumb);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mn-scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* App Shell structural framing (Linux/Windows application-menu & native)
+ * [data-app-shell-frame] and [data-app-shell-page-surface] live on the SAME node,
+ * so the frame carries --mn-canvas while main[data-app-shell-main-surface] carries
+ * the elevated --mn-surface reading plane with a crisp 1px architectural hairline. */
+:root[data-codex-window-type="electron"] [data-app-shell-frame],
+:root[data-codex-window-type="electron"] [data-app-shell-page-surface="true"] {
+  background-color: var(--mn-canvas);
+  border: 0;
+}
+
+:root[data-codex-window-type="electron"] [data-sidebar-navigation-root] {
+  background-color: var(--mn-canvas);
+}
+
+:root[data-codex-window-type="electron"] main[data-app-shell-main-surface] {
+  background-color: var(--mn-surface);
+  border-top: 1px solid var(--mn-hairline) !important;
+  border-left: 1px solid var(--mn-hairline) !important;
+  border-radius: var(--mn-radius-xl) 0 0 0;
+}
+
+:root[data-codex-window-type="electron"] [data-app-shell-titlebar] {
+  border-bottom: 1px solid var(--mn-hairline-faint);
+}
+
+/* Composer — precision architectural panel instead of soft 22px pill */
+[data-codex-composer-root] [data-composer-surface-variant] {
+  background-color: var(--mn-elevated);
+  border-radius: var(--mn-radius-2xl);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline-strong), var(--mn-shadow-composer);
+  transition: box-shadow var(--mn-dur-fast) var(--mn-ease);
+}
+
+[data-codex-composer-root] [data-composer-surface-variant]:has([data-codex-composer="true"]:focus),
+[data-codex-composer-root] [data-composer-surface-variant]:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mn-accent) 60%, var(--mn-hairline-strong)), 0 0 0 3px var(--mn-accent-soft), var(--mn-shadow-sm);
+}
+
+[data-codex-composer-root] [data-composer-input] {
+  border-radius: var(--mn-radius-2xl) var(--mn-radius-2xl) 0 0;
+}
+
+[data-codex-composer-root] [data-composer-footer-responsive] {
+  border-top: 1px solid var(--mn-hairline-faint);
+  padding-top: 6px;
+}
+
+/* Send button — crisp rounded-square keycap */
+[data-codex-composer-root] button.bg-composer-primary {
+  border-radius: var(--mn-radius-md);
+}
+
+/* Selected sidebar thread row — crisp tonal chip, zero noisy glow */
+[data-app-action-sidebar-thread-selected="true"] {
+  background-color: var(--mn-elevated);
+  box-shadow: var(--mn-shadow-sm);
+  border-radius: var(--mn-radius-md);
+}
+
+:root[data-theme="dark"] [data-app-action-sidebar-thread-selected="true"] {
+  background-color: var(--mn-elevated);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline);
+}
+
+/* User message bubble — quiet tonal plane with subtle hairline */
+[data-user-message-bubble] {
+  background-color: var(--mn-user-bubble);
+  color: var(--mn-ink);
+  border: 1px solid var(--mn-user-bubble-border);
+  border-radius: var(--mn-radius-2xl);
+}
+
+/* Subtle hairline divider under top application menu bar */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"] {
+  color: var(--mn-ink-2);
+  font-size: 12.5px;
+  border-radius: var(--mn-radius-sm);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"]:hover {
+  background-color: var(--mn-hover);
+  color: var(--mn-ink);
+}
+
+/* Popovers, context menus, dialogs — crisp hairline + restrained shadow */
+:is([data-menu-overlay-surface], [role="menu"], [role="dialog"], [popover]) {
+  border-color: var(--mn-hairline-strong);
+  box-shadow: var(--mn-shadow-lg);
+}
+
+/* Subtle hover transitions (keep text color instantaneous on theme switch) */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) :is(button, a, [role="menuitem"], [role="option"], [role="tab"]) {
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--mn-dur-fast);
+    transition-timing-function: var(--mn-ease);
+  }
+}
+
+/* Explicit reduced-motion reset */
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

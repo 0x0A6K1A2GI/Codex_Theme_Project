@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-codex-window-type="electron" data-codex-window-chrome="application-menu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MONOLITH · 静界 — ChatGPT Desktop 极简主题预览</title>
+    <link rel="stylesheet" href="../themes/monolith-minimal.css" id="theme-sheet" />
+    <style>
+      /* Preview-only structural layout (mirrors ChatGPT Desktop shell) */
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+
+      .app {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        height: 100vh;
+        background: var(--app-shell-page-window-fill, var(--color-surface-secondary));
+        color: var(--color-text);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 10px 10px;
+        background: var(--app-shell-sidebar-docked-background, var(--color-surface-secondary));
+        min-height: 0;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 8px 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .brand-mark {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1px solid var(--color-border);
+        background: var(--app-color-background-elevated-primary);
+        display: grid;
+        place-items: center;
+      }
+      .brand-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--color-accent);
+      }
+
+      .new-chat-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 34px;
+        padding: 0 10px;
+        margin-bottom: 14px;
+        border-radius: var(--radius-md-base, 8px);
+        border: 1px solid var(--color-border);
+        background: var(--app-color-background-elevated-primary);
+        color: var(--color-text);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+      .new-chat-btn:hover { background: var(--app-color-background-elevated-secondary); }
+      .kbd {
+        font-family: var(--font-code-family);
+        font-size: 11px;
+        color: var(--color-text-tertiary);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .nav-section-label {
+        padding: 12px 10px 6px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        letter-spacing: 0.02em;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 7px 10px;
+        border: 0;
+        border-radius: var(--radius-md-base, 8px);
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .nav-item:hover {
+        background: var(--color-background-secondary-ghost-hover);
+        color: var(--color-text);
+      }
+      .nav-item[data-app-action-sidebar-thread-selected="true"] {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+      .nav-item-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .unread-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--color-unread, var(--color-accent));
+        flex: 0 0 auto;
+      }
+
+      .sidebar-footer {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-inline: 6px;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: var(--color-background-neutral-solid);
+        color: var(--color-text-primary-solid);
+        font-size: 11px;
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+      }
+      .profile-name {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--color-text);
+      }
+      .profile-meta {
+        font-size: 11px;
+        color: var(--color-text-tertiary);
+      }
+
+      /* Main Framed Surface */
+      .main-frame {
+        padding: 8px 8px 8px 0;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+      }
+      .workspace {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-2xl-base, 14px);
+        background: var(--color-surface);
+        overflow: hidden;
+      }
+
+      /* Topbar */
+      .titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: 46px;
+        padding: 0 16px;
+        flex: 0 0 auto;
+      }
+      .titlebar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .model-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md-base, 8px);
+        background: transparent;
+        color: var(--color-text);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .model-pill:hover { background: var(--color-background-secondary-ghost-hover); }
+      .thread-meta {
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+        white-space: nowrap;
+      }
+
+      /* Live preview switcher controls */
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .segmented {
+        display: inline-flex;
+        padding: 2px;
+        gap: 2px;
+        background: var(--color-background-mode-toggle-track);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md-base, 8px);
+      }
+      .seg-btn {
+        border: 0;
+        background: transparent;
+        color: var(--color-text-mode-toggle-inactive);
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 4px 9px;
+        border-radius: var(--radius-sm-base, 6px);
+        cursor: pointer;
+      }
+      .seg-btn.active {
+        background: var(--color-background-mode-toggle-selected);
+        color: var(--color-text-mode-toggle-primary);
+        box-shadow: var(--shadow-mode-toggle-selected);
+      }
+      .swatches {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 6px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md-base, 8px);
+      }
+      .swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 999px;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+      .swatch[aria-pressed="true"] {
+        box-shadow: 0 0 0 1.5px var(--color-surface), 0 0 0 3px var(--color-text);
+      }
+
+      /* Transcript */
+      .transcript {
+        flex: 1;
+        overflow-y: auto;
+        padding: 28px 24px 20px;
+        min-height: 0;
+      }
+      .measure {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .user-row { display: flex; justify-content: flex-end; }
+      .user-bubble {
+        max-width: 78%;
+        padding: 11px 15px;
+        font-size: 14.5px;
+        line-height: 1.62;
+      }
+
+      .assistant-turn {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-size: 14.5px;
+        line-height: 1.68;
+        color: var(--color-text);
+      }
+      .assistant-turn h2 {
+        margin: 6px 0 0;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.4;
+      }
+      .assistant-turn p { margin: 0; }
+      .assistant-turn p.muted { color: var(--color-text-secondary); font-size: 13.5px; }
+
+      .spec-list {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .spec-list th, .spec-list td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--color-border);
+        text-align: left;
+      }
+      .spec-list th {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+      }
+      .spec-list td.num {
+        text-align: right;
+        font-family: var(--font-code-family);
+        font-size: 12px;
+        color: var(--color-text-secondary);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 7px;
+        border-radius: var(--radius-xs-base, 4px);
+        background: var(--app-color-background-accent);
+        color: var(--app-color-text-accent);
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+
+      /* Code & Diff Block */
+      .code-card {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-xl-base, 12px);
+        background: var(--app-color-background-editor-opaque);
+        overflow: hidden;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+      }
+      .code-head button {
+        border: 0;
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: 11.5px;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: var(--radius-xs-base, 4px);
+      }
+      .code-head button:hover {
+        background: var(--color-background-secondary-ghost-hover);
+        color: var(--color-text);
+      }
+      pre {
+        margin: 0;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+      .diff-line { display: block; padding: 0 16px; margin: 0 -16px; }
+      .diff-add { background: var(--app-color-editor-added); color: var(--app-color-decoration-added); }
+      .diff-del { background: var(--app-color-editor-deleted); color: var(--app-color-decoration-deleted); }
+      .tk-kw { color: var(--color-codex-syntax-keyword); }
+      .tk-str { color: var(--color-codex-syntax-string); }
+      .tk-fn { color: var(--color-codex-syntax-function); }
+      .tk-cm { color: var(--color-codex-syntax-comment); }
+      .tk-num { color: var(--color-codex-syntax-number); }
+
+      /* Composer */
+      .composer-wrap {
+        padding: 6px 24px 18px;
+        flex: 0 0 auto;
+      }
+      .composer {
+        max-width: 720px;
+        margin: 0 auto;
+        border: 1px solid var(--color-border-button-outline, var(--color-border));
+        border-radius: var(--radius-2xl-base, 14px);
+        background: var(--color-background-composer-surface);
+        box-shadow: var(--mn-shadow-composer, var(--shadow-md));
+        overflow: hidden;
+      }
+      .composer textarea {
+        display: block;
+        width: 100%;
+        min-height: 54px;
+        padding: 14px 16px 8px;
+        border: 0;
+        resize: none;
+        background: transparent;
+        color: var(--color-text);
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .composer textarea::placeholder { color: var(--color-text-tertiary); }
+      .composer textarea:focus { outline: none; }
+      .composer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px 8px 12px;
+        border-top: 1px solid var(--app-color-border-light);
+        background: var(--color-background-composer-action-bar);
+      }
+      .bar-left { display: flex; align-items: center; gap: 4px; }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: var(--radius-sm-base, 6px);
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .icon-btn:hover {
+        background: var(--color-background-secondary-ghost-hover);
+        color: var(--color-text);
+      }
+      .send-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: var(--radius-md-base, 8px);
+        background: var(--color-background-composer-primary);
+        color: var(--color-text-composer-primary);
+        cursor: pointer;
+      }
+      .send-btn:hover { opacity: 0.88; }
+
+      .turn-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--color-text-tertiary);
+      }
+      .turn-actions button {
+        border: 0;
+        background: transparent;
+        color: var(--color-text-tertiary);
+        font-size: 12px;
+        padding: 4px 7px;
+        border-radius: var(--radius-sm-base, 6px);
+        cursor: pointer;
+      }
+      .turn-actions button:hover {
+        background: var(--color-background-secondary-ghost-hover);
+        color: var(--color-text);
+      }
+
+      /* Baseline fallback when custom CSS is toggled off */
+      .baseline-mode .app { background: #212121; color: #ededed; }
+      .baseline-mode .sidebar { background: #181818; }
+      .baseline-mode .workspace { background: #212121; border: 1px solid #2e2e2e; border-radius: 18px; }
+      .baseline-mode .user-bubble { background: #303030; border-color: transparent; border-radius: 22px; }
+      .baseline-mode .composer { background: #2f2f2f; border-radius: 24px; border-color: #3d3d3d; }
+      .baseline-mode .composer-bar { background: #2f2f2f; }
+      .baseline-mode .send-btn { background: #ffffff; color: #000000; border-radius: 999px; }
+      .baseline-mode .code-card { background: #141414; border-color: #2f2f2f; }
+    </style>
+  </head>
+  <body>
+    <div class="app" data-app-shell-frame>
+      <aside class="sidebar" data-sidebar-navigation-root>
+        <div class="brand-row">
+          <div class="brand">
+            <span class="brand-mark"><span class="brand-dot"></span></span>
+            <span>ChatGPT</span>
+          </div>
+          <span class="kbd">⌘K</span>
+        </div>
+
+        <button class="new-chat-btn" type="button">
+          <span>新建对话</span>
+          <span class="kbd">N</span>
+        </button>
+
+        <div class="nav-list">
+          <div class="nav-section-label">今天</div>
+          <button class="nav-item" type="button" data-app-action-sidebar-thread-selected="true">
+            <span class="nav-item-text">MONOLITH 极简主题架构</span>
+            <span class="unread-dot" aria-hidden="true"></span>
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">Token 扫描与层叠优先级</span>
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">CDP 无损热注入调试</span>
+          </button>
+
+          <div class="nav-section-label">本周</div>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">Wayland fcitx5 输入法参数</span>
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">字体回退链与 CJK 基线对齐</span>
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">硬编码 Tailwind 类名清点</span>
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-item-text">高对比度模式可读性复核</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="profile">
+            <div class="avatar">AK</div>
+            <div>
+              <div class="profile-name">Akagisan</div>
+              <div class="profile-meta">Monolith · 静界</div>
+            </div>
+          </div>
+          <button class="icon-btn" type="button" aria-label="设置">设置</button>
+        </div>
+      </aside>
+
+      <main class="main-frame">
+        <section class="workspace" data-app-shell-page-surface="true">
+          <header class="titlebar" data-app-shell-titlebar>
+            <div class="titlebar-left">
+              <button class="model-pill" type="button">
+                <span>Codex · High</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
+              </button>
+              <span class="thread-meta tabular-nums">2,109 tokens mapped · 95 / 4 / 1</span>
+            </div>
+            <div class="controls">
+              <div class="swatches" role="group" aria-label="强调色变体">
+                <button class="swatch" type="button" data-accent="vermilion" style="background:#d94e28" aria-pressed="true" title="Braun 朱砂"></button>
+                <button class="swatch" type="button" data-accent="cobalt" style="background:#1d5bd6" aria-pressed="false" title="建筑钴蓝"></button>
+                <button class="swatch" type="button" data-accent="sage" style="background:#2c6e53" aria-pressed="false" title="苔藓墨绿"></button>
+                <button class="swatch" type="button" data-accent="ink" style="background:#171715" aria-pressed="false" title="纯粹石墨"></button>
+              </div>
+              <div class="segmented" role="group" aria-label="外观模式">
+                <button class="seg-btn active" type="button" data-mode="light">浅色</button>
+                <button class="seg-btn" type="button" data-mode="dark">深色</button>
+                <button class="seg-btn" type="button" data-mode="contrast">高对比</button>
+                <button class="seg-btn" type="button" data-mode="baseline">关闭主题</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="transcript">
+            <div class="measure">
+              <div class="user-row">
+                <div class="user-bubble" data-user-message-bubble>
+                  帮我把这套极简主题做得克制一点，层次靠明度差和 1px 细线撑起来，不要铺大面积强调色，也不要沉重阴影。
+                </div>
+              </div>
+
+              <article class="assistant-turn">
+                <p>
+                  已按 <strong>95 / 4 / 1</strong> 的建筑中性色比例重塑全部语义 Token：画布与主阅读面保持温润低对比，结构通过 <code>1px</code> 极细描边区分，强调色只用于焦点、激活态、未读圆点与选区高亮。
+                </p>
+
+                <h2>层叠与对比度基线</h2>
+                <table class="spec-list">
+                  <thead>
+                    <tr>
+                      <th>层级</th>
+                      <th>核心 Token</th>
+                      <th>角色</th>
+                      <th style="text-align:right">覆盖度</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>表面与壳层</td>
+                      <td><code>--app-shell-page-window-fill</code></td>
+                      <td>侧栏与阅读面分离</td>
+                      <td class="num">100%</td>
+                    </tr>
+                    <tr>
+                      <td>文字与图标</td>
+                      <td><code>--color-text</code></td>
+                      <td>正文字阶 ≥ 4.7:1</td>
+                      <td class="num">408 refs</td>
+                    </tr>
+                    <tr>
+                      <td>强调信号</td>
+                      <td><code>--color-accent</code></td>
+                      <td><span class="chip">Signal Accent</span> 仅限关键状态</td>
+                      <td class="num">1% area</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="code-card">
+                  <div class="code-head">
+                    <span>themes/monolith-minimal.css</span>
+                    <button type="button" id="copy-btn">复制</button>
+                  </div>
+                  <pre><code><span class="tk-cm">/* Unlayered override wins over @layer theme &amp; runtime style tag */</span>
+<span class="tk-fn">:root[data-theme]</span> {
+  <span class="tk-kw">--codex-corner-radius-scale</span>: <span class="tk-num">0.72</span>;
+  <span class="tk-kw">--color-surface</span>: <span class="tk-fn">var</span>(<span class="tk-str">--mn-surface</span>);
+<span class="diff-line diff-del">- --color-border: light-dark(var(--alpha-10), var(--alpha-12));</span>
+<span class="diff-line diff-add">+ --color-border: var(--mn-hairline);</span>
+  <span class="tk-kw">--color-accent</span>: <span class="tk-fn">var</span>(<span class="tk-str">--mn-accent</span>);
+}</code></pre>
+                </div>
+
+                <p class="muted">
+                  提示：点击右上角可直接对比「浅色 / 深色 / 高对比 / 关闭主题」及 4 款强调色变体；选中任意文字可验证朱砂淡染选区与等宽字体对齐。
+                </p>
+
+                <div class="turn-actions">
+                  <button type="button">复制回复</button>
+                  <button type="button">查看 Diff</button>
+                  <button type="button">重新生成</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer">
+              <textarea placeholder="输入消息，或拖入文件开始对话…" aria-label="对话输入框"></textarea>
+              <div class="composer-bar">
+                <div class="bar-left">
+                  <button class="icon-btn" type="button">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 2.5v9M2.5 7h9"/></svg>
+                    附件
+                  </button>
+                  <button class="icon-btn" type="button">Agent 模式</button>
+                </div>
+                <button class="send-btn" type="button" aria-label="发送消息">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V3M3.5 6.5 7 3l3.5 3.5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const sheet = document.getElementById('theme-sheet');
+      const modeBtns = document.querySelectorAll('.seg-btn');
+      const swatches = document.querySelectorAll('.swatch');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          const mode = btn.dataset.mode;
+          root.classList.toggle('baseline-mode', mode === 'baseline');
+          sheet.disabled = mode === 'baseline';
+          if (mode === 'light') {
+            root.dataset.theme = 'light';
+            root.removeAttribute('data-contrast');
+          } else if (mode === 'dark') {
+            root.dataset.theme = 'dark';
+            root.removeAttribute('data-contrast');
+          } else if (mode === 'contrast') {
+            root.dataset.contrast = 'high';
+          } else {
+            root.dataset.theme = 'dark';
+            root.removeAttribute('data-contrast');
+          }
+        });
+      });
+
+      swatches.forEach((sw) => {
+        sw.addEventListener('click', () => {
+          swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === sw)));
+          const accent = sw.dataset.accent;
+          if (accent === 'vermilion') {
+            root.removeAttribute('data-monolith-accent');
+          } else {
+            root.dataset.monolithAccent = accent;
+          }
+        });
+      });
+
+      document.getElementById('copy-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = '复制'; }, 1200);
+      });
+    </script>
+  </body>
+</html>

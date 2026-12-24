@@ -1,0 +1,534 @@
+{
+  "totalCssFiles": 733,
+  "filesDefiningVars": 516,
+  "totalUniqueVarsAcrossAllCss": 3555,
+  "mainCssVars": 2109,
+  "asyncOnlyUniqueVars": 1446,
+  "subsetCopiesOfMain": [
+    "webview/assets/async/7f9aada4f29d.css"
+  ],
+  "topFilesByExtraVars": [
+    {
+      "path": "webview/assets/async/ceeb68955cf3.css",
+      "bytes": 40810,
+      "uniqueVars": 290,
+      "extraVarsNotInMain": 290,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/ff6d6fec5689.css",
+      "bytes": 116133,
+      "uniqueVars": 250,
+      "extraVarsNotInMain": 172,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/bdaf5736f0a4.css",
+      "bytes": 181806,
+      "uniqueVars": 223,
+      "extraVarsNotInMain": 154,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/138e2d7b9951.css",
+      "bytes": 86961,
+      "uniqueVars": 226,
+      "extraVarsNotInMain": 154,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/e60cd19195c7.css",
+      "bytes": 131424,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 105,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/636ff2540441.css",
+      "bytes": 126330,
+      "uniqueVars": 137,
+      "extraVarsNotInMain": 101,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/78d4628caf12.css",
+      "bytes": 121943,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 101,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/8700ac1106ae.css",
+      "bytes": 125451,
+      "uniqueVars": 109,
+      "extraVarsNotInMain": 82,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/a52a48f70321.css",
+      "bytes": 99239,
+      "uniqueVars": 130,
+      "extraVarsNotInMain": 82,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/d0d99d9abec6.css",
+      "bytes": 96168,
+      "uniqueVars": 105,
+      "extraVarsNotInMain": 78,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/2fe4ed6e9e13.css",
+      "bytes": 92560,
+      "uniqueVars": 96,
+      "extraVarsNotInMain": 76,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/9515ad1c443c.css",
+      "bytes": 102353,
+      "uniqueVars": 109,
+      "extraVarsNotInMain": 75,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/f0896c1a71a6.css",
+      "bytes": 112940,
+      "uniqueVars": 134,
+      "extraVarsNotInMain": 74,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/d7f2573bb65e.css",
+      "bytes": 89239,
+      "uniqueVars": 99,
+      "extraVarsNotInMain": 74,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/98ca4f4af916.css",
+      "bytes": 110543,
+      "uniqueVars": 142,
+      "extraVarsNotInMain": 73,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/a7dd35c2f1cf.css",
+      "bytes": 94309,
+      "uniqueVars": 90,
+      "extraVarsNotInMain": 73,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/2893c3a143ae.css",
+      "bytes": 87366,
+      "uniqueVars": 119,
+      "extraVarsNotInMain": 72,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/f5ded4f3b2a2.css",
+      "bytes": 99848,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 71,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/8a1e3bda5215.css",
+      "bytes": 84379,
+      "uniqueVars": 149,
+      "extraVarsNotInMain": 71,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/88a231b6a6a5.css",
+      "bytes": 103702,
+      "uniqueVars": 99,
+      "extraVarsNotInMain": 70,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/138d688a6145.css",
+      "bytes": 115086,
+      "uniqueVars": 127,
+      "extraVarsNotInMain": 69,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/44fe5ee39507.css",
+      "bytes": 95364,
+      "uniqueVars": 96,
+      "extraVarsNotInMain": 69,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/2faacabd27d6.css",
+      "bytes": 87988,
+      "uniqueVars": 118,
+      "extraVarsNotInMain": 69,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/0eb91555b5de.css",
+      "bytes": 107242,
+      "uniqueVars": 128,
+      "extraVarsNotInMain": 68,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/7aa560e26706.css",
+      "bytes": 90652,
+      "uniqueVars": 97,
+      "extraVarsNotInMain": 68,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/0e82779588cb.css",
+      "bytes": 85676,
+      "uniqueVars": 104,
+      "extraVarsNotInMain": 68,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/db29c9a0dbbd.css",
+      "bytes": 83485,
+      "uniqueVars": 88,
+      "extraVarsNotInMain": 68,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/484eeddbf295.css",
+      "bytes": 91570,
+      "uniqueVars": 130,
+      "extraVarsNotInMain": 67,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/b3d12022e3ce.css",
+      "bytes": 86012,
+      "uniqueVars": 123,
+      "extraVarsNotInMain": 67,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/9325d828ebda.css",
+      "bytes": 32609,
+      "uniqueVars": 80,
+      "extraVarsNotInMain": 67,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/d8ffc2a6ffc8.css",
+      "bytes": 72596,
+      "uniqueVars": 79,
+      "extraVarsNotInMain": 66,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/1f6f3ee97196.css",
+      "bytes": 128785,
+      "uniqueVars": 117,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/6f2a27fd88b7.css",
+      "bytes": 97972,
+      "uniqueVars": 110,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/a3d093f695d4.css",
+      "bytes": 94126,
+      "uniqueVars": 97,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/674fe5ae262d.css",
+      "bytes": 87601,
+      "uniqueVars": 92,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/342452e80587.css",
+      "bytes": 82549,
+      "uniqueVars": 136,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/b151a4363164.css",
+      "bytes": 78307,
+      "uniqueVars": 92,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/9da4074d3992.css",
+      "bytes": 77220,
+      "uniqueVars": 113,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/4dae9c3b5e0a.css",
+      "bytes": 81353,
+      "uniqueVars": 104,
+      "extraVarsNotInMain": 64,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/c34f72595a60.css",
+      "bytes": 79105,
+      "uniqueVars": 90,
+      "extraVarsNotInMain": 64,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    }
+  ],
+  "topFilesBySize": [
+    {
+      "path": "webview/assets/4ee1ff793df8.css",
+      "bytes": 1766918,
+      "uniqueVars": 2109,
+      "extraVarsNotInMain": 0,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": true
+    },
+    {
+      "path": "webview/assets/async/7f9aada4f29d.css",
+      "bytes": 1748442,
+      "uniqueVars": 2103,
+      "extraVarsNotInMain": 0,
+      "isSubsetOfMain": true,
+      "hasAppearancePreset": true
+    },
+    {
+      "path": "webview/assets/async/bdaf5736f0a4.css",
+      "bytes": 181806,
+      "uniqueVars": 223,
+      "extraVarsNotInMain": 154,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/e60cd19195c7.css",
+      "bytes": 131424,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 105,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/1f6f3ee97196.css",
+      "bytes": 128785,
+      "uniqueVars": 117,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/636ff2540441.css",
+      "bytes": 126330,
+      "uniqueVars": 137,
+      "extraVarsNotInMain": 101,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/8700ac1106ae.css",
+      "bytes": 125451,
+      "uniqueVars": 109,
+      "extraVarsNotInMain": 82,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/78d4628caf12.css",
+      "bytes": 121943,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 101,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/ff6d6fec5689.css",
+      "bytes": 116133,
+      "uniqueVars": 250,
+      "extraVarsNotInMain": 172,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/138d688a6145.css",
+      "bytes": 115086,
+      "uniqueVars": 127,
+      "extraVarsNotInMain": 69,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/1c6387d084d3.css",
+      "bytes": 113613,
+      "uniqueVars": 96,
+      "extraVarsNotInMain": 53,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/f0896c1a71a6.css",
+      "bytes": 112940,
+      "uniqueVars": 134,
+      "extraVarsNotInMain": 74,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/98ca4f4af916.css",
+      "bytes": 110543,
+      "uniqueVars": 142,
+      "extraVarsNotInMain": 73,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/0eb91555b5de.css",
+      "bytes": 107242,
+      "uniqueVars": 128,
+      "extraVarsNotInMain": 68,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/49ba41cf2d76.css",
+      "bytes": 104910,
+      "uniqueVars": 97,
+      "extraVarsNotInMain": 50,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/27d7a70e0797.css",
+      "bytes": 104136,
+      "uniqueVars": 63,
+      "extraVarsNotInMain": 51,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/88a231b6a6a5.css",
+      "bytes": 103702,
+      "uniqueVars": 99,
+      "extraVarsNotInMain": 70,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/efef9c11f81d.css",
+      "bytes": 102414,
+      "uniqueVars": 116,
+      "extraVarsNotInMain": 51,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/9515ad1c443c.css",
+      "bytes": 102353,
+      "uniqueVars": 109,
+      "extraVarsNotInMain": 75,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/e148e1b5e44c.css",
+      "bytes": 100344,
+      "uniqueVars": 85,
+      "extraVarsNotInMain": 63,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/f5ded4f3b2a2.css",
+      "bytes": 99848,
+      "uniqueVars": 145,
+      "extraVarsNotInMain": 71,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/a52a48f70321.css",
+      "bytes": 99239,
+      "uniqueVars": 130,
+      "extraVarsNotInMain": 82,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/bb31f1243093.css",
+      "bytes": 99055,
+      "uniqueVars": 90,
+      "extraVarsNotInMain": 52,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/6f2a27fd88b7.css",
+      "bytes": 97972,
+      "uniqueVars": 110,
+      "extraVarsNotInMain": 65,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    },
+    {
+      "path": "webview/assets/async/dcdedaa0be46.css",
+      "bytes": 97953,
+      "uniqueVars": 91,
+      "extraVarsNotInMain": 53,
+      "isSubsetOfMain": false,
+      "hasAppearancePreset": false
+    }
+  ]
+}

@@ -1,0 +1,4132 @@
+{
+  "mainCssPath": "webview/assets/4ee1ff793df8.css",
+  "summary": {
+    "totalRuleDeclarations": 341,
+    "totalStaticColorOccurrences": 411,
+    "uniqueStaticColors": 214,
+    "byLayer": {
+      "utilities": 403,
+      "unlayered": 4,
+      "base": 3,
+      "components": 1
+    },
+    "byScope": {
+      "component": 355,
+      "dark": 54,
+      "keyframes": 2
+    },
+    "topProperties": {
+      "background-color": 145,
+      "background-image": 100,
+      "color": 82,
+      "border-color": 39,
+      "box-shadow": 17,
+      "outline": 8,
+      "border-bottom-color": 4,
+      "stroke": 3,
+      "outline-color": 3,
+      "fill": 2,
+      "background": 2,
+      "border": 2,
+      "border-inline-color": 1,
+      "border-inline-end-color": 1,
+      "border-top-color": 1,
+      "caret-color": 1
+    },
+    "topColors": {
+      "#0000": 104,
+      "#212121": 9,
+      "#303030": 6,
+      "#111": 5,
+      "#fff": 4,
+      "#0a84ff": 4,
+      "#0d0d0d": 4,
+      "#414141": 4,
+      "#0000003d": 4,
+      "#e0e0e0": 4,
+      "#274b72": 4,
+      "#0b57d0": 3,
+      "#f7f7f7": 3,
+      "#f3f3f3": 3,
+      "#0000000a": 3,
+      "#8f8f8f": 3,
+      "#2c67c5": 3,
+      "oklab(0% 0 0/0)": 2,
+      "#dadce0": 2,
+      "#0000000f": 2,
+      "#3a83f7": 2,
+      "#04b84c": 2,
+      "#4c76b51a": 2,
+      "#ff375f": 2,
+      "#fce486": 2,
+      "#b6cbe8": 2,
+      "#0000009e": 2,
+      "#0002": 2,
+      "#252525": 2,
+      "oklab(77.8394% .0316149 -.0894219/.2)": 2,
+      "#282b34": 2,
+      "oklab(61.2928% .037193 -.114772/.9)": 2,
+      "#18191e": 2,
+      "#23252c": 2,
+      "#131313": 2,
+      "#202127": 2,
+      "#262831": 2,
+      "#353535": 2,
+      "#363636": 2,
+      "#383838": 2
+    }
+  },
+  "sampleEntriesByLayer": {
+    "components": [
+      {
+        "layer": "components",
+        "scope": "component",
+        "selector": ".ViewToggle-pjFOrG,.FastModeToggle-qGLhyE,.ResetToDefault-niy99b",
+        "property": "outline",
+        "value": "2px solid #0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 10083
+      }
+    ],
+    "base": [
+      {
+        "layer": "base",
+        "scope": "component",
+        "selector": "button,input,select,optgroup,textarea",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 272774
+      },
+      {
+        "layer": "base",
+        "scope": "component",
+        "selector": "::file-selector-button",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 272973
+      },
+      {
+        "layer": "base",
+        "scope": "component",
+        "selector": "code",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 275789
+      }
+    ],
+    "utilities": [
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".scrollbar-on-hover::-webkit-scrollbar-thumb",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 339878
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".scrollbar-on-hover::-webkit-scrollbar-track",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 340228
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".\\!border-transparent",
+        "property": "border-color",
+        "value": "#0000!important",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 484472
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#0b57d0\\]",
+        "property": "border-color",
+        "value": "#0b57d0",
+        "colors": [
+          "#0b57d0"
+        ],
+        "offset": 486058
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#4f477f\\]\\/20",
+        "property": "border-color",
+        "value": "oklab(43.2448% .0288993 -.0860685/.2)",
+        "colors": [
+          "oklab(43.2448% .0288993 -.0860685/.2)"
+        ],
+        "offset": 486100
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#8db5ff\\]\\/0",
+        "property": "border-color",
+        "value": "oklab(0% 0 0/0)",
+        "colors": [
+          "oklab(0% 0 0/0)"
+        ],
+        "offset": 486176
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#8db5ff\\]\\/70",
+        "property": "border-color",
+        "value": "oklab(77.3153% -.0156096 -.11414/.7)",
+        "colors": [
+          "oklab(77.3153% -.0156096 -.11414/.7)"
+        ],
+        "offset": 486229
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#444746\\]",
+        "property": "border-color",
+        "value": "#444746",
+        "colors": [
+          "#444746"
+        ],
+        "offset": 486304
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#D4D4D4\\]",
+        "property": "border-color",
+        "value": "#d4d4d4",
+        "colors": [
+          "#d4d4d4"
+        ],
+        "offset": 486346
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#c4c7c5\\]",
+        "property": "border-color",
+        "value": "#c4c7c5",
+        "colors": [
+          "#c4c7c5"
+        ],
+        "offset": 486388
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#dadce0\\]",
+        "property": "border-color",
+        "value": "#dadce0",
+        "colors": [
+          "#dadce0"
+        ],
+        "offset": 486430
+      },
+      {
+        "layer": "utilities",
+        "scope": "component",
+        "selector": ".border-\\[\\#f7f7f7\\]",
+        "property": "border-color",
+        "value": "#f7f7f7",
+        "colors": [
+          "#f7f7f7"
+        ],
+        "offset": 486472
+      }
+    ],
+    "unlayered": [
+      {
+        "layer": "unlayered",
+        "scope": "keyframes",
+        "selector": "5.976%,62.35%",
+        "property": "color",
+        "value": "#2b1a04",
+        "colors": [
+          "#2b1a04"
+        ],
+        "offset": 1751848
+      },
+      {
+        "layer": "unlayered",
+        "scope": "keyframes",
+        "selector": "25%,40%",
+        "property": "color",
+        "value": "#2b1a04",
+        "colors": [
+          "#2b1a04"
+        ],
+        "offset": 1752389
+      },
+      {
+        "layer": "unlayered",
+        "scope": "component",
+        "selector": "body",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 1755520
+      },
+      {
+        "layer": "unlayered",
+        "scope": "component",
+        "selector": "[data-rich-text-layout]>.ProseMirror-focused[data-has-range] br:not(.ProseMirror-trailingBreak)::selection,.ProseMirror.ProseMirror-focused [data-composer-inline-atom-selected]::selection",
+        "property": "background-color",
+        "value": "#0000",
+        "colors": [
+          "#0000"
+        ],
+        "offset": 1757900
+      }
+    ]
+  },
+  "entries": [
+    {
+      "layer": "components",
+      "scope": "component",
+      "selector": ".ViewToggle-pjFOrG,.FastModeToggle-qGLhyE,.ResetToDefault-niy99b",
+      "property": "outline",
+      "value": "2px solid #0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 10083
+    },
+    {
+      "layer": "base",
+      "scope": "component",
+      "selector": "button,input,select,optgroup,textarea",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 272774
+    },
+    {
+      "layer": "base",
+      "scope": "component",
+      "selector": "::file-selector-button",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 272973
+    },
+    {
+      "layer": "base",
+      "scope": "component",
+      "selector": "code",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 275789
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".scrollbar-on-hover::-webkit-scrollbar-thumb",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 339878
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".scrollbar-on-hover::-webkit-scrollbar-track",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 340228
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\!border-transparent",
+      "property": "border-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 484472
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#0b57d0\\]",
+      "property": "border-color",
+      "value": "#0b57d0",
+      "colors": [
+        "#0b57d0"
+      ],
+      "offset": 486058
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#4f477f\\]\\/20",
+      "property": "border-color",
+      "value": "oklab(43.2448% .0288993 -.0860685/.2)",
+      "colors": [
+        "oklab(43.2448% .0288993 -.0860685/.2)"
+      ],
+      "offset": 486100
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#8db5ff\\]\\/0",
+      "property": "border-color",
+      "value": "oklab(0% 0 0/0)",
+      "colors": [
+        "oklab(0% 0 0/0)"
+      ],
+      "offset": 486176
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#8db5ff\\]\\/70",
+      "property": "border-color",
+      "value": "oklab(77.3153% -.0156096 -.11414/.7)",
+      "colors": [
+        "oklab(77.3153% -.0156096 -.11414/.7)"
+      ],
+      "offset": 486229
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#444746\\]",
+      "property": "border-color",
+      "value": "#444746",
+      "colors": [
+        "#444746"
+      ],
+      "offset": 486304
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#D4D4D4\\]",
+      "property": "border-color",
+      "value": "#d4d4d4",
+      "colors": [
+        "#d4d4d4"
+      ],
+      "offset": 486346
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#c4c7c5\\]",
+      "property": "border-color",
+      "value": "#c4c7c5",
+      "colors": [
+        "#c4c7c5"
+      ],
+      "offset": 486388
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#dadce0\\]",
+      "property": "border-color",
+      "value": "#dadce0",
+      "colors": [
+        "#dadce0"
+      ],
+      "offset": 486430
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[\\#f7f7f7\\]",
+      "property": "border-color",
+      "value": "#f7f7f7",
+      "colors": [
+        "#f7f7f7"
+      ],
+      "offset": 486472
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[light-dark\\(rgb\\(0_0_0\\/10\\%\\)\\,var\\(--color-border\\)\\)\\]",
+      "property": "border-color",
+      "value": "light-dark(#0000001a,var(--color-border))",
+      "colors": [
+        "#0000001a"
+      ],
+      "offset": 487478
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[light-dark\\(rgba\\(13\\,13\\,13\\,0\\.06\\)\\,var\\(--color-border-subtle\\)\\)\\]",
+      "property": "border-color",
+      "value": "light-dark(#0d0d0d0f,var(--color-border-subtle))",
+      "colors": [
+        "#0d0d0d0f"
+      ],
+      "offset": 487601
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-\\[rgba\\(13\\,13\\,13\\,0\\.1\\)\\]\\!",
+      "property": "border-color",
+      "value": "#0d0d0d1a!important",
+      "colors": [
+        "#0d0d0d1a"
+      ],
+      "offset": 487863
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-transparent",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 500414
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-transparent\\!",
+      "property": "border-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 500453
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-x-transparent",
+      "property": "border-inline-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 501693
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-e-transparent",
+      "property": "border-inline-end-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 501802
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-t-transparent",
+      "property": "border-top-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 501902
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".border-b-transparent",
+      "property": "border-bottom-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 502230
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".space-preview-paper",
+      "property": "box-shadow",
+      "value": "0 4px 12px #0000000f",
+      "colors": [
+        "#0000000f"
+      ],
+      "offset": 502371
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\!bg-transparent",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 505217
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#0b57d0\\]",
+      "property": "background-color",
+      "value": "#0b57d0",
+      "colors": [
+        "#0b57d0"
+      ],
+      "offset": 513127
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#000\\]",
+      "property": "background-color",
+      "value": "#000",
+      "colors": [
+        "#000"
+      ],
+      "offset": 513169
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#2F7AF8\\]",
+      "property": "background-color",
+      "value": "#2f7af8",
+      "colors": [
+        "#2f7af8"
+      ],
+      "offset": 513205
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#2d2925\\]",
+      "property": "background-color",
+      "value": "#2d2925",
+      "colors": [
+        "#2d2925"
+      ],
+      "offset": 513247
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#3a83f7\\]",
+      "property": "background-color",
+      "value": "#3a83f7",
+      "colors": [
+        "#3a83f7"
+      ],
+      "offset": 513289
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#04b84c\\]",
+      "property": "background-color",
+      "value": "#04b84c",
+      "colors": [
+        "#04b84c"
+      ],
+      "offset": 513331
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#4c76b5\\]",
+      "property": "background-color",
+      "value": "#4c76b5",
+      "colors": [
+        "#4c76b5"
+      ],
+      "offset": 513373
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#7da8ff\\]\\/0",
+      "property": "background-color",
+      "value": "oklab(0% 0 0/0)",
+      "colors": [
+        "oklab(0% 0 0/0)"
+      ],
+      "offset": 513415
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#7da8ff\\]\\/90",
+      "property": "background-color",
+      "value": "oklab(73.7132% -.0154426 -.134284/.9)",
+      "colors": [
+        "oklab(73.7132% -.0154426 -.134284/.9)"
+      ],
+      "offset": 513468
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#8db5ff\\]\\/28",
+      "property": "background-color",
+      "value": "oklab(77.3153% -.0156096 -.11414/.28)",
+      "colors": [
+        "oklab(77.3153% -.0156096 -.11414/.28)"
+      ],
+      "offset": 513544
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#8f8f8f\\]\\/40",
+      "property": "background-color",
+      "value": "oklab(65.0041% 2.98023e-8 0/.4)",
+      "colors": [
+        "oklab(65.0041% 2.98023e-8 0/.4)"
+      ],
+      "offset": 513620
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#9ebdff\\]",
+      "property": "background-color",
+      "value": "#9ebdff",
+      "colors": [
+        "#9ebdff"
+      ],
+      "offset": 513690
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#62c76a\\]",
+      "property": "background-color",
+      "value": "#62c76a",
+      "colors": [
+        "#62c76a"
+      ],
+      "offset": 513732
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#90b8dc\\]",
+      "property": "background-color",
+      "value": "#90b8dc",
+      "colors": [
+        "#90b8dc"
+      ],
+      "offset": 513774
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#0285FF21\\]",
+      "property": "background-color",
+      "value": "#0285ff21",
+      "colors": [
+        "#0285ff21"
+      ],
+      "offset": 513816
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#685fae\\]\\/85",
+      "property": "background-color",
+      "value": "oklab(53.0751% .0348781 -.116121/.85)",
+      "colors": [
+        "oklab(53.0751% .0348781 -.116121/.85)"
+      ],
+      "offset": 513862
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#008635\\]",
+      "property": "background-color",
+      "value": "#008635",
+      "colors": [
+        "#008635"
+      ],
+      "offset": 513938
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#063084\\]",
+      "property": "background-color",
+      "value": "#063084",
+      "colors": [
+        "#063084"
+      ],
+      "offset": 513980
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#111111\\]",
+      "property": "background-color",
+      "value": "#111",
+      "colors": [
+        "#111"
+      ],
+      "offset": 514022
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#944126\\]",
+      "property": "background-color",
+      "value": "#944126",
+      "colors": [
+        "#944126"
+      ],
+      "offset": 514061
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#CFE0FF\\]",
+      "property": "background-color",
+      "value": "#cfe0ff",
+      "colors": [
+        "#cfe0ff"
+      ],
+      "offset": 514103
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#E9E9B6\\]",
+      "property": "background-color",
+      "value": "#e9e9b6",
+      "colors": [
+        "#e9e9b6"
+      ],
+      "offset": 514145
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#F3DDE9\\]",
+      "property": "background-color",
+      "value": "#f3dde9",
+      "colors": [
+        "#f3dde9"
+      ],
+      "offset": 514187
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#F3F3F3\\]",
+      "property": "background-color",
+      "value": "#f3f3f3",
+      "colors": [
+        "#f3f3f3"
+      ],
+      "offset": 514229
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#F8F8DE\\]",
+      "property": "background-color",
+      "value": "#f8f8de",
+      "colors": [
+        "#f8f8de"
+      ],
+      "offset": 514271
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#F9ECF3\\]",
+      "property": "background-color",
+      "value": "#f9ecf3",
+      "colors": [
+        "#f9ecf3"
+      ],
+      "offset": 514313
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#FB6A2229\\]",
+      "property": "background-color",
+      "value": "#fb6a2229",
+      "colors": [
+        "#fb6a2229"
+      ],
+      "offset": 514355
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#FFF8FC\\]",
+      "property": "background-color",
+      "value": "#fff8fc",
+      "colors": [
+        "#fff8fc"
+      ],
+      "offset": 514401
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#b8b98b\\]",
+      "property": "background-color",
+      "value": "#b8b98b",
+      "colors": [
+        "#b8b98b"
+      ],
+      "offset": 514483
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#dad4ca\\]",
+      "property": "background-color",
+      "value": "#dad4ca",
+      "colors": [
+        "#dad4ca"
+      ],
+      "offset": 514525
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#dadce0\\]",
+      "property": "background-color",
+      "value": "#dadce0",
+      "colors": [
+        "#dadce0"
+      ],
+      "offset": 514567
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#e6e5e5\\]",
+      "property": "background-color",
+      "value": "#e6e5e5",
+      "colors": [
+        "#e6e5e5"
+      ],
+      "offset": 514609
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#e7e7e7\\]",
+      "property": "background-color",
+      "value": "#e7e7e7",
+      "colors": [
+        "#e7e7e7"
+      ],
+      "offset": 514651
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#e26741\\]",
+      "property": "background-color",
+      "value": "#e26741",
+      "colors": [
+        "#e26741"
+      ],
+      "offset": 514693
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#ebe8e2\\]",
+      "property": "background-color",
+      "value": "#ebe8e2",
+      "colors": [
+        "#ebe8e2"
+      ],
+      "offset": 514735
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#ee6864\\]",
+      "property": "background-color",
+      "value": "#ee6864",
+      "colors": [
+        "#ee6864"
+      ],
+      "offset": 514777
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f2cb85\\]",
+      "property": "background-color",
+      "value": "#f2cb85",
+      "colors": [
+        "#f2cb85"
+      ],
+      "offset": 514819
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f4f2f8\\]",
+      "property": "background-color",
+      "value": "#f4f2f8",
+      "colors": [
+        "#f4f2f8"
+      ],
+      "offset": 514861
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f5f3ee\\]",
+      "property": "background-color",
+      "value": "#f5f3ee",
+      "colors": [
+        "#f5f3ee"
+      ],
+      "offset": 514903
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f5f4ef\\]",
+      "property": "background-color",
+      "value": "#f5f4ef",
+      "colors": [
+        "#f5f4ef"
+      ],
+      "offset": 514945
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f5f5f2\\]",
+      "property": "background-color",
+      "value": "#f5f5f2",
+      "colors": [
+        "#f5f5f2"
+      ],
+      "offset": 514987
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f7cb4e\\]",
+      "property": "background-color",
+      "value": "#f7cb4e",
+      "colors": [
+        "#f7cb4e"
+      ],
+      "offset": 515029
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f7f3ea\\]",
+      "property": "background-color",
+      "value": "#f7f3ea",
+      "colors": [
+        "#f7f3ea"
+      ],
+      "offset": 515071
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f7f5f1\\]",
+      "property": "background-color",
+      "value": "#f7f5f1",
+      "colors": [
+        "#f7f5f1"
+      ],
+      "offset": 515113
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f7f7f7\\]",
+      "property": "background-color",
+      "value": "#f7f7f7",
+      "colors": [
+        "#f7f7f7"
+      ],
+      "offset": 515155
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f7f7f7\\]\\!",
+      "property": "background-color",
+      "value": "#f7f7f7!important",
+      "colors": [
+        "#f7f7f7"
+      ],
+      "offset": 515197
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#f9f9f9\\]",
+      "property": "background-color",
+      "value": "#f9f9f9",
+      "colors": [
+        "#f9f9f9"
+      ],
+      "offset": 515251
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#fdfdfb\\]",
+      "property": "background-color",
+      "value": "#fdfdfb",
+      "colors": [
+        "#fdfdfb"
+      ],
+      "offset": 515293
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[\\#fff\\]",
+      "property": "background-color",
+      "value": "#fff",
+      "colors": [
+        "#fff"
+      ],
+      "offset": 515335
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[rgba\\(0\\,0\\,0\\,0\\.04\\)\\]",
+      "property": "background-color",
+      "value": "#0000000a",
+      "colors": [
+        "#0000000a"
+      ],
+      "offset": 522785
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[rgba\\(0\\,0\\,0\\,0\\.024\\)\\]",
+      "property": "background-color",
+      "value": "#00000006",
+      "colors": [
+        "#00000006"
+      ],
+      "offset": 522843
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-amber-100\\/90",
+      "property": "background-color",
+      "value": "#fef3c6e6",
+      "colors": [
+        "#fef3c6e6"
+      ],
+      "offset": 528599
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-amber-100\\/95",
+      "property": "background-color",
+      "value": "#fef3c6f2",
+      "colors": [
+        "#fef3c6f2"
+      ],
+      "offset": 528787
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-transparent",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 569709
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-transparent\\!",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 569748
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[background-image\\:linear-gradient\\(\\#4c76b51a_1px\\,_transparent_1px\\)\\,_linear-gradient\\(90deg\\,_\\#4c76b51a_1px\\,_transparent_1px\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(#4c76b51a 1px,#0000 1px),linear-gradient(90deg,#4c76b51a 1px,#0000 1px)",
+      "colors": [
+        "#4c76b51a",
+        "#0000",
+        "#4c76b51a",
+        "#0000"
+      ],
+      "offset": 574831
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[conic-gradient\\(from_210deg\\,\\#ff375f_0deg\\,\\#ff9f0a_48deg\\,\\#ffd60a_92deg\\,\\#30d158_142deg\\,\\#64d2ff_202deg\\,\\#0a84ff_242deg\\,\\#5e5ce6_282deg\\,\\#bf5af2_324deg\\,\\#ff375f_360deg\\)\\]",
+      "property": "background-image",
+      "value": "conic-gradient(from 210deg,#ff375f 0deg,#ff9f0a 48deg,#ffd60a 92deg,#30d158 142deg,#64d2ff 202deg,#0a84ff 242deg,#5e5ce6 282deg,#bf5af2 324deg,#ff375f 360deg)",
+      "colors": [
+        "#ff375f",
+        "#ff9f0a",
+        "#ffd60a",
+        "#30d158",
+        "#64d2ff",
+        "#0a84ff",
+        "#5e5ce6",
+        "#bf5af2",
+        "#ff375f"
+      ],
+      "offset": 575073
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(110deg\\,\\#409ed6\\,\\#88aff4\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(110deg,#409ed6,#88aff4)",
+      "colors": [
+        "#409ed6",
+        "#88aff4"
+      ],
+      "offset": 575733
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(112deg\\,transparent_30\\%\\,rgba\\(255\\,255\\,255\\,0\\.38\\)_49\\%\\,transparent_68\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(112deg,#0000 30%,#ffffff61 49%,#0000 68%)",
+      "colors": [
+        "#0000",
+        "#ffffff61",
+        "#0000"
+      ],
+      "offset": 575844
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#DFF6FF_0\\%\\,\\#BEE6FF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#dff6ff 0%,#bee6ff 100%)",
+      "colors": [
+        "#dff6ff",
+        "#bee6ff"
+      ],
+      "offset": 576024
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#E7FFF2_0\\%\\,\\#C9F3D9_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#e7fff2 0%,#c9f3d9 100%)",
+      "colors": [
+        "#e7fff2",
+        "#c9f3d9"
+      ],
+      "offset": 576153
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#EAFBFF_0\\%\\,\\#C3EDF6_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#eafbff 0%,#c3edf6 100%)",
+      "colors": [
+        "#eafbff",
+        "#c3edf6"
+      ],
+      "offset": 576282
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#EBFFF6_0\\%\\,\\#BEEBD7_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#ebfff6 0%,#beebd7 100%)",
+      "colors": [
+        "#ebfff6",
+        "#beebd7"
+      ],
+      "offset": 576411
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#F1FFE6_0\\%\\,\\#D5F2B6_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#f1ffe6 0%,#d5f2b6 100%)",
+      "colors": [
+        "#f1ffe6",
+        "#d5f2b6"
+      ],
+      "offset": 576540
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#F2EDFF_0\\%\\,\\#D7CAFF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#f2edff 0%,#d7caff 100%)",
+      "colors": [
+        "#f2edff",
+        "#d7caff"
+      ],
+      "offset": 576669
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#F9F0FF_0\\%\\,\\#FFD9EF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#f9f0ff 0%,#ffd9ef 100%)",
+      "colors": [
+        "#f9f0ff",
+        "#ffd9ef"
+      ],
+      "offset": 576798
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#FFF0E6_0\\%\\,\\#FFD3B8_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#fff0e6 0%,#ffd3b8 100%)",
+      "colors": [
+        "#fff0e6",
+        "#ffd3b8"
+      ],
+      "offset": 576927
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#FFF0FA_0\\%\\,\\#EFD1FF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#fff0fa 0%,#efd1ff 100%)",
+      "colors": [
+        "#fff0fa",
+        "#efd1ff"
+      ],
+      "offset": 577056
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#FFF3F7_0\\%\\,\\#F6DDE8_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#fff3f7 0%,#f6dde8 100%)",
+      "colors": [
+        "#fff3f7",
+        "#f6dde8"
+      ],
+      "offset": 577185
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(135deg\\,\\#FFF6DE_0\\%\\,\\#F9DFB4_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(135deg,#fff6de 0%,#f9dfb4 100%)",
+      "colors": [
+        "#fff6de",
+        "#f9dfb4"
+      ],
+      "offset": 577314
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(180deg\\,\\#FBFDFF_0\\%\\,\\#D9E8FF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(#fbfdff 0%,#d9e8ff 100%)",
+      "colors": [
+        "#fbfdff",
+        "#d9e8ff"
+      ],
+      "offset": 577443
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(180deg\\,_\\#FFFFFF_0\\%\\,_\\#EEF6FF_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(#fff 0%,#eef6ff 100%)",
+      "colors": [
+        "#fff",
+        "#eef6ff"
+      ],
+      "offset": 577565
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(180deg\\,rgba\\(33\\,33\\,33\\,0\\)_0\\.12\\%\\,rgba\\(33\\,33\\,33\\,0\\.85\\)_51\\.46\\%\\,\\#212121_72\\.79\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(#21212100 .12%,#212121d9 51.46%,#212121 72.79%)",
+      "colors": [
+        "#21212100",
+        "#212121d9",
+        "#212121"
+      ],
+      "offset": 577686
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(206\\.72deg\\,_\\#E8F4FF_2\\.34\\%\\,_\\#FFFFFF_92\\.37\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#e8f4ff 2.34%,#fff 92.37%)",
+      "colors": [
+        "#e8f4ff",
+        "#fff"
+      ],
+      "offset": 577887
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[linear-gradient\\(206\\.72deg\\,_\\#EEEFFF_2\\.34\\%\\,_\\#FFFFFF_92\\.37\\%\\)\\]",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#eeefff 2.34%,#fff 92.37%)",
+      "colors": [
+        "#eeefff",
+        "#fff"
+      ],
+      "offset": 578034
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(125\\%_70\\%_at_50\\%_0\\%\\,rgba\\(105\\,170\\,255\\,0\\.24\\)_0\\%\\,rgba\\(62\\,92\\,156\\,0\\.18\\)_32\\%\\,rgba\\(18\\,24\\,37\\,0\\.92\\)_58\\%\\,\\#0f141f_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(125% 70% at 50% 0,#69aaff3d 0%,#3e5c9c2e 32%,#121825eb 58%,#0f141f 100%)",
+      "colors": [
+        "#69aaff3d",
+        "#3e5c9c2e",
+        "#121825eb",
+        "#0f141f"
+      ],
+      "offset": 579631
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(circle_at_28\\%_18\\%\\,\\#ffd7b2_0\\%\\,\\#df7590_35\\%\\,\\#492f72_75\\%\\,\\#181a37_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(circle at 28% 18%,#ffd7b2 0%,#df7590 35%,#492f72 75%,#181a37 100%)",
+      "colors": [
+        "#ffd7b2",
+        "#df7590",
+        "#492f72",
+        "#181a37"
+      ],
+      "offset": 579902
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(circle_at_65\\%_24\\%\\,\\#8893a0_0\\%\\,\\#394251_38\\%\\,\\#11151c_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(circle at 65% 24%,#8893a0 0%,#394251 38%,#11151c 100%)",
+      "colors": [
+        "#8893a0",
+        "#394251",
+        "#11151c"
+      ],
+      "offset": 580109
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(circle_at_72\\%_15\\%\\,\\#abcce6_0\\%\\,\\#62a0f5_24\\%\\,\\#245ab7_62\\%\\,\\#172f69_100\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(circle at 72% 15%,#abcce6 0%,#62a0f5 24%,#245ab7 62%,#172f69 100%)",
+      "colors": [
+        "#abcce6",
+        "#62a0f5",
+        "#245ab7",
+        "#172f69"
+      ],
+      "offset": 580289
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(ellipse_at_center\\,rgba\\(166\\,242\\,255\\,0\\.58\\)_0\\%\\,rgba\\(78\\,143\\,255\\,0\\.46\\)_46\\%\\,transparent_74\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(#a6f2ff94 0%,#4e8fff75 46%,#0000 74%)",
+      "colors": [
+        "#a6f2ff94",
+        "#4e8fff75",
+        "#0000"
+      ],
+      "offset": 580496
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(ellipse_at_center\\,rgba\\(190\\,235\\,181\\,0\\.54\\)_0\\%\\,rgba\\(255\\,205\\,132\\,0\\.44\\)_46\\%\\,transparent_74\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(#beebb58a 0%,#ffcd8470 46%,#0000 74%)",
+      "colors": [
+        "#beebb58a",
+        "#ffcd8470",
+        "#0000"
+      ],
+      "offset": 580698
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(ellipse_at_center\\,rgba\\(195\\,208\\,255\\,0\\.58\\)_0\\%\\,rgba\\(225\\,203\\,245\\,0\\.38\\)_36\\%\\,rgba\\(255\\,216\\,200\\,0\\.35\\)_64\\%\\,transparent_88\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(#c3d0ff94 0%,#e1cbf561 36%,#ffd8c859 64%,#0000 88%)",
+      "colors": [
+        "#c3d0ff94",
+        "#e1cbf561",
+        "#ffd8c859",
+        "#0000"
+      ],
+      "offset": 580901
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(ellipse_at_center\\,rgba\\(210\\,222\\,255\\,0\\.62\\)_0\\%\\,rgba\\(255\\,222\\,214\\,0\\.46\\)_42\\%\\,transparent_74\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(#d2deff9e 0%,#ffded675 42%,#0000 74%)",
+      "colors": [
+        "#d2deff9e",
+        "#ffded675",
+        "#0000"
+      ],
+      "offset": 581153
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-\\[radial-gradient\\(ellipse_at_center\\,rgba\\(255\\,229\\,141\\,0\\.54\\)_0\\%\\,rgba\\(255\\,178\\,107\\,0\\.4\\)_46\\%\\,transparent_74\\%\\)\\]",
+      "property": "background-image",
+      "value": "radial-gradient(#ffe58d8a 0%,#ffb26b66 46%,#0000 74%)",
+      "colors": [
+        "#ffe58d8a",
+        "#ffb26b66",
+        "#0000"
+      ],
+      "offset": 581356
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-daybreak-veil",
+      "property": "background-image",
+      "value": "linear-gradient(100deg,#fdf0bc,#fce486 40%,#fad264)",
+      "colors": [
+        "#fdf0bc",
+        "#fce486",
+        "#fad264"
+      ],
+      "offset": 581853
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".bg-daybreak-wash",
+      "property": "background-image",
+      "value": "linear-gradient(108deg,#f38d24,#f7bc3c 52%,#fce486)",
+      "colors": [
+        "#f38d24",
+        "#f7bc3c",
+        "#fce486"
+      ],
+      "offset": 581940
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".fill-\\[\\#b6cbe8\\]",
+      "property": "fill",
+      "value": "#b6cbe8",
+      "colors": [
+        "#b6cbe8"
+      ],
+      "offset": 617285
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".fill-transparent",
+      "property": "fill",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 618447
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".stroke-\\[\\#a1badb\\]",
+      "property": "stroke",
+      "value": "#a1badb",
+      "colors": [
+        "#a1badb"
+      ],
+      "offset": 618512
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".stroke-\\[\\#b6cbe8\\]",
+      "property": "stroke",
+      "value": "#b6cbe8",
+      "colors": [
+        "#b6cbe8"
+      ],
+      "offset": 618548
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".stroke-transparent",
+      "property": "stroke",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 619093
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0A84FF\\]",
+      "property": "color",
+      "value": "#0a84ff",
+      "colors": [
+        "#0a84ff"
+      ],
+      "offset": 687144
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0D0D0D\\]\\!",
+      "property": "color",
+      "value": "#0d0d0d!important",
+      "colors": [
+        "#0d0d0d"
+      ],
+      "offset": 687177
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0b57d0\\]",
+      "property": "color",
+      "value": "#0b57d0",
+      "colors": [
+        "#0b57d0"
+      ],
+      "offset": 687222
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0d0d0d\\]",
+      "property": "color",
+      "value": "#0d0d0d",
+      "colors": [
+        "#0d0d0d"
+      ],
+      "offset": 687255
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0d0d0d\\]\\!",
+      "property": "color",
+      "value": "#0d0d0d!important",
+      "colors": [
+        "#0d0d0d"
+      ],
+      "offset": 687288
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#1d1d1f\\]",
+      "property": "color",
+      "value": "#1d1d1f",
+      "colors": [
+        "#1d1d1f"
+      ],
+      "offset": 687333
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#1f1f1f\\]",
+      "property": "color",
+      "value": "#1f1f1f",
+      "colors": [
+        "#1f1f1f"
+      ],
+      "offset": 687366
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#3a83f7\\]",
+      "property": "color",
+      "value": "#3a83f7",
+      "colors": [
+        "#3a83f7"
+      ],
+      "offset": 687399
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#004F99\\]",
+      "property": "color",
+      "value": "#004f99",
+      "colors": [
+        "#004f99"
+      ],
+      "offset": 687432
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#04b84c\\]",
+      "property": "color",
+      "value": "#04b84c",
+      "colors": [
+        "#04b84c"
+      ],
+      "offset": 687465
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#5d5d5d\\]",
+      "property": "color",
+      "value": "#5d5d5d",
+      "colors": [
+        "#5d5d5d"
+      ],
+      "offset": 687498
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#007aff\\]",
+      "property": "color",
+      "value": "#007aff",
+      "colors": [
+        "#007aff"
+      ],
+      "offset": 687531
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#8f8f8f\\]",
+      "property": "color",
+      "value": "#8f8f8f",
+      "colors": [
+        "#8f8f8f"
+      ],
+      "offset": 687564
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#8f8f8f\\]\\!",
+      "property": "color",
+      "value": "#8f8f8f!important",
+      "colors": [
+        "#8f8f8f"
+      ],
+      "offset": 687597
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#53b559\\]",
+      "property": "color",
+      "value": "#53b559",
+      "colors": [
+        "#53b559"
+      ],
+      "offset": 687642
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0088ff\\]",
+      "property": "color",
+      "value": "#08f",
+      "colors": [
+        "#08f"
+      ],
+      "offset": 687675
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#111\\]",
+      "property": "color",
+      "value": "#111",
+      "colors": [
+        "#111"
+      ],
+      "offset": 687705
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#0285ff\\]",
+      "property": "color",
+      "value": "#0285ff",
+      "colors": [
+        "#0285ff"
+      ],
+      "offset": 687732
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#923B0F\\]",
+      "property": "color",
+      "value": "#923b0f",
+      "colors": [
+        "#923b0f"
+      ],
+      "offset": 687765
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#924ff7\\]",
+      "property": "color",
+      "value": "#924ff7",
+      "colors": [
+        "#924ff7"
+      ],
+      "offset": 687798
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#003087\\]",
+      "property": "color",
+      "value": "#003087",
+      "colors": [
+        "#003087"
+      ],
+      "offset": 687831
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#5856d6\\]",
+      "property": "color",
+      "value": "#5856d6",
+      "colors": [
+        "#5856d6"
+      ],
+      "offset": 687864
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#16853f\\]",
+      "property": "color",
+      "value": "#16853f",
+      "colors": [
+        "#16853f"
+      ],
+      "offset": 687897
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#30313d\\]",
+      "property": "color",
+      "value": "#30313d",
+      "colors": [
+        "#30313d"
+      ],
+      "offset": 687930
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#171717\\]",
+      "property": "color",
+      "value": "#171717",
+      "colors": [
+        "#171717"
+      ],
+      "offset": 687963
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#667085\\]",
+      "property": "color",
+      "value": "#667085",
+      "colors": [
+        "#667085"
+      ],
+      "offset": 687996
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#707070\\]",
+      "property": "color",
+      "value": "#707070",
+      "colors": [
+        "#707070"
+      ],
+      "offset": 688029
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#767676\\]",
+      "property": "color",
+      "value": "#767676",
+      "colors": [
+        "#767676"
+      ],
+      "offset": 688062
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#C24343\\]",
+      "property": "color",
+      "value": "#c24343",
+      "colors": [
+        "#c24343"
+      ],
+      "offset": 688125
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#c9b1f6\\]",
+      "property": "color",
+      "value": "#c9b1f6",
+      "colors": [
+        "#c9b1f6"
+      ],
+      "offset": 688158
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#df1b41\\]",
+      "property": "color",
+      "value": "#df1b41",
+      "colors": [
+        "#df1b41"
+      ],
+      "offset": 688191
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#e8effa\\]",
+      "property": "color",
+      "value": "#e8effa",
+      "colors": [
+        "#e8effa"
+      ],
+      "offset": 688224
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#ee7c37\\]",
+      "property": "color",
+      "value": "#ee7c37",
+      "colors": [
+        "#ee7c37"
+      ],
+      "offset": 688257
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#f6c8c6\\]",
+      "property": "color",
+      "value": "#f6c8c6",
+      "colors": [
+        "#f6c8c6"
+      ],
+      "offset": 688290
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#f8d45d\\]",
+      "property": "color",
+      "value": "#f8d45d",
+      "colors": [
+        "#f8d45d"
+      ],
+      "offset": 688323
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#fa423e\\]",
+      "property": "color",
+      "value": "#fa423e",
+      "colors": [
+        "#fa423e"
+      ],
+      "offset": 688356
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#fb6a22\\]",
+      "property": "color",
+      "value": "#fb6a22",
+      "colors": [
+        "#fb6a22"
+      ],
+      "offset": 688389
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#fefefd\\]",
+      "property": "color",
+      "value": "#fefefd",
+      "colors": [
+        "#fefefd"
+      ],
+      "offset": 688422
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#ff66ad\\]",
+      "property": "color",
+      "value": "#ff66ad",
+      "colors": [
+        "#ff66ad"
+      ],
+      "offset": 688455
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-\\[\\#ffc300\\]",
+      "property": "color",
+      "value": "#ffc300",
+      "colors": [
+        "#ffc300"
+      ],
+      "offset": 688488
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".text-transparent",
+      "property": "color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 707148
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".caret-transparent",
+      "property": "caret-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 711542
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".shadow-widget-inline",
+      "property": "box-shadow",
+      "value": "0 4px 4px #0000000a,0 0 1px #0000009e",
+      "colors": [
+        "#0000000a",
+        "#0000009e"
+      ],
+      "offset": 739863
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".shadow-widget-inline:where([data-theme=dark])",
+      "property": "box-shadow",
+      "value": "0 0 0 1px #414141,0 4px 14px #0000003d",
+      "colors": [
+        "#414141",
+        "#0000003d"
+      ],
+      "offset": 739934
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".shadow-widget-inline:where(:not([data-theme]))",
+      "property": "box-shadow",
+      "value": "0 0 0 1px #414141,0 4px 14px #0000003d",
+      "colors": [
+        "#414141",
+        "#0000003d"
+      ],
+      "offset": 740070
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[box-shadow\\:0_4px_8px_rgba\\(0\\,0\\,0\\,0\\.05\\)\\]",
+      "property": "box-shadow",
+      "value": "0 4px 8px #0000000d",
+      "colors": [
+        "#0000000d"
+      ],
+      "offset": 740169
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[box-shadow\\:0_8px_24px_rgba\\(0\\,0\\,0\\,0\\.08\\)\\]",
+      "property": "box-shadow",
+      "value": "0 8px 24px #00000014",
+      "colors": [
+        "#00000014"
+      ],
+      "offset": 740250
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[box-shadow\\:inset_0_0_0_1px_var\\(--color-border\\)\\,0_2px_10px_\\#0000000c\\]",
+      "property": "box-shadow",
+      "value": "inset 0 0 0 1px var(--color-border),0 2px 10px #0000000c",
+      "colors": [
+        "#0000000c"
+      ],
+      "offset": 740333
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".outline-hidden",
+      "property": "outline",
+      "value": "2px solid #0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 748076
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".outline-\\[\\#2c67c5\\]",
+      "property": "outline-color",
+      "value": "#2c67c5",
+      "colors": [
+        "#2c67c5"
+      ],
+      "offset": 748780
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[background\\:radial-gradient\\(ellipse_at_center\\,_transparent_36\\%\\,_\\#0002_100\\%\\)\\]",
+      "property": "background",
+      "value": "radial-gradient(#0000 36%,#0002 100%)",
+      "colors": [
+        "#0000",
+        "#0002"
+      ],
+      "offset": 832278
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[border\\:1\\.5px_solid_\\#111\\]",
+      "property": "border",
+      "value": "1.5px solid #111",
+      "colors": [
+        "#111"
+      ],
+      "offset": 833570
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[border\\:1px_solid_\\#0002\\]",
+      "property": "border",
+      "value": "1px solid #0002",
+      "colors": [
+        "#0002"
+      ],
+      "offset": 833626
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".not-hover\\:not-focus-visible\\:bg-transparent:not(:hover):not(:focus-visible)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 842918
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".not-hover\\:not-focus-visible\\:bg-transparent:not(:focus-visible)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 843052
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-not-data-\\[picked\\=true\\]\\/artwork-palette\\:\\[outline\\:3px_solid_\\#252525\\]:is(:where(.group\\/artwork-palette):not([data-picked=true]) :where(.group-not-data-\\[picked\\=true\\]\\/artwork-palette\\:\\[outline\\:3px_solid",
+      "property": "outline",
+      "value": "3px solid #252525",
+      "colors": [
+        "#252525"
+      ],
+      "offset": 849580
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-not-disabled\\/share-access\\:group-hover\\/share-access\\:bg-transparent:is(:where(.group\\/share-access):not(:disabled) :where(.group-not-disabled\\/share-access\\:group-hover\\/share-access\\:bg-transparent)):is(:where(",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 913329
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-focus-visible\\/share-access\\:bg-transparent:is(:where(.group\\/share-access):focus-visible :where(.group-focus-visible\\/share-access\\:bg-transparent))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 935939
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-aria-expanded\\/share-access\\:bg-transparent:is(:where(.group\\/share-access)[aria-expanded=true] :where(.group-aria-expanded\\/share-access\\:bg-transparent))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 957044
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-aria-selected\\/labeled-icon\\:border-transparent:is(:where(.group\\/labeled-icon)[aria-selected=true] :where(.group-aria-selected\\/labeled-icon\\:border-transparent))",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 957415
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-data-\\[density\\=form\\]\\/settings\\:bg-transparent:is(:where(.group\\/settings)[data-density=form] :where(.group-data-\\[density\\=form\\]\\/settings\\:bg-transparent))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 964438
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".group-data-\\[picked\\=true\\]\\/artwork-palette\\:\\[outline\\:3px_solid_\\#252525\\]:is(:where(.group\\/artwork-palette)[data-picked=true] :where(.group-data-\\[picked\\=true\\]\\/artwork-palette\\:\\[outline\\:3px_solid_\\#252525\\]))",
+      "property": "outline",
+      "value": "3px solid #252525",
+      "colors": [
+        "#252525"
+      ],
+      "offset": 970146
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".peer-focus-visible\\:outline-\\[\\#2c67c5\\]:is(:where(.peer):focus-visible~:where(.peer-focus-visible\\:outline-\\[\\#2c67c5\\]))",
+      "property": "outline-color",
+      "value": "#2c67c5",
+      "colors": [
+        "#2c67c5"
+      ],
+      "offset": 999134
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".before\\:border-transparent:before",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1014701
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".after\\:border-b-transparent:after",
+      "property": "border-bottom-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1029955
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".only\\:border-transparent:only-child",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1045462
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".hover\\:border-transparent:hover",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1055244
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".hover\\:\\!bg-transparent:hover",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1055296
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".hover\\:bg-transparent:hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1064724
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".hover\\:not-focus\\:bg-transparent:hover:not(:focus)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1069855
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".not-disabled\\:not-aria-disabled\\:hover\\:bg-transparent:not(:disabled):not([aria-disabled=true]):hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1077968
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus\\:border-\\[\\#0d0d0d\\]\\!:focus",
+      "property": "border-color",
+      "value": "#0d0d0d!important",
+      "colors": [
+        "#0d0d0d"
+      ],
+      "offset": 1081598
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus\\:border-transparent:focus",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1081868
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus\\:\\!outline-hidden:focus",
+      "property": "outline",
+      "value": "2px solid #0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1084799
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus\\:outline-hidden:focus",
+      "property": "outline",
+      "value": "2px solid #0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1084996
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus-visible\\:border-transparent:focus-visible",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1086804
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus-visible\\:outline-hidden:focus-visible",
+      "property": "outline",
+      "value": "2px solid #0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1094374
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".focus-visible\\:outline-\\[\\#2c67c5\\]:focus-visible",
+      "property": "outline-color",
+      "value": "#2c67c5",
+      "colors": [
+        "#2c67c5"
+      ],
+      "offset": 1095627
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".enabled\\:hover\\:\\!bg-transparent:enabled:hover",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1107625
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".disabled\\:hover\\:bg-transparent:disabled:hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1116941
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".disabled\\:active\\:bg-transparent:disabled:active",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1117595
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".has-\\[\\>div\\[inert\\]\\]\\:space-preview-paper:has(>div[inert])",
+      "property": "box-shadow",
+      "value": "0 4px 12px #0000000f",
+      "colors": [
+        "#0000000f"
+      ],
+      "offset": 1145577
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[collapsed\\=true\\]\\:bg-transparent[data-collapsed=true]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1163446
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[disabled\\]\\:hover\\:bg-transparent[data-disabled]:hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1164762
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=checked\\]\\:border-\\[\\#8f8f8f\\][data-state=checked]",
+      "property": "border-color",
+      "value": "#8f8f8f",
+      "colors": [
+        "#8f8f8f"
+      ],
+      "offset": 1171706
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=checked\\]\\:border-transparent[data-state=checked]",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1172174
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=indeterminate\\]\\:border-transparent[data-state=indeterminate]",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1175132
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=open\\]\\:border-transparent[data-state=open]",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1176978
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=open\\]\\:border-b-transparent[data-state=open]",
+      "property": "border-bottom-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1177056
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=open\\]\\:bg-transparent[data-state=open]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1183375
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=unchecked\\]\\:bg-\\[\\#c4c4c4\\][data-state=unchecked]",
+      "property": "background-color",
+      "value": "#c4c4c4",
+      "colors": [
+        "#c4c4c4"
+      ],
+      "offset": 1185466
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[state\\=unchecked\\]\\:bg-transparent[data-state=unchecked]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1185833
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".max-sm\\:bg-transparent",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1259477
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:border-\\[\\#303030\\]:where([data-theme=dark])",
+      "property": "border-color",
+      "value": "#303030",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1378439
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:border-\\[\\#303030\\]:where(:not([data-theme]))",
+      "property": "border-color",
+      "value": "#303030",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1378551
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:border-\\[\\#b5adf0\\]\\/20:where([data-theme=dark])",
+      "property": "border-color",
+      "value": "oklab(77.8394% .0316149 -.0894219/.2)",
+      "colors": [
+        "oklab(77.8394% .0316149 -.0894219/.2)"
+      ],
+      "offset": 1378626
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:border-\\[\\#b5adf0\\]\\/20:where(:not([data-theme]))",
+      "property": "border-color",
+      "value": "oklab(77.8394% .0316149 -.0894219/.2)",
+      "colors": [
+        "oklab(77.8394% .0316149 -.0894219/.2)"
+      ],
+      "offset": 1378772
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:border-transparent:where([data-theme=dark])",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1380372
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:border-transparent:where(:not([data-theme]))",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1380481
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#282b34\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#282b34",
+      "colors": [
+        "#282b34"
+      ],
+      "offset": 1388232
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#282b34\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#282b34",
+      "colors": [
+        "#282b34"
+      ],
+      "offset": 1388344
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#8177c8\\]\\/90:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "oklab(61.2928% .037193 -.114772/.9)",
+      "colors": [
+        "oklab(61.2928% .037193 -.114772/.9)"
+      ],
+      "offset": 1388419
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#8177c8\\]\\/90:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "oklab(61.2928% .037193 -.114772/.9)",
+      "colors": [
+        "oklab(61.2928% .037193 -.114772/.9)"
+      ],
+      "offset": 1388563
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#18191e\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#18191e",
+      "colors": [
+        "#18191e"
+      ],
+      "offset": 1388670
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#18191e\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#18191e",
+      "colors": [
+        "#18191e"
+      ],
+      "offset": 1388782
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#23252c\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#23252c",
+      "colors": [
+        "#23252c"
+      ],
+      "offset": 1388857
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#23252c\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#23252c",
+      "colors": [
+        "#23252c"
+      ],
+      "offset": 1388969
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#131313\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#131313",
+      "colors": [
+        "#131313"
+      ],
+      "offset": 1389044
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#131313\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#131313",
+      "colors": [
+        "#131313"
+      ],
+      "offset": 1389156
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#202127\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#202127",
+      "colors": [
+        "#202127"
+      ],
+      "offset": 1389231
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#202127\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#202127",
+      "colors": [
+        "#202127"
+      ],
+      "offset": 1389343
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#212121\\]\\!:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#212121!important",
+      "colors": [
+        "#212121"
+      ],
+      "offset": 1389418
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#212121\\]\\!:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#212121!important",
+      "colors": [
+        "#212121"
+      ],
+      "offset": 1389542
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#262831\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#262831",
+      "colors": [
+        "#262831"
+      ],
+      "offset": 1389629
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#262831\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#262831",
+      "colors": [
+        "#262831"
+      ],
+      "offset": 1389741
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#303030\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#303030",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1389816
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#303030\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#303030",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1389928
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#303030\\]\\!:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#303030!important",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1390003
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#303030\\]\\!:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#303030!important",
+      "colors": [
+        "#303030"
+      ],
+      "offset": 1390127
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#353535\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#353535",
+      "colors": [
+        "#353535"
+      ],
+      "offset": 1390214
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#353535\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#353535",
+      "colors": [
+        "#353535"
+      ],
+      "offset": 1390326
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#363636\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#363636",
+      "colors": [
+        "#363636"
+      ],
+      "offset": 1390401
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#363636\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#363636",
+      "colors": [
+        "#363636"
+      ],
+      "offset": 1390513
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#383838\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#383838",
+      "colors": [
+        "#383838"
+      ],
+      "offset": 1390588
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#383838\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#383838",
+      "colors": [
+        "#383838"
+      ],
+      "offset": 1390700
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#F3F3F3\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#f3f3f3",
+      "colors": [
+        "#f3f3f3"
+      ],
+      "offset": 1390775
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#F3F3F3\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#f3f3f3",
+      "colors": [
+        "#f3f3f3"
+      ],
+      "offset": 1390887
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#afafaf\\]\\/40:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "oklab(75.4017% 2.98023e-8 0/.4)",
+      "colors": [
+        "oklab(75.4017% 2.98023e-8 0/.4)"
+      ],
+      "offset": 1390962
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#afafaf\\]\\/40:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "oklab(75.4017% 2.98023e-8 0/.4)",
+      "colors": [
+        "oklab(75.4017% 2.98023e-8 0/.4)"
+      ],
+      "offset": 1391102
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[\\#e0e0e0\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#e0e0e0",
+      "colors": [
+        "#e0e0e0"
+      ],
+      "offset": 1391205
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[\\#e0e0e0\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#e0e0e0",
+      "colors": [
+        "#e0e0e0"
+      ],
+      "offset": 1391317
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[rgba\\(255\\,255\\,255\\,0\\.04\\)\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#ffffff0a",
+      "colors": [
+        "#ffffff0a"
+      ],
+      "offset": 1392032
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[rgba\\(255\\,255\\,255\\,0\\.04\\)\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#ffffff0a",
+      "colors": [
+        "#ffffff0a"
+      ],
+      "offset": 1392166
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[rgba\\(255\\,255\\,255\\,0\\.06\\)\\]:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#ffffff0f",
+      "colors": [
+        "#ffffff0f"
+      ],
+      "offset": 1392263
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[rgba\\(255\\,255\\,255\\,0\\.06\\)\\]:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#ffffff0f",
+      "colors": [
+        "#ffffff0f"
+      ],
+      "offset": 1392397
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-transparent:where([data-theme=dark])",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1407099
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-transparent:where(:not([data-theme]))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1407208
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(180deg\\,_\\#212121_0\\%\\,_\\#274B72_100\\%\\)\\]:where([data-theme=dark])",
+      "property": "background-image",
+      "value": "linear-gradient(#212121 0%,#274b72 100%)",
+      "colors": [
+        "#212121",
+        "#274b72"
+      ],
+      "offset": 1412197
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(180deg\\,_\\#212121_0\\%\\,_\\#274B72_100\\%\\)\\]:where(:not([data-theme]))",
+      "property": "background-image",
+      "value": "linear-gradient(#212121 0%,#274b72 100%)",
+      "colors": [
+        "#212121",
+        "#274b72"
+      ],
+      "offset": 1412391
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(206\\.72deg\\,_\\#274B72_2\\.34\\%\\,_\\#212121_92\\.37\\%\\)\\]:where([data-theme=dark])",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#274b72 2.34%,#212121 92.37%)",
+      "colors": [
+        "#274b72",
+        "#212121"
+      ],
+      "offset": 1412548
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(206\\.72deg\\,_\\#274B72_2\\.34\\%\\,_\\#212121_92\\.37\\%\\)\\]:where(:not([data-theme]))",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#274b72 2.34%,#212121 92.37%)",
+      "colors": [
+        "#274b72",
+        "#212121"
+      ],
+      "offset": 1412768
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(206\\.72deg\\,_\\#30305F_2\\.34\\%\\,_\\#212121_92\\.37\\%\\)\\]:where([data-theme=dark])",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#30305f 2.34%,#212121 92.37%)",
+      "colors": [
+        "#30305f",
+        "#212121"
+      ],
+      "offset": 1412951
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:bg-\\[linear-gradient\\(206\\.72deg\\,_\\#30305F_2\\.34\\%\\,_\\#212121_92\\.37\\%\\)\\]:where(:not([data-theme]))",
+      "property": "background-image",
+      "value": "linear-gradient(206.72deg,#30305f 2.34%,#212121 92.37%)",
+      "colors": [
+        "#30305f",
+        "#212121"
+      ],
+      "offset": 1413171
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#0A84FF\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#0a84ff",
+      "colors": [
+        "#0a84ff"
+      ],
+      "offset": 1424822
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#0A84FF\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#0a84ff",
+      "colors": [
+        "#0a84ff"
+      ],
+      "offset": 1424925
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#2c2c2c\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#2c2c2c",
+      "colors": [
+        "#2c2c2c"
+      ],
+      "offset": 1424991
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#2c2c2c\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#2c2c2c",
+      "colors": [
+        "#2c2c2c"
+      ],
+      "offset": 1425094
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#7CC4FF\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#7cc4ff",
+      "colors": [
+        "#7cc4ff"
+      ],
+      "offset": 1425160
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#7CC4FF\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#7cc4ff",
+      "colors": [
+        "#7cc4ff"
+      ],
+      "offset": 1425263
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#40c977\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#40c977",
+      "colors": [
+        "#40c977"
+      ],
+      "offset": 1425329
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#40c977\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#40c977",
+      "colors": [
+        "#40c977"
+      ],
+      "offset": 1425432
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#339cff\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#339cff",
+      "colors": [
+        "#339cff"
+      ],
+      "offset": 1425498
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#339cff\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#339cff",
+      "colors": [
+        "#339cff"
+      ],
+      "offset": 1425601
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#111111\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#111",
+      "colors": [
+        "#111"
+      ],
+      "offset": 1425667
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#111111\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#111",
+      "colors": [
+        "#111"
+      ],
+      "offset": 1425767
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#A5A5A5\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#a5a5a5",
+      "colors": [
+        "#a5a5a5"
+      ],
+      "offset": 1425830
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#A5A5A5\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#a5a5a5",
+      "colors": [
+        "#a5a5a5"
+      ],
+      "offset": 1425933
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#FF8B8B\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ff8b8b",
+      "colors": [
+        "#ff8b8b"
+      ],
+      "offset": 1425999
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#FF8B8B\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ff8b8b",
+      "colors": [
+        "#ff8b8b"
+      ],
+      "offset": 1426102
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#a3a3a3\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#a3a3a3",
+      "colors": [
+        "#a3a3a3"
+      ],
+      "offset": 1426168
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#a3a3a3\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#a3a3a3",
+      "colors": [
+        "#a3a3a3"
+      ],
+      "offset": 1426271
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#a4cdfb\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#a4cdfb",
+      "colors": [
+        "#a4cdfb"
+      ],
+      "offset": 1426337
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#a4cdfb\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#a4cdfb",
+      "colors": [
+        "#a4cdfb"
+      ],
+      "offset": 1426440
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ad7bf9\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ad7bf9",
+      "colors": [
+        "#ad7bf9"
+      ],
+      "offset": 1426506
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ad7bf9\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ad7bf9",
+      "colors": [
+        "#ad7bf9"
+      ],
+      "offset": 1426609
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#afafaf\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#afafaf",
+      "colors": [
+        "#afafaf"
+      ],
+      "offset": 1426675
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#afafaf\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#afafaf",
+      "colors": [
+        "#afafaf"
+      ],
+      "offset": 1426778
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#e0e0e0\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#e0e0e0",
+      "colors": [
+        "#e0e0e0"
+      ],
+      "offset": 1426844
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#e0e0e0\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#e0e0e0",
+      "colors": [
+        "#e0e0e0"
+      ],
+      "offset": 1426947
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ff8cc1\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ff8cc1",
+      "colors": [
+        "#ff8cc1"
+      ],
+      "offset": 1427013
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ff8cc1\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ff8cc1",
+      "colors": [
+        "#ff8cc1"
+      ],
+      "offset": 1427116
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ff6764\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ff6764",
+      "colors": [
+        "#ff6764"
+      ],
+      "offset": 1427182
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ff6764\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ff6764",
+      "colors": [
+        "#ff6764"
+      ],
+      "offset": 1427285
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ff8549\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ff8549",
+      "colors": [
+        "#ff8549"
+      ],
+      "offset": 1427351
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ff8549\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ff8549",
+      "colors": [
+        "#ff8549"
+      ],
+      "offset": 1427454
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ffaaa5\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ffaaa5",
+      "colors": [
+        "#ffaaa5"
+      ],
+      "offset": 1427520
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ffaaa5\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ffaaa5",
+      "colors": [
+        "#ffaaa5"
+      ],
+      "offset": 1427623
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:text-\\[\\#ffd240\\]:where([data-theme=dark])",
+      "property": "color",
+      "value": "#ffd240",
+      "colors": [
+        "#ffd240"
+      ],
+      "offset": 1427689
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:text-\\[\\#ffd240\\]:where(:not([data-theme]))",
+      "property": "color",
+      "value": "#ffd240",
+      "colors": [
+        "#ffd240"
+      ],
+      "offset": 1427792
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:group-data-\\[density\\=form\\]\\/settings\\:bg-transparent:where([data-theme=dark]):is(:where(.group\\/settings)[data-density=form] :where(.dark\\:group-data-\\[density\\=form\\]\\/settings\\:bg-transparent))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1467763
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:group-data-\\[density\\=form\\]\\/settings\\:bg-transparent:where(:not([data-theme])):is(:where(.group\\/settings)[data-density=form] :where(.dark\\:group-data-\\[density\\=form\\]\\/settings\\:bg-transparent))",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1468030
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:placeholder\\:text-\\[\\#999\\]:where([data-theme=dark])::placeholder",
+      "property": "color",
+      "value": "#999",
+      "colors": [
+        "#999"
+      ],
+      "offset": 1471496
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:placeholder\\:text-\\[\\#999\\]:where(:not([data-theme]))::placeholder",
+      "property": "color",
+      "value": "#999",
+      "colors": [
+        "#999"
+      ],
+      "offset": 1471619
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:hover\\:bg-transparent:where([data-theme=dark]):hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1475032
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:hover\\:bg-transparent:where(:not([data-theme])):hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1475176
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".dark\\:data-\\[state\\=unchecked\\]\\:bg-transparent:where([data-theme=dark])[data-state=unchecked]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1488879
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".dark\\:data-\\[state\\=unchecked\\]\\:bg-transparent:where(:not([data-theme]))[data-state=unchecked]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1489037
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".motion-safe\\:starting\\:bg-transparent:where(:root[data-reduced-motion=false] .motion-safe\\:starting\\:bg-transparent)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1492409
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".motion-safe\\:starting\\:bg-transparent:where(:root:not([data-reduced-motion]) .motion-safe\\:starting\\:bg-transparent)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1492613
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".browser\\:shadow-widget-inline:where([data-codex-window-type=browser] .browser\\:shadow-widget-inline)",
+      "property": "box-shadow",
+      "value": "0 4px 4px #0000000a,0 0 1px #0000009e",
+      "colors": [
+        "#0000000a",
+        "#0000009e"
+      ],
+      "offset": 1530781
+    },
+    {
+      "layer": "utilities",
+      "scope": "dark",
+      "selector": ".browser\\:shadow-widget-inline:where([data-codex-window-type=browser] .browser\\:shadow-widget-inline):where([data-theme=dark])",
+      "property": "box-shadow",
+      "value": "0 0 0 1px #414141,0 4px 14px #0000003d",
+      "colors": [
+        "#414141",
+        "#0000003d"
+      ],
+      "offset": 1530932
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".browser\\:shadow-widget-inline:where([data-codex-window-type=browser] .browser\\:shadow-widget-inline):where(:not([data-theme]))",
+      "property": "box-shadow",
+      "value": "0 0 0 1px #414141,0 4px 14px #0000003d",
+      "colors": [
+        "#414141",
+        "#0000003d"
+      ],
+      "offset": 1531148
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".not-disabled\\:not-aria-disabled\\:bordered-feedback\\:border-transparent:not(:disabled):not([aria-disabled=true]):where(:root[data-codex-window-type=electron],:root[data-codex-window-type=electron] *):active",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1547157
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".not-disabled\\:not-aria-disabled\\:bordered-feedback\\:border-transparent:not(:disabled):not([aria-disabled=true]):not(:where(:root[data-codex-window-type=electron],:root[data-codex-window-type=electron] *)):hover",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1547404
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".electron\\:\\!bg-transparent:where(:is([data-codex-window-type=browser],[data-codex-window-type=electron]) .electron\\:\\!bg-transparent)",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1562862
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".electron\\:bg-transparent:where(:is([data-codex-window-type=browser],[data-codex-window-type=electron]) .electron\\:bg-transparent)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1563191
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".extension\\:bg-transparent:where([data-codex-window-type=extension] .extension\\:bg-transparent)",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1574631
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".windows\\:scrollbar-on-hover:where(:root[data-codex-os=win32] .windows\\:scrollbar-on-hover)::-webkit-scrollbar-thumb",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1579574
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".windows\\:scrollbar-on-hover:where(:root[data-codex-os=win32] .windows\\:scrollbar-on-hover)::-webkit-scrollbar-track",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1580140
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_\\[data-plugin-contextual-sidebar-collapse\\]\\]\\:before\\:bg-transparent\\! [data-plugin-contextual-sidebar-collapse]:before",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1601765
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_\\[data-slide-stack\\]\\]\\:bg-transparent [data-slide-stack]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1602470
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_button\\[aria-haspopup\\=menu\\]\\:focus-visible\\]\\:bg-transparent button[aria-haspopup=menu]:focus-visible",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1613003
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".data-\\[dropdown-focus\\=pointer\\]\\:\\[\\&_button\\[aria-haspopup\\]\\:focus-visible\\]\\:outline-hidden[data-dropdown-focus=pointer] button[aria-haspopup]:focus-visible",
+      "property": "outline",
+      "value": "2px solid #0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1614117
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_form_button\\[type\\=button\\]\\]\\:bg-transparent form button[type=button]",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1617012
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_textarea\\]\\:bg-transparent textarea",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1624877
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_textarea\\:enabled\\:hover\\]\\:bg-transparent textarea:enabled:hover",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1626493
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&_textarea\\:focus\\]\\:bg-transparent textarea:focus",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1626671
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:-moz-range-thumb\\]\\:border-transparent::-moz-range-thumb",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1629836
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:-moz-range-track\\]\\:bg-transparent::-moz-range-track",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1630796
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:-webkit-scrollbar-thumb\\]\\:border-transparent::-webkit-scrollbar-thumb",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1633058
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:-webkit-slider-runnable-track\\]\\:bg-transparent::-webkit-slider-runnable-track",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1633494
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:-webkit-slider-thumb\\]\\:border-transparent::-webkit-slider-thumb",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1634592
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:\\:selection\\]\\:text-transparent::selection",
+      "property": "color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1635478
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:has\\(\\+_\\:hover\\)\\]\\:border-transparent:has(+:hover),.\\[\\&\\:has\\(\\+_\\[data-appgen-row\\]\\:hover\\)\\]\\:border-transparent:has(+[data-appgen-row]:hover)",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1635956
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:has\\(\\+_\\[data-project-row-wrapper\\]\\:has\\(\\>_\\[data-project-row\\]\\:hover\\)\\)\\]\\:border-b-transparent:has(+[data-project-row-wrapper]:has(>[data-project-row]:hover)),.\\[\\&\\:has\\(\\+_\\[data-projects-rows\\]\\>\\[data-p",
+      "property": "border-bottom-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1636131
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\:not\\(\\:focus-within\\)_\\[cmdk-item\\]\\[aria-selected\\=true\\]\\:not\\(\\:hover\\)\\]\\:bg-transparent\\!:not(:focus-within) [cmdk-item][aria-selected=true]:not(:hover)",
+      "property": "background-color",
+      "value": "#0000!important",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1638623
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\&\\>code\\]\\:bg-transparent>code",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1651767
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": ".\\[\\@media\\(hover\\:hover\\)\\]\\:has-\\[\\>button\\:hover\\]\\:\\[\\&\\,\\&\\+li\\]\\:border-transparent:has(>button:hover),.\\[\\@media\\(hover\\:hover\\)\\]\\:has-\\[\\>button\\:hover\\]\\:\\[\\&\\,\\&\\+li\\]\\:border-transparent:has(>button:hover)+li",
+      "property": "border-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1681197
+    },
+    {
+      "layer": "utilities",
+      "scope": "component",
+      "selector": "[data-mask-avatar-overlap] .\\[\\[data-mask-avatar-overlap\\]_\\&\\]\\:bg-transparent",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1693026
+    },
+    {
+      "layer": "unlayered",
+      "scope": "keyframes",
+      "selector": "5.976%,62.35%",
+      "property": "color",
+      "value": "#2b1a04",
+      "colors": [
+        "#2b1a04"
+      ],
+      "offset": 1751848
+    },
+    {
+      "layer": "unlayered",
+      "scope": "keyframes",
+      "selector": "25%,40%",
+      "property": "color",
+      "value": "#2b1a04",
+      "colors": [
+        "#2b1a04"
+      ],
+      "offset": 1752389
+    },
+    {
+      "layer": "unlayered",
+      "scope": "component",
+      "selector": "body",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1755520
+    },
+    {
+      "layer": "unlayered",
+      "scope": "component",
+      "selector": "[data-rich-text-layout]>.ProseMirror-focused[data-has-range] br:not(.ProseMirror-trailingBreak)::selection,.ProseMirror.ProseMirror-focused [data-composer-inline-atom-selected]::selection",
+      "property": "background-color",
+      "value": "#0000",
+      "colors": [
+        "#0000"
+      ],
+      "offset": 1757900
+    }
+  ]
+}

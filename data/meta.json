@@ -1,0 +1,881 @@
+{
+  "generatedAt": "2026-12-24T04:03:16.845862+00:00",
+  "webviewAsar": "/usr/lib/chatgpt/resources/webview.asar",
+  "chromiumVersion": "159.0.8154.113",
+  "appVersion": "26.1215.41732",
+  "buildFlavor": "prod",
+  "brand": "chatgpt",
+  "mainCssPath": "webview/assets/4ee1ff793df8.css",
+  "mainCssBytes": 1766918,
+  "htmlEntries": {
+    "webview/index.html": {
+      "bytes": 14711,
+      "csp": {
+        "default-src": [
+          "'none'"
+        ],
+        "img-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "child-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://web-sandbox.oaiusercontent.com"
+        ],
+        "frame-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://cdn.plaid.com",
+          "https://cdn.platform.openai.com",
+          "https://chatgpt.com/backend-api/sentinel/frame.html",
+          "https://codepen.io",
+          "https://docs.google.com/document/d/",
+          "https://docs.google.com/presentation/d/",
+          "https://docs.google.com/spreadsheets/d/",
+          "https://drive.google.com/file/d/",
+          "https://embed.apple-mapkit.com/v1/embed",
+          "https://hooks.stripe.com",
+          "https://inquiry.withpersona.com",
+          "https://js.stripe.com",
+          "https://mfe.prod.us-exp-api.experiancs.com",
+          "https://mfe.uat.us-exp-api.experiancs.com",
+          "https://openai.launchgiftcards.com",
+          "https://player.vimeo.com/video/",
+          "https://web-sandbox.oaiusercontent.com",
+          "https://www.google.com/maps",
+          "https://www.google.com/maps/embed",
+          "https://www.youtube.com"
+        ],
+        "worker-src": [
+          "'self'",
+          "blob:"
+        ],
+        "script-src": [
+          "'self'",
+          "'sha256-Z2/iFzh9VMlVkEOar1f/oSHWwQk3ve1qk/C2WdsC4Xk='",
+          "'wasm-unsafe-eval'",
+          "https://cdn.plaid.com/link/v2/stable/link-initialize.js",
+          "https://chatgpt.com/backend-api/sentinel/sdk.js",
+          "https://chatgpt.com/sentinel/",
+          "https://js.stripe.com",
+          "https://persistent.oaistatic.com/voice/silero-vad-v6/ort-wasm-simd-threaded.3101568d9c131ea89d4c693fbff3e0d0c3dcbcf1baa09fd871b86662a071bd1a.module.js"
+        ],
+        "style-src": [
+          "'self'",
+          "'unsafe-inline'"
+        ],
+        "font-src": [
+          "'self'",
+          "data:"
+        ],
+        "media-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "connect-src": [
+          "'self'",
+          "app://fs/thread-images/",
+          "blob:",
+          "https://ab.chatgpt.com",
+          "https://api.mapbox.com",
+          "https://api.stripe.com",
+          "https://cdn.openai.com",
+          "https://events.mapbox.com",
+          "https://learn.chatgpt.com",
+          "https://persistent.oaistatic.com",
+          "https://production.plaid.com",
+          "https://sandbox.plaid.com",
+          "wss://*.api.openai.com/ws",
+          "wss://*.api.openai.org/ws",
+          "wss://chatgpt-staging.com/backend-api/pages/realtime-broker/",
+          "wss://chatgpt.com",
+          "wss://ws.chatgpt-staging.com",
+          "wss://ws.chatgpt.com"
+        ]
+      },
+      "layerOrderDeclarations": [
+        "properties, theme, base, components, utilities"
+      ],
+      "startupVars": [
+        "--startup-background",
+        "--startup-default-sidebar-fill",
+        "--startup-default-window-fill",
+        "--startup-logo-shimmer-base",
+        "--startup-logo-shimmer-peak",
+        "--startup-logo-shimmer-soft",
+        "--startup-logo-shimmer-tail",
+        "--startup-sidebar-fill",
+        "--startup-window-fill"
+      ],
+      "scriptCount": 24,
+      "links": []
+    },
+    "webview/detached-window.html": {
+      "bytes": 3591,
+      "csp": {
+        "default-src": [
+          "'none'"
+        ],
+        "img-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "child-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://web-sandbox.oaiusercontent.com"
+        ],
+        "frame-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://cdn.plaid.com",
+          "https://cdn.platform.openai.com",
+          "https://chatgpt.com/backend-api/sentinel/frame.html",
+          "https://codepen.io",
+          "https://docs.google.com/document/d/",
+          "https://docs.google.com/presentation/d/",
+          "https://docs.google.com/spreadsheets/d/",
+          "https://drive.google.com/file/d/",
+          "https://embed.apple-mapkit.com/v1/embed",
+          "https://hooks.stripe.com",
+          "https://inquiry.withpersona.com",
+          "https://js.stripe.com",
+          "https://mfe.prod.us-exp-api.experiancs.com",
+          "https://mfe.uat.us-exp-api.experiancs.com",
+          "https://openai.launchgiftcards.com",
+          "https://player.vimeo.com/video/",
+          "https://web-sandbox.oaiusercontent.com",
+          "https://www.google.com/maps",
+          "https://www.google.com/maps/embed",
+          "https://www.youtube.com"
+        ],
+        "worker-src": [
+          "'self'",
+          "blob:"
+        ],
+        "script-src": [
+          "'self'",
+          "'sha256-Z2/iFzh9VMlVkEOar1f/oSHWwQk3ve1qk/C2WdsC4Xk='",
+          "'wasm-unsafe-eval'",
+          "https://cdn.plaid.com/link/v2/stable/link-initialize.js",
+          "https://chatgpt.com/backend-api/sentinel/sdk.js",
+          "https://chatgpt.com/sentinel/",
+          "https://js.stripe.com",
+          "https://persistent.oaistatic.com/voice/silero-vad-v6/ort-wasm-simd-threaded.3101568d9c131ea89d4c693fbff3e0d0c3dcbcf1baa09fd871b86662a071bd1a.module.js"
+        ],
+        "style-src": [
+          "'self'",
+          "'unsafe-inline'"
+        ],
+        "font-src": [
+          "'self'",
+          "data:"
+        ],
+        "media-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "connect-src": [
+          "'self'",
+          "app://fs/thread-images/",
+          "blob:",
+          "https://ab.chatgpt.com",
+          "https://api.mapbox.com",
+          "https://api.stripe.com",
+          "https://cdn.openai.com",
+          "https://events.mapbox.com",
+          "https://learn.chatgpt.com",
+          "https://persistent.oaistatic.com",
+          "https://production.plaid.com",
+          "https://sandbox.plaid.com",
+          "wss://*.api.openai.com/ws",
+          "wss://*.api.openai.org/ws",
+          "wss://chatgpt-staging.com/backend-api/pages/realtime-broker/",
+          "wss://chatgpt.com",
+          "wss://ws.chatgpt-staging.com",
+          "wss://ws.chatgpt.com"
+        ]
+      },
+      "layerOrderDeclarations": [
+        "properties, theme, base, components, utilities"
+      ],
+      "startupVars": [],
+      "scriptCount": 10,
+      "links": []
+    },
+    "webview/graphics-prewarmer.html": {
+      "bytes": 2900,
+      "csp": {
+        "default-src": [
+          "'none'"
+        ],
+        "img-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "child-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://web-sandbox.oaiusercontent.com"
+        ],
+        "frame-src": [
+          "'self'",
+          "blob:",
+          "codex-sandbox://*.web-sandbox.oaiusercontent.com",
+          "codex-sandbox://web-sandbox.oaiusercontent.com",
+          "https://*.web-sandbox.oaiusercontent.com",
+          "https://cdn.plaid.com",
+          "https://cdn.platform.openai.com",
+          "https://chatgpt.com/backend-api/sentinel/frame.html",
+          "https://codepen.io",
+          "https://docs.google.com/document/d/",
+          "https://docs.google.com/presentation/d/",
+          "https://docs.google.com/spreadsheets/d/",
+          "https://drive.google.com/file/d/",
+          "https://embed.apple-mapkit.com/v1/embed",
+          "https://hooks.stripe.com",
+          "https://inquiry.withpersona.com",
+          "https://js.stripe.com",
+          "https://mfe.prod.us-exp-api.experiancs.com",
+          "https://mfe.uat.us-exp-api.experiancs.com",
+          "https://openai.launchgiftcards.com",
+          "https://player.vimeo.com/video/",
+          "https://web-sandbox.oaiusercontent.com",
+          "https://www.google.com/maps",
+          "https://www.google.com/maps/embed",
+          "https://www.youtube.com"
+        ],
+        "worker-src": [
+          "'self'",
+          "blob:"
+        ],
+        "script-src": [
+          "'self'",
+          "'sha256-Z2/iFzh9VMlVkEOar1f/oSHWwQk3ve1qk/C2WdsC4Xk='",
+          "'wasm-unsafe-eval'",
+          "https://cdn.plaid.com/link/v2/stable/link-initialize.js",
+          "https://chatgpt.com/backend-api/sentinel/sdk.js",
+          "https://chatgpt.com/sentinel/",
+          "https://js.stripe.com",
+          "https://persistent.oaistatic.com/voice/silero-vad-v6/ort-wasm-simd-threaded.3101568d9c131ea89d4c693fbff3e0d0c3dcbcf1baa09fd871b86662a071bd1a.module.js"
+        ],
+        "style-src": [
+          "'self'",
+          "'unsafe-inline'"
+        ],
+        "font-src": [
+          "'self'",
+          "data:"
+        ],
+        "media-src": [
+          "'self'",
+          "app:",
+          "blob:",
+          "data:",
+          "https:"
+        ],
+        "connect-src": [
+          "'self'",
+          "app://fs/thread-images/",
+          "blob:",
+          "https://ab.chatgpt.com",
+          "https://api.mapbox.com",
+          "https://api.stripe.com",
+          "https://cdn.openai.com",
+          "https://events.mapbox.com",
+          "https://learn.chatgpt.com",
+          "https://persistent.oaistatic.com",
+          "https://production.plaid.com",
+          "https://sandbox.plaid.com",
+          "wss://*.api.openai.com/ws",
+          "wss://*.api.openai.org/ws",
+          "wss://chatgpt-staging.com/backend-api/pages/realtime-broker/",
+          "wss://chatgpt.com",
+          "wss://ws.chatgpt-staging.com",
+          "wss://ws.chatgpt.com"
+        ]
+      },
+      "layerOrderDeclarations": [
+        "properties, theme, base, components, utilities"
+      ],
+      "startupVars": [],
+      "scriptCount": 5,
+      "links": [
+        "/assets/4ee1ff793df8.css"
+      ]
+    }
+  },
+  "mainCssLayers": [
+    {
+      "header": "@layer components",
+      "start": 0,
+      "end": 31552,
+      "bytes": 31552
+    },
+    {
+      "header": "@layer properties",
+      "start": 31552,
+      "end": 34721,
+      "bytes": 3169
+    },
+    {
+      "header": "@layer theme",
+      "start": 34721,
+      "end": 271070,
+      "bytes": 236349
+    },
+    {
+      "header": "@layer base",
+      "start": 271070,
+      "end": 275858,
+      "bytes": 4788
+    },
+    {
+      "header": "@layer utilities",
+      "start": 275858,
+      "end": 1702186,
+      "bytes": 1426328
+    }
+  ],
+  "fonts": {
+    "fileCount": 120,
+    "fontFaceFamilies": [
+      "KaTeX_AMS",
+      "KaTeX_Caligraphic",
+      "KaTeX_Fraktur",
+      "KaTeX_Main",
+      "KaTeX_Math",
+      "KaTeX_SansSerif",
+      "KaTeX_Script",
+      "KaTeX_Size1",
+      "KaTeX_Size2",
+      "KaTeX_Size3",
+      "KaTeX_Size4",
+      "KaTeX_Typewriter",
+      "OpenAI Sans",
+      "OpenAI Sans Fallback"
+    ],
+    "files": [
+      {
+        "path": "webview/assets/KaTeX_AMS-Regular.a79f1c3119.woff2",
+        "bytes": 28076
+      },
+      {
+        "path": "webview/assets/KaTeX_Caligraphic-Bold.ec17d13264.woff2",
+        "bytes": 6912
+      },
+      {
+        "path": "webview/assets/KaTeX_Caligraphic-Regular.55fac25845.woff2",
+        "bytes": 6908
+      },
+      {
+        "path": "webview/assets/KaTeX_Fraktur-Bold.d42a5579b0.woff2",
+        "bytes": 11348
+      },
+      {
+        "path": "webview/assets/KaTeX_Fraktur-Regular.d3c882a649.woff2",
+        "bytes": 11316
+      },
+      {
+        "path": "webview/assets/KaTeX_Main-Bold.c3fb5ac22f.woff2",
+        "bytes": 25324
+      },
+      {
+        "path": "webview/assets/KaTeX_Main-BoldItalic.6f2bb1dff2.woff2",
+        "bytes": 16780
+      },
+      {
+        "path": "webview/assets/KaTeX_Main-Italic.8916142bec.woff2",
+        "bytes": 16988
+      },
+      {
+        "path": "webview/assets/KaTeX_Main-Regular.0462f03bdf.woff2",
+        "bytes": 26272
+      },
+      {
+        "path": "webview/assets/KaTeX_Math-BoldItalic.572d331f69.woff2",
+        "bytes": 16400
+      },
+      {
+        "path": "webview/assets/KaTeX_Math-Italic.f28c23acad.woff2",
+        "bytes": 16440
+      },
+      {
+        "path": "webview/assets/KaTeX_SansSerif-Bold.8c5b5494b6.woff2",
+        "bytes": 12216
+      },
+      {
+        "path": "webview/assets/KaTeX_SansSerif-Italic.3b1e59b3ba.woff2",
+        "bytes": 12028
+      },
+      {
+        "path": "webview/assets/KaTeX_SansSerif-Regular.ba21ed5f84.woff2",
+        "bytes": 10344
+      },
+      {
+        "path": "webview/assets/KaTeX_Script-Regular.03e9641d6f.woff2",
+        "bytes": 9644
+      },
+      {
+        "path": "webview/assets/KaTeX_Size1-Regular.eae34984b3.woff2",
+        "bytes": 5468
+      },
+      {
+        "path": "webview/assets/KaTeX_Size2-Regular.5916a24fa3.woff2",
+        "bytes": 5208
+      },
+      {
+        "path": "webview/assets/KaTeX_Size4-Regular.10d95fd3a2.woff2",
+        "bytes": 4928
+      },
+      {
+        "path": "webview/assets/KaTeX_Typewriter-Regular.a8709e3622.woff2",
+        "bytes": 13568
+      },
+      {
+        "path": "webview/assets/OpenAISans-Medium.bb7acdf308.woff2",
+        "bytes": 51304
+      },
+      {
+        "path": "webview/assets/OpenAISans-Regular.b55d597a01.woff2",
+        "bytes": 49040
+      },
+      {
+        "path": "webview/assets/OpenAISans-Semibold.ba1cdafb47.woff2",
+        "bytes": 56196
+      },
+      {
+        "path": "webview/assets/OpenAISerif-Light.0383820755.woff2",
+        "bytes": 39036
+      },
+      {
+        "path": "webview/assets/barlow-condensed-400-italic.3920a39362.woff",
+        "bytes": 54579
+      },
+      {
+        "path": "webview/assets/barlow-condensed-400-normal.25261e4b68.woff",
+        "bytes": 49163
+      },
+      {
+        "path": "webview/assets/barlow-condensed-700-italic.0d369c3374.woff",
+        "bytes": 54523
+      },
+      {
+        "path": "webview/assets/barlow-condensed-700-normal.26273a7ff5.woff",
+        "bytes": 51759
+      },
+      {
+        "path": "webview/assets/bebas-neue-400-normal.7ff144d914.woff",
+        "bytes": 29409
+      },
+      {
+        "path": "webview/assets/bodoni-moda-400-italic.223e343c32.woff",
+        "bytes": 37554
+      },
+      {
+        "path": "webview/assets/bodoni-moda-400-normal.ed95a2f9e7.woff",
+        "bytes": 34166
+      },
+      {
+        "path": "webview/assets/bodoni-moda-700-italic.14314070ca.woff",
+        "bytes": 38666
+      },
+      {
+        "path": "webview/assets/bodoni-moda-700-normal.3005ab7ea2.woff",
+        "bytes": 35134
+      },
+      {
+        "path": "webview/assets/carlito-400-italic.03787da867.woff",
+        "bytes": 266441
+      },
+      {
+        "path": "webview/assets/carlito-400-normal.538291a1ee.woff",
+        "bytes": 254405
+      },
+      {
+        "path": "webview/assets/carlito-700-italic.94e62959f9.woff",
+        "bytes": 294525
+      },
+      {
+        "path": "webview/assets/carlito-700-normal.98155d2ca2.woff",
+        "bytes": 265697
+      },
+      {
+        "path": "webview/assets/carlito-latin-400-normal.126e16f652.woff2",
+        "bytes": 30156
+      },
+      {
+        "path": "webview/assets/carlito-latin-400-normal.b2aab894af.woff",
+        "bytes": 22880
+      },
+      {
+        "path": "webview/assets/carlito-latin-700-normal.1ba4ade647.woff2",
+        "bytes": 31464
+      },
+      {
+        "path": "webview/assets/carlito-latin-700-normal.6166245a3c.woff",
+        "bytes": 23376
+      },
+      {
+        "path": "webview/assets/caveat-400-normal.165387ae59.woff",
+        "bytes": 136501
+      },
+      {
+        "path": "webview/assets/caveat-700-normal.4826928989.woff",
+        "bytes": 141153
+      },
+      {
+        "path": "webview/assets/cormorant-garamond-400-italic.6af7003208.woff",
+        "bytes": 125712
+      },
+      {
+        "path": "webview/assets/cormorant-garamond-400-normal.23f00f552d.woff",
+        "bytes": 189748
+      },
+      {
+        "path": "webview/assets/cormorant-garamond-700-italic.aeef38a247.woff",
+        "bytes": 120736
+      },
+      {
+        "path": "webview/assets/cormorant-garamond-700-normal.a3eabd262f.woff",
+        "bytes": 184740
+      },
+      {
+        "path": "webview/assets/dm-mono-400-italic.227f173ad1.woff",
+        "bytes": 30095
+      },
+      {
+        "path": "webview/assets/dm-mono-400-normal.0205c8134a.woff",
+        "bytes": 28287
+      },
+      {
+        "path": "webview/assets/dm-sans-400-italic.19de6d0750.woff",
+        "bytes": 35442
+      },
+      {
+        "path": "webview/assets/dm-sans-400-normal.b400fea0e6.woff",
+        "bytes": 31914
+      },
+      {
+        "path": "webview/assets/dm-sans-700-italic.8e4c44557b.woff",
+        "bytes": 35974
+      },
+      {
+        "path": "webview/assets/dm-sans-700-normal.6d548a9d59.woff",
+        "bytes": 32146
+      },
+      {
+        "path": "webview/assets/eczar-400-normal.85d4580d14.woff",
+        "bytes": 112863
+      },
+      {
+        "path": "webview/assets/eczar-700-normal.d343ab017c.woff",
+        "bytes": 122851
+      },
+      {
+        "path": "webview/assets/fraunces-400-italic.0fa2adbf12.woff",
+        "bytes": 51523
+      },
+      {
+        "path": "webview/assets/fraunces-400-normal.77dd074754.woff",
+        "bytes": 43075
+      },
+      {
+        "path": "webview/assets/fraunces-700-italic.ae2a76d4f9.woff",
+        "bytes": 51675
+      },
+      {
+        "path": "webview/assets/fraunces-700-normal.ff2b295c44.woff",
+        "bytes": 43487
+      },
+      {
+        "path": "webview/assets/ibm-plex-sans-400-italic.46e348fe21.woff",
+        "bytes": 112055
+      },
+      {
+        "path": "webview/assets/ibm-plex-sans-400-normal.cf9ec76ecb.woff",
+        "bytes": 105015
+      },
+      {
+        "path": "webview/assets/ibm-plex-sans-700-italic.3261dec9e4.woff",
+        "bytes": 111047
+      },
+      {
+        "path": "webview/assets/ibm-plex-sans-700-normal.9f309c4250.woff",
+        "bytes": 103063
+      },
+      {
+        "path": "webview/assets/inter-400-italic.9f2ebc9bb2.woff",
+        "bytes": 171766
+      },
+      {
+        "path": "webview/assets/inter-400-normal.14e571457f.woff",
+        "bytes": 163358
+      },
+      {
+        "path": "webview/assets/inter-700-italic.89dad8c30b.woff",
+        "bytes": 176758
+      },
+      {
+        "path": "webview/assets/inter-700-normal.b7d62ea558.woff",
+        "bytes": 168134
+      },
+      {
+        "path": "webview/assets/jost-400-italic.fd03fa53b4.woff",
+        "bytes": 32724
+      },
+      {
+        "path": "webview/assets/jost-400-normal.5dfe9784db.woff",
+        "bytes": 27340
+      },
+      {
+        "path": "webview/assets/jost-700-italic.494b2e2aa3.woff",
+        "bytes": 35332
+      },
+      {
+        "path": "webview/assets/jost-700-normal.7a7ff4d1b6.woff",
+        "bytes": 29676
+      },
+      {
+        "path": "webview/assets/lato-400-italic.d580b6fd59.woff",
+        "bytes": 39806
+      },
+      {
+        "path": "webview/assets/lato-400-normal.4ad5f1d8cb.woff",
+        "bytes": 38362
+      },
+      {
+        "path": "webview/assets/lato-700-italic.f2abfbe373.woff",
+        "bytes": 40114
+      },
+      {
+        "path": "webview/assets/lato-700-normal.be9acc6126.woff",
+        "bytes": 37626
+      },
+      {
+        "path": "webview/assets/lora-400-italic.7fbacdf614.woff",
+        "bytes": 71660
+      },
+      {
+        "path": "webview/assets/lora-400-normal.cdae03e250.woff",
+        "bytes": 66940
+      },
+      {
+        "path": "webview/assets/lora-700-italic.969a13a922.woff",
+        "bytes": 71208
+      },
+      {
+        "path": "webview/assets/lora-700-normal.1f74dc9067.woff",
+        "bytes": 68212
+      },
+      {
+        "path": "webview/assets/manrope-400-normal.074249b78d.woff",
+        "bytes": 44516
+      },
+      {
+        "path": "webview/assets/manrope-700-normal.7e0f71edb8.woff",
+        "bytes": 44556
+      },
+      {
+        "path": "webview/assets/merriweather-400-italic.2b96940fa0.woff",
+        "bytes": 595473
+      },
+      {
+        "path": "webview/assets/merriweather-400-normal.9114ac0135.woff",
+        "bytes": 578133
+      },
+      {
+        "path": "webview/assets/merriweather-700-italic.f066ce9d1f.woff",
+        "bytes": 595101
+      },
+      {
+        "path": "webview/assets/merriweather-700-normal.810dfcb38c.woff",
+        "bytes": 577341
+      },
+      {
+        "path": "webview/assets/montserrat-400-italic.d716ee2d4c.woff",
+        "bytes": 154051
+      },
+      {
+        "path": "webview/assets/montserrat-400-normal.dc3971b39c.woff",
+        "bytes": 145619
+      },
+      {
+        "path": "webview/assets/montserrat-700-italic.109db960f7.woff",
+        "bytes": 157883
+      },
+      {
+        "path": "webview/assets/montserrat-700-normal.309a3bbfd4.woff",
+        "bytes": 149071
+      },
+      {
+        "path": "webview/assets/nunito-400-italic.46cf2130c9.woff",
+        "bytes": 65871
+      },
+      {
+        "path": "webview/assets/nunito-400-normal.a73f493a85.woff",
+        "bytes": 61819
+      },
+      {
+        "path": "webview/assets/nunito-700-italic.f935e3c10c.woff",
+        "bytes": 65019
+      },
+      {
+        "path": "webview/assets/nunito-700-normal.74696ff3ac.woff",
+        "bytes": 61235
+      },
+      {
+        "path": "webview/assets/open-sans-400-italic.fad970c87a.woff",
+        "bytes": 114379
+      },
+      {
+        "path": "webview/assets/open-sans-400-normal.2817315248.woff",
+        "bytes": 116747
+      },
+      {
+        "path": "webview/assets/open-sans-700-italic.5023d97556.woff",
+        "bytes": 114251
+      },
+      {
+        "path": "webview/assets/open-sans-700-normal.10f5ee0feb.woff",
+        "bytes": 119623
+      },
+      {
+        "path": "webview/assets/oswald-400-normal.feaff06449.woff",
+        "bytes": 45929
+      },
+      {
+        "path": "webview/assets/oswald-700-normal.5725aa0a0e.woff",
+        "bytes": 47573
+      },
+      {
+        "path": "webview/assets/playfair-display-400-italic.d4b8d2ee56.woff",
+        "bytes": 81909
+      },
+      {
+        "path": "webview/assets/playfair-display-400-normal.9d407d140e.woff",
+        "bytes": 87049
+      },
+      {
+        "path": "webview/assets/playfair-display-700-italic.536cc5e996.woff",
+        "bytes": 86693
+      },
+      {
+        "path": "webview/assets/playfair-display-700-normal.8aea5ac423.woff",
+        "bytes": 93005
+      },
+      {
+        "path": "webview/assets/poppins-400-italic.1222d81e66.woff",
+        "bytes": 83491
+      },
+      {
+        "path": "webview/assets/poppins-400-normal.1b44dc1c76.woff",
+        "bytes": 72999
+      },
+      {
+        "path": "webview/assets/poppins-700-italic.c9ee581190.woff",
+        "bytes": 82251
+      },
+      {
+        "path": "webview/assets/poppins-700-normal.b4e01bba75.woff",
+        "bytes": 72091
+      },
+      {
+        "path": "webview/assets/raleway-400-italic.efcf98a617.woff",
+        "bytes": 88598
+      },
+      {
+        "path": "webview/assets/raleway-400-normal.9cd18fb62b.woff",
+        "bytes": 87582
+      },
+      {
+        "path": "webview/assets/raleway-700-italic.1e3703080c.woff",
+        "bytes": 90554
+      },
+      {
+        "path": "webview/assets/raleway-700-normal.d47656558c.woff",
+        "bytes": 88994
+      },
+      {
+        "path": "webview/assets/roboto-400-italic.8e67586f9e.woff",
+        "bytes": 102189
+      },
+      {
+        "path": "webview/assets/roboto-400-normal.5cc1c710f1.woff",
+        "bytes": 94557
+      },
+      {
+        "path": "webview/assets/roboto-700-italic.27980aa9c1.woff",
+        "bytes": 104345
+      },
+      {
+        "path": "webview/assets/roboto-700-normal.bea3b5dc86.woff",
+        "bytes": 96741
+      },
+      {
+        "path": "webview/assets/space-grotesk-400-normal.c88de7e951.woff",
+        "bytes": 45125
+      },
+      {
+        "path": "webview/assets/space-grotesk-700-normal.0edcbccccf.woff",
+        "bytes": 43693
+      },
+      {
+        "path": "webview/assets/work-sans-400-italic.fe26e82fac.woff",
+        "bytes": 81855
+      },
+      {
+        "path": "webview/assets/work-sans-400-normal.6733162af6.woff",
+        "bytes": 85939
+      },
+      {
+        "path": "webview/assets/work-sans-700-italic.843a91e466.woff",
+        "bytes": 86963
+      },
+      {
+        "path": "webview/assets/work-sans-700-normal.582b31782e.woff",
+        "bytes": 91555
+      }
+    ]
+  },
+  "colorFunctionStatsInMainCss": {
+    "hex": 2285,
+    "rgb_rgba": 19,
+    "hsl_hsla": 2,
+    "oklch": 29,
+    "oklab": 28,
+    "color_mix": 1750,
+    "light_dark": 816
+  }
+}
