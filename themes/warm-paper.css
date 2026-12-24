@@ -1019,6 +1019,39 @@ div:has(> [class*="disclosure-"]) > [class*="group/activity-header"]:not([class*
   box-shadow: inset 2px 0 0 var(--cp-accent-line);
 }
 
+/* Flatten Codex's inner Shell card inside an expanded tool slip so there is
+ * never a double border, clipped right edge, or asymmetric left indent. */
+[class*="group/activity-header"] + div [data-testid="exec-shell-body"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+
+[class*="group/activity-header"] + div [data-testid="exec-shell-body"] > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: var(--cp-tool-step-bg) !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 6px 6px 4px !important;
+}
+
+/* Remove leftover padding on nested wrapper divs inside single-command slips */
+[class*="group/activity-header"]:not([class*="steps-"] *) + div:has([data-testid="exec-shell-body"]):not(:has([class*="steps-"])) > div,
+[class*="group/activity-header"]:not([class*="steps-"] *) + div:has([data-testid="exec-shell-body"]):not(:has([class*="steps-"])) [class*="overflow-hidden"] {
+  padding-inline: 0 !important;
+}
+
+/* Keep nested 2nd-level Shell output flush & calm inside the left terracotta rail */
+[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) + div:has([data-testid="exec-shell-body"]) {
+  padding: 0 !important;
+}
+
+[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) + div [data-testid="exec-shell-body"] > div {
+  background-color: transparent !important;
+  padding: 6px var(--cp-tool-pad-x) 6px var(--cp-tool-indent) !important;
+}
+
 /* Keep the chevron visible immediately on nested rows like Claude Code */
 [class*="steps-"] [class*="group/activity-header"] [class*="chevronSlot-"] {
   opacity: 0.9;
