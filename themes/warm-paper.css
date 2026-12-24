@@ -886,9 +886,10 @@ kbd {
   flex: 0 0 auto;
 }
 
-/* Welded top cap when expanded */
-[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]),
-div:has(> [class*="disclosure-"]) > [class*="group/activity-header"]:not([class*="steps-"] *) {
+/* Welded top cap when expanded (strictly keyed on aria-expanded="true" so
+ * collapsed image galleries with a hidden mounted disclosure node return to a
+ * standing paper slip) */
+[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) {
   color: var(--cp-ink);
   background-color: var(--cp-tool-cap-bg);
   border-color: var(--cp-tool-border-strong);
@@ -900,7 +901,7 @@ div:has(> [class*="disclosure-"]) > [class*="group/activity-header"]:not([class*
 
 /* Attached lower ledger panel directly following an expanded top-level header */
 [class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) + div,
-[class*="group/activity-header"]:not([class*="steps-"] *) + [class*="disclosure-"] {
+[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) + [class*="disclosure-"] {
   margin: -1px 0 4px 0 !important;
   padding: 0 !important;
   color: var(--cp-ink-2);
@@ -911,6 +912,13 @@ div:has(> [class*="disclosure-"]) > [class*="group/activity-header"]:not([class*
   box-shadow: var(--cp-tool-panel-shadow);
   overflow: hidden;
   box-sizing: border-box;
+}
+
+/* Keep collapsed mounted disclosure nodes completely invisible (no 2px seam) */
+[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="false"]) + [class*="disclosure-"] {
+  border: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Strip Codex's native indent, gaps & vertical guide line inside attached panels */
