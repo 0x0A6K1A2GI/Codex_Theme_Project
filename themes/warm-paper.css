@@ -1085,8 +1085,9 @@ kbd {
 
 /* Ensure single-command / gallery outer wrappers don't clip the hover lift or shadow */
 [class*="activityRow-"] > *,
-[data-local-conversation-item-target-ids] > div:has([class*="group/activity-header"]) {
-  overflow: visible;
+[data-local-conversation-item-target-ids] > div:has([class*="group/activity-header"]),
+div:has(> [class*="group/activity-header"]:not([class*="steps-"] *)) {
+  overflow: visible !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
