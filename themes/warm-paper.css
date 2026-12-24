@@ -778,8 +778,11 @@ kbd {
   box-shadow: var(--cp-kbd-shadow);
 }
 
-/* Tables: warm paper slip (light) / ledger rules (dark) with 2px terracotta head rule */
+/* Tables: warm paper slip (light) / ledger rules (dark) with 2px terracotta head rule
+ * Matches claude-desktop's --_prose-cell-block: 0.62em / --_prose-cell-inline: 0.9em
+ * and overrides Codex's native padding-left: 0 & opaque cell rules. */
 :is([class*="MarkdownRoot"], .prose, [data-search-markdown]) table {
+  width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   border: 0;
@@ -791,10 +794,28 @@ kbd {
   overflow: hidden;
 }
 
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) table :is(th, td) {
+  padding: 0.62em 0.9em !important;
+  border-inline: 0 !important;
+  border-top: 0 !important;
+  line-height: 1.5;
+  vertical-align: middle;
+  transition: background-color var(--cp-dur-micro) var(--cp-ease-out);
+}
+
 :is([class*="MarkdownRoot"], .prose, [data-search-markdown]) thead th {
   background-color: transparent;
   color: var(--cp-ink-2);
-  border-block-end: var(--cp-table-head-rule);
+  border-block-end: var(--cp-table-head-rule) !important;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) tbody td {
+  color: var(--cp-ink);
+  border-block-end: 1px solid var(--cp-table-border) !important;
+}
+
+:is([class*="MarkdownRoot"], .prose, [data-search-markdown]) tbody tr:last-child td {
+  border-block-end: 0 !important;
 }
 
 :is([class*="MarkdownRoot"], .prose, [data-search-markdown]) tbody tr:hover td {
