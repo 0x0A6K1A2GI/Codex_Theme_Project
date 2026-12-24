@@ -599,13 +599,28 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
- * 5. App shell, sidebar paper seam & terracotta active markers
+ * 5. App shell — seamless full-bleed Claude Desktop split pane, calm sidebar
+ *    & single terracotta "New chat" action
  * -------------------------------------------------------------------------- */
 
-:root[data-codex-window-type="electron"] [data-app-shell-frame],
+:root[data-codex-window-type="electron"] [data-app-shell-frame] {
+  --app-shell-application-menu-height: 28px !important;
+  background-color: var(--cp-surface-sidebar);
+  border: 0;
+}
+
 :root[data-codex-window-type="electron"] [data-app-shell-page-surface="true"] {
   background-color: var(--cp-surface-sidebar);
   border: 0;
+}
+
+/* Remove Codex's rounded inset main-card cutout so sidebar & chat meet along
+ * one crisp full-height hairline — matching Claude Desktop's modern flat split */
+:root[data-codex-window-type="electron"] [data-app-shell-surface-backing] {
+  background-color: var(--cp-surface-0) !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 :root[data-codex-window-type="electron"] [data-sidebar-navigation-root] {
@@ -617,13 +632,25 @@ mark {
   background-color: var(--cp-surface-0);
   background-image: var(--cp-paper-glow);
   background-repeat: no-repeat;
-  border-top: 1px solid var(--cp-border) !important;
-  border-left: 1px solid var(--cp-border) !important;
-  border-radius: 10px 0 0 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Quiet slim application menubar so it recedes into the top paper edge */
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] {
+  opacity: 0.68;
+  transition: opacity var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"]:hover,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"]:focus-within {
+  opacity: 1;
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"] {
   color: var(--cp-ink-2);
+  border-radius: 5px;
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [role="menubar"] button[role="menuitem"]:hover {
@@ -631,9 +658,33 @@ mark {
   color: var(--cp-accent-ink);
 }
 
-/* Sidebar primary "New chat" action highlighted in terracotta */
-[data-sidebar-primary-navigation] button:first-of-type,
-[data-sidebar-primary-navigation] button:first-of-type svg {
+/* Calm sidebar header & secondary nav icons (matches Claude Desktop: ONLY
+ * "+ New" wears terracotta; everything else stays quiet neutral ink) */
+[data-sidebar-primary-navigation] button,
+[data-sidebar-primary-navigation] button svg {
+  color: var(--cp-ink-2);
+}
+
+[data-sidebar-primary-navigation] button[aria-label^="Switch mode"],
+[data-sidebar-primary-navigation] button[aria-label^="Switch mode"] svg {
+  color: var(--cp-ink);
+}
+
+[data-sidebar-primary-navigation] button[aria-label="View activity"],
+[data-sidebar-primary-navigation] button[aria-label="View activity"] svg,
+[data-sidebar-primary-navigation] button[aria-label="Search"],
+[data-sidebar-primary-navigation] button[aria-label="Search"] svg {
+  color: var(--cp-ink-3);
+}
+
+[data-sidebar-primary-navigation] [data-sidebar-destination="builtin:skills"],
+[data-sidebar-primary-navigation] [data-sidebar-destination="builtin:skills"] svg {
+  color: var(--cp-ink-2);
+}
+
+/* Highlight ONLY "New chat" in terracotta */
+[data-sidebar-primary-navigation] [data-codex-tab-conversation-drop-target] > button,
+[data-sidebar-primary-navigation] [data-codex-tab-conversation-drop-target] > button svg {
   color: var(--cp-accent);
 }
 
@@ -641,11 +692,16 @@ mark {
   color: var(--cp-accent-ink);
 }
 
-/* Selected sidebar thread row — warm paper card with 2px terracotta rail */
+/* Selected sidebar thread row — soft calm paper slip with delicate 2px rail
+ * (replaces the heavy dark-outlined pill look) */
 [data-app-action-sidebar-thread-selected="true"] {
-  background-color: var(--cp-card);
-  box-shadow: inset 2px 0 0 0 var(--cp-accent), inset 0 0 0 1px var(--cp-accent-line), var(--cp-shadow-s);
-  border-radius: 8px;
+  background-color: var(--cp-card) !important;
+  box-shadow: inset 2px 0 0 0 var(--cp-accent), inset 0 0 0 1px var(--cp-border), var(--cp-shadow-s) !important;
+  border-radius: 7px;
+}
+
+[data-app-action-sidebar-thread-selected="true"]:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Breathing cinnabar dot for unread/running indicators */
@@ -1222,20 +1278,58 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
- * 8. Composer — borderless floating paper slip with bottom terracotta underline
+ * 8. Composer — sleek compact floating paper slip (Claude Desktop proportions)
+ *    Uses unhashed data-* attributes so it stays resilient across upgrades.
  * -------------------------------------------------------------------------- */
 
 [data-codex-composer-root] [data-composer-surface-variant] {
   background-color: var(--cp-composer-bg);
   background-image: none;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   outline: none;
   box-shadow: var(--cp-composer-shadow);
   transition:
     box-shadow 180ms ease-out,
     background-color 180ms ease-out,
     translate 180ms var(--cp-ease-settle);
+}
+
+/* Compact vertical rhythm so the composer floats lightly instead of eating canvas */
+[data-codex-composer-root] [data-composer-footer-responsive] {
+  padding: 0 8px 6px 8px !important;
+  row-gap: 2px !important;
+}
+
+[data-codex-composer-root] [data-composer-input-variant] {
+  padding: 8px 12px 0 12px !important;
+  margin-bottom: 2px !important;
+  min-height: 24px !important;
+}
+
+[data-codex-composer-root] [data-codex-composer="true"] {
+  min-height: 22px !important;
+}
+
+[data-codex-composer-root] [data-composer-surface-variant] button[aria-label="Send"] {
+  box-shadow: var(--cp-shadow-s);
+}
+
+[data-codex-composer-root] [data-composer-surface-variant] button[aria-label="Send"]:hover {
+  translate: 0 -0.5px;
+}
+
+/* Crisp opaque floating scroll-to-bottom pill so it never muddies text underneath */
+button[aria-label="Scroll to bottom"] > span {
+  background-color: var(--cp-card) !important;
+  border: 1px solid var(--cp-border-strong) !important;
+  box-shadow: var(--cp-shadow-s) !important;
+  color: var(--cp-ink-2) !important;
+}
+
+button[aria-label="Scroll to bottom"]:hover > span {
+  border-color: var(--cp-accent-line) !important;
+  color: var(--cp-accent) !important;
 }
 
 [data-codex-composer-root] [data-composer-surface-variant]:has([data-codex-composer="true"]:focus),
@@ -1250,7 +1344,7 @@ kbd {
 }
 
 [data-codex-composer-root] [data-composer-input] {
-  border-radius: 12px 12px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 [data-codex-composer="true"],
