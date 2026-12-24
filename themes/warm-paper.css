@@ -105,6 +105,9 @@
   --cp-border-strong: #d3ccbc;
   --cp-border-stronger: #bfb6a3;
   --cp-hover: rgba(23, 21, 18, 0.045);
+  --cp-sidebar-hover: rgba(23, 21, 18, 0.085);
+  --cp-sidebar-hover-ring: rgba(74, 52, 30, 0.11);
+  --cp-sidebar-active-bg: rgba(23, 21, 18, 0.13);
   --cp-active: rgba(23, 21, 18, 0.08);
   --cp-selected: rgba(184, 85, 52, 0.11);
   --cp-scrim: rgba(23, 21, 18, 0.42);
@@ -229,6 +232,9 @@
   --cp-border-strong: #4d453b;
   --cp-border-stronger: #5e5548;
   --cp-hover: rgba(244, 239, 230, 0.055);
+  --cp-sidebar-hover: rgba(250, 246, 239, 0.095);
+  --cp-sidebar-hover-ring: rgba(250, 246, 239, 0.12);
+  --cp-sidebar-active-bg: rgba(250, 246, 239, 0.15);
   --cp-active: rgba(244, 239, 230, 0.10);
   --cp-selected: rgba(217, 119, 87, 0.17);
   --cp-scrim: rgba(0, 0, 0, 0.58);
@@ -646,15 +652,25 @@ mark {
  * -------------------------------------------------------------------------- */
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
   height: 0 !important;
   min-height: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
+  z-index: 60 !important;
   overflow: visible !important;
   background: transparent !important;
   pointer-events: none;
-  -webkit-app-region: no-drag;
+  -webkit-app-region: no-drag !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] > div:first-child {
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
 }
 
 /* Claude-style hamburger trigger injected by warm-paper.js */
@@ -662,7 +678,7 @@ mark {
   position: fixed;
   left: 8px;
   top: 10px;
-  z-index: 60;
+  z-index: 61;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -670,19 +686,27 @@ mark {
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 7px;
   background: transparent;
   color: var(--cp-ink-2);
   cursor: pointer;
   pointer-events: auto;
   -webkit-app-region: no-drag;
-  transition: background-color var(--cp-dur-micro) var(--cp-ease-out), color var(--cp-dur-micro) var(--cp-ease-out);
+  transition:
+    background-color var(--cp-dur-micro) var(--cp-ease-out),
+    box-shadow var(--cp-dur-micro) var(--cp-ease-out),
+    color var(--cp-dur-micro) var(--cp-ease-out);
 }
 
 #cp-menu-toggle:hover,
 :root[data-cp-menu-open="true"] #cp-menu-toggle {
-  background-color: var(--cp-hover);
+  background-color: var(--cp-sidebar-hover);
+  box-shadow: inset 0 0 0 1px var(--cp-sidebar-hover-ring);
   color: var(--cp-accent-ink);
+}
+
+#cp-menu-toggle:active {
+  background-color: var(--cp-sidebar-active-bg);
 }
 
 /* Pin native sidebar toggle & back/forward right beside [≡] on Row 1 */
@@ -690,12 +714,13 @@ mark {
   position: fixed !important;
   left: 36px !important;
   top: 10px !important;
-  z-index: 60 !important;
+  z-index: 61 !important;
   width: 26px !important;
   height: 26px !important;
   min-width: 26px !important;
   min-height: 26px !important;
   padding: 0 !important;
+  border-radius: 7px !important;
   pointer-events: auto !important;
   -webkit-app-region: no-drag !important;
   color: var(--cp-ink-2);
@@ -705,7 +730,7 @@ mark {
   position: fixed !important;
   left: 64px !important;
   top: 10px !important;
-  z-index: 60 !important;
+  z-index: 61 !important;
   height: 26px !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -720,13 +745,27 @@ mark {
   min-width: 24px !important;
   min-height: 26px !important;
   padding: 0 !important;
+  border-radius: 7px !important;
+  pointer-events: auto !important;
   -webkit-app-region: no-drag !important;
   color: var(--cp-ink-2);
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-toggle="true"]:hover,
-:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button:hover {
-  color: var(--cp-accent-ink);
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button:not(:disabled):not([data-disabled]):hover {
+  background-color: var(--cp-sidebar-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--cp-sidebar-hover-ring) !important;
+  color: var(--cp-accent-ink) !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-toggle="true"]:active,
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button:not(:disabled):not([data-disabled]):active {
+  background-color: var(--cp-sidebar-active-bg) !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] [data-cp-topbar="true"] [data-app-shell-sidebar-history="true"] button:is(:disabled, [data-disabled]) {
+  opacity: 0.35;
+  cursor: default;
 }
 
 /* Floating File / Edit / View / Help warm-paper pill anchored under [≡] */
@@ -783,6 +822,9 @@ mark {
   padding-top: 0 !important;
 }
 
+/* Keep navHeader explicitly no-drag: in Chromium/Electron Wayland, a later
+ * drag rect in DOM order swallows pointer/click events for earlier fixed no-drag
+ * buttons ([◧][<][>]). Window dragging stays on the wide main header bar. */
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child {
   height: 46px !important;
   min-height: 46px !important;
@@ -791,12 +833,23 @@ mark {
   padding-right: 6px !important;
   gap: 2px !important;
   align-items: center !important;
-  -webkit-app-region: drag;
+  -webkit-app-region: no-drag;
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child button,
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child a {
   -webkit-app-region: no-drag;
+  border-radius: 7px !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child button:not(:disabled):not([data-disabled]):hover {
+  background-color: var(--cp-sidebar-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--cp-sidebar-hover-ring) !important;
+  color: var(--cp-accent-ink) !important;
+}
+
+:root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] > div:first-child button:not(:disabled):not([data-disabled]):active {
+  background-color: var(--cp-sidebar-active-bg) !important;
 }
 
 :root[data-codex-window-type="electron"][data-codex-window-chrome="application-menu"] nav > [data-sidebar-primary-navigation] button[aria-label^="Switch mode"] {
@@ -887,12 +940,44 @@ mark {
   color: var(--cp-accent-ink);
 }
 
+/* Tactile sidebar hover & active feedback across nav items, projects, threads
+ * and the bottom profile button (replaces the nearly-invisible 4.5% wash) */
+[data-sidebar-navigation-root] .sidebar-item,
+[data-sidebar-navigation-root] button[aria-label="Open profile menu"] {
+  border-radius: 7px;
+  transition:
+    background-color var(--cp-dur-micro) var(--cp-ease-out),
+    box-shadow var(--cp-dur-micro) var(--cp-ease-out),
+    color var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+[data-sidebar-navigation-root] .sidebar-item:not([data-app-action-sidebar-thread-selected="true"]):hover,
+[data-sidebar-navigation-root] button[aria-label="Open profile menu"]:hover {
+  background-color: var(--cp-sidebar-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--cp-sidebar-hover-ring) !important;
+  color: var(--cp-ink);
+}
+
+[data-sidebar-navigation-root] .sidebar-item:not([data-app-action-sidebar-thread-selected="true"]):active,
+[data-sidebar-navigation-root] button[aria-label="Open profile menu"]:active {
+  background-color: var(--cp-sidebar-active-bg) !important;
+}
+
+[data-sidebar-primary-navigation] [data-codex-tab-conversation-drop-target] > button:hover,
+[data-sidebar-primary-navigation] [data-codex-tab-conversation-drop-target] > button:hover svg {
+  color: var(--cp-accent-ink) !important;
+}
+
 /* Selected sidebar thread row — soft calm paper slip with delicate 2px rail
  * (replaces the heavy dark-outlined pill look) */
 [data-app-action-sidebar-thread-selected="true"] {
   background-color: var(--cp-card) !important;
   box-shadow: inset 2px 0 0 0 var(--cp-accent), inset 0 0 0 1px var(--cp-border), var(--cp-shadow-s) !important;
   border-radius: 7px;
+}
+
+[data-app-action-sidebar-thread-selected="true"]:hover {
+  box-shadow: inset 2px 0 0 0 var(--cp-accent), inset 0 0 0 1px var(--cp-accent-line), var(--cp-shadow-s) !important;
 }
 
 [data-app-action-sidebar-thread-selected="true"]:focus:not(:focus-visible) {
