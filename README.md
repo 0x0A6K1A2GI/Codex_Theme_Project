@@ -7,7 +7,7 @@
 
 | 主题文件 | 风格 | 字体策略 | 特色 |
 | --- | --- | --- | --- |
-| `themes/warm-paper.css` | **Claude · 暖纸**（仿 `claude-desktop` 暖纸主题） | 保留原生字体（如 `LXGW WenKai Screen`） | 三层纯 Alpha SVG 纸纹（纤维 + 云斑 + 噪点）、赤陶渐变用户气泡框与 `2px` 书签线、无底框赤陶行内代码、立体 `kbd` 键帽、手绘渐变 `hr`、悬浮纸片 Composer |
+| `themes/warm-paper.css` | **Claude · 暖纸**（仿 `claude-desktop` 暖纸主题） | 保留原生字体（如 `LXGW WenKai Screen`） | 三层纯 Alpha SVG 纸纹（纤维 + 云斑 + 噪点）、**缝线账本纸条工具行**（空心→实心赤陶圆点 + 焊死顶盖 + 常显赤陶箭头 + 图库无缝面板）、赤陶渐变用户气泡框与 `2px` 书签线、无底框赤陶行内代码、立体 `kbd` 键帽、手绘渐变 `hr`、悬浮纸片 Composer |
 | `themes/monolith-minimal.css` | **MONOLITH · 静界**（现代建筑极简） | `OpenAI Sans` + `Sarasa Gothic SC` / `JetBrainsMono Nerd Font` | 95/4/1 暖瓷石膏 / 阳极氧化石墨色系、`1px` hairline 分层、收紧圆角、4 款强调色变体（`vermilion \| cobalt \| sage \| ink`） |
 
 ## 目录结构
