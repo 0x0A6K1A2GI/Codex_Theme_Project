@@ -1657,6 +1657,10 @@ kbd {
  * -------------------------------------------------------------------------- */
 
 [data-codex-composer-root] [data-composer-surface-variant] {
+  --composer-radius: 10px;
+  --composer-border-radius: 10px;
+  --composer-surface-border-radius: 10px;
+  --composer-single-line-radius: 10px;
   background-color: var(--cp-composer-bg);
   background-image: none;
   border: 0;
@@ -1667,6 +1671,22 @@ kbd {
     box-shadow 180ms ease-out,
     background-color 180ms ease-out,
     translate 180ms var(--cp-ease-settle);
+}
+
+/* Home composer mounts native ComposerSurface (background + elevation shadow +
+ * Framer Motion inline pill border-radius) on [data-composer-body] inside
+ * [data-composer-surface-variant], producing a second rounded outline.
+ * Flatten the inner body so only the outer 10px paper slip draws its frame. */
+[data-codex-composer-root] [data-composer-surface-variant] [data-composer-body] {
+  --composer-border-radius: 10px !important;
+  --composer-surface-border-radius: 10px !important;
+  --composer-single-line-radius: 10px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 /* Compact vertical rhythm so the composer floats lightly instead of eating canvas */
