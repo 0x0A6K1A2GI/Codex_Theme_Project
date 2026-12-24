@@ -567,6 +567,7 @@ body::before {
   z-index: 99998;
   pointer-events: none;
   contain: strict;
+  will-change: transform;
   background-image: var(--cp-fiber-image), var(--cp-mottle-image), var(--cp-vignette);
   background-size: 320px 320px, 600px 600px, cover;
   background-repeat: repeat, repeat, no-repeat;
@@ -580,6 +581,7 @@ body::after {
   z-index: 99999;
   pointer-events: none;
   contain: strict;
+  will-change: transform;
   background-image: var(--cp-grain-image);
   background-size: 220px 220px;
   opacity: var(--cp-grain-opacity, 0.14);
@@ -908,10 +910,16 @@ kbd {
 
 /* --------------------------------------------------------------------------
  * 7b. Tool / activity rows — Stitched paper slip (1:1 port of Claude Code)
+ *     Performance rule: use exact class names (O(1) hash lookup) instead of
+ *     [class*="..."] substring scans or global div:has(...) selectors so
+ *     scrolling & expand animations stay at native 60-144Hz speed.
+ *     (CSS Module class tokens for chatgpt-desktop 26.1215.41732:
+ *      .steps-SF26rj, .chevronSlot-OoBjmj, .icon-cTqExe,
+ *      .CompactSource-d7ZD01, .disclosure-fA_nMK)
  * -------------------------------------------------------------------------- */
 
-/* Top-level standing slip header (outside nested steps-* panels) */
-[class*="group/activity-header"]:not([class*="steps-"] *) {
+/* Top-level standing slip header */
+.group\/activity-header {
   position: relative;
   display: flex;
   width: 100%;
@@ -931,37 +939,36 @@ kbd {
   transition:
     background-color 150ms ease-out,
     border-color 150ms ease-out,
-    color 150ms ease-out,
     translate var(--cp-dur-lift) var(--cp-ease-out);
 }
 
-[class*="group/activity-header"]:not([class*="steps-"] *) button[aria-expanded] {
+.group\/activity-header button[aria-expanded] {
   border-radius: inherit;
 }
 
 /* Hover lift on closed standing slips */
-[class*="group/activity-header"]:not([class*="steps-"] *):hover {
+.group\/activity-header:hover {
   color: var(--cp-ink);
   border-color: var(--cp-tool-border-strong);
   --agent-activity-summary-color: var(--cp-ink);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduced-motion="true"]) [class*="group/activity-header"]:not([class*="steps-"] *):hover:not(:has(> button[aria-expanded="true"])) {
+  :root:not([data-reduced-motion="true"]) .group\/activity-header:hover:not(:has(> button[aria-expanded="true"])) {
     translate: 0 -1px;
   }
 }
 
 /* Terracotta leading icon & chevron */
-[class*="group/activity-header"] [class*="icon-"] svg,
-[class*="group/activity-header"] [class*="chevronSlot-"],
-[class*="group/activity-header"] [class*="chevronSlot-"] svg {
+.group\/activity-header .icon-cTqExe svg,
+.group\/activity-header .chevronSlot-OoBjmj,
+.group\/activity-header .chevronSlot-OoBjmj svg {
   color: var(--cp-accent);
   opacity: 1;
 }
 
 /* Make the chevron crisp, un-crushable & un-clipped during rotation */
-[class*="group/activity-header"] [class*="chevronSlot-"] {
+.group\/activity-header .chevronSlot-OoBjmj {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -972,7 +979,7 @@ kbd {
   overflow: visible;
 }
 
-[class*="group/activity-header"] [class*="chevronSlot-"] svg {
+.group\/activity-header .chevronSlot-OoBjmj svg {
   width: 13px;
   height: 13px;
   flex: 0 0 auto;
@@ -983,7 +990,7 @@ kbd {
  * collapsed image galleries with a hidden mounted disclosure node return to a
  * standing paper slip). z-index + 0 margin keep the divider line visible on
  * every animation frame instead of being covered by the rising panel. */
-[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) {
+.group\/activity-header:has(> button[aria-expanded="true"]) {
   position: relative;
   z-index: 1;
   color: var(--cp-ink);
@@ -996,8 +1003,7 @@ kbd {
 }
 
 /* Attached lower ledger panel directly following an expanded top-level header */
-[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) + div,
-[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="true"]) + [class*="disclosure-"] {
+.group\/activity-header:has(> button[aria-expanded="true"]) + div {
   margin: 0 0 4px 0 !important;
   padding: 0 !important;
   color: var(--cp-ink-2);
@@ -1011,31 +1017,31 @@ kbd {
 }
 
 /* Keep collapsed mounted disclosure nodes completely invisible (no 2px seam) */
-[class*="group/activity-header"]:not([class*="steps-"] *):has(> button[aria-expanded="false"]) + [class*="disclosure-"] {
+.group\/activity-header:has(> button[aria-expanded="false"]) + .disclosure-fA_nMK {
   border: 0 !important;
   margin: 0 !important;
   box-shadow: none !important;
 }
 
 /* Strip Codex's native indent, gaps & vertical guide line inside attached panels */
-[class*="group/activity-header"]:not([class*="steps-"] *) + div [class*="steps-"] {
+.group\/activity-header + div .steps-SF26rj {
   padding: 0 !important;
   margin: 0 !important;
   gap: 0 !important;
 }
 
-[class*="group/activity-header"]:not([class*="steps-"] *) + div [class*="steps-"]::before {
+.group\/activity-header + div .steps-SF26rj::before {
   display: none !important;
   content: none !important;
 }
 
 /* Keep comfortable padding inside image-gallery panels while preserving thumbnails */
-[class*="group/activity-header"]:not([class*="steps-"] *) + div:has([class*="gallery-"]) [class*="steps-"] {
+.group\/activity-header + .disclosure-fA_nMK .steps-SF26rj {
   padding: 12px var(--cp-tool-pad-x) !important;
 }
 
-/* Inner ledger rows inside expanded command groups */
-[class*="group/activity-header"]:not([class*="steps-"] *) + div [class*="steps-"] > div {
+/* Inner ledger rows inside expanded command groups (overrides top-level slip) */
+.group\/activity-header + div .steps-SF26rj > div {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -1044,14 +1050,9 @@ kbd {
   box-shadow: none !important;
 }
 
-[class*="steps-"] [class*="group/activity-header"] {
+.steps-SF26rj .group\/activity-header {
   position: relative;
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  align-self: stretch;
-  align-items: center;
-  min-height: 0;
+  z-index: 0;
   margin: 0;
   padding: 0.46em var(--cp-tool-pad-x) 0.44em var(--cp-tool-indent);
   color: var(--cp-ink-2);
@@ -1060,22 +1061,21 @@ kbd {
   border-block-start: 1px solid var(--cp-tool-divider);
   border-radius: 0;
   box-shadow: none;
-  box-sizing: border-box;
-  --agent-activity-summary-color: var(--cp-ink-2);
-  transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+  translate: none !important;
+  transition: background-color 140ms ease-out, box-shadow 140ms ease-out;
 }
 
 /* First child row's hairline sits cleanly beneath the cap's bottom rule */
-[class*="group/activity-header"]:not([class*="steps-"] *) + div [class*="steps-"] > div:first-child [class*="group/activity-header"] {
+.steps-SF26rj > div:first-child .group\/activity-header {
   border-block-start-color: transparent;
 }
 
 /* Replace nested command icon with Claude Code's hollow-to-solid terracotta dot */
-[class*="steps-"] [class*="group/activity-header"] [class*="icon-"] {
+.steps-SF26rj .group\/activity-header .icon-cTqExe {
   display: none;
 }
 
-[class*="steps-"] [class*="group/activity-header"]::before {
+.steps-SF26rj .group\/activity-header::before {
   content: "";
   position: absolute;
   left: var(--cp-tool-pad-x);
@@ -1092,46 +1092,52 @@ kbd {
   transition: border-color 140ms ease-out, background-color 140ms ease-out;
 }
 
-[class*="steps-"] [class*="group/activity-header"]:hover {
+.steps-SF26rj .group\/activity-header:hover {
   color: var(--cp-ink);
   background-color: var(--cp-tool-inner-hover-bg);
   --agent-activity-summary-color: var(--cp-ink);
 }
 
-[class*="steps-"] [class*="group/activity-header"]:hover::before {
+.steps-SF26rj .group\/activity-header:hover::before {
   border-color: var(--cp-accent);
 }
 
 /* Expanded nested command row: solid terracotta dot + 2px left rail */
-[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) {
+.steps-SF26rj .group\/activity-header:has(> button[aria-expanded="true"]) {
   color: var(--cp-ink);
   background-color: var(--cp-tool-inner-open-bg);
+  border: 0;
+  border-block-start: 1px solid var(--cp-tool-divider);
+  border-radius: 0;
   box-shadow: inset 2px 0 0 var(--cp-accent);
   --agent-activity-summary-color: var(--cp-ink);
 }
 
-[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"])::before {
+.steps-SF26rj .group\/activity-header:has(> button[aria-expanded="true"])::before {
   border-color: var(--cp-accent);
   background-color: var(--cp-accent);
 }
 
-[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) + div {
+.steps-SF26rj .group\/activity-header:has(> button[aria-expanded="true"]) + div {
+  margin: 0 !important;
   padding: 0.45em var(--cp-tool-pad-x) 0.6em var(--cp-tool-indent) !important;
   color: var(--cp-ink-2);
   background-color: var(--cp-tool-inner-open-bg);
+  border: 0;
   border-block-start: 1px solid var(--cp-tool-divider);
+  border-radius: 0;
   box-shadow: inset 2px 0 0 var(--cp-accent-line);
 }
 
 /* Flatten Codex's inner Shell card inside an expanded tool slip so there is
  * never a double border, clipped right edge, or asymmetric left indent. */
-[class*="group/activity-header"] + div [data-testid="exec-shell-body"] {
+[data-testid="exec-shell-body"] {
   padding: 0 !important;
   margin: 0 !important;
   gap: 0 !important;
 }
 
-[class*="group/activity-header"] + div [data-testid="exec-shell-body"] > div {
+[data-testid="exec-shell-body"] > div {
   border: 0 !important;
   border-radius: 0 !important;
   background-color: var(--cp-tool-step-bg) !important;
@@ -1140,55 +1146,48 @@ kbd {
   padding: 6px 6px 4px !important;
 }
 
-/* Remove leftover padding on nested wrapper divs inside single-command slips */
-[class*="group/activity-header"]:not([class*="steps-"] *) + div:has([data-testid="exec-shell-body"]):not(:has([class*="steps-"])) > div,
-[class*="group/activity-header"]:not([class*="steps-"] *) + div:has([data-testid="exec-shell-body"]):not(:has([class*="steps-"])) [class*="overflow-hidden"] {
-  padding-inline: 0 !important;
-}
-
 /* Keep nested 2nd-level Shell output flush & calm inside the left terracotta rail */
-[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) + div:has([data-testid="exec-shell-body"]) {
+.steps-SF26rj .group\/activity-header:has(> button[aria-expanded="true"]) + div:has([data-testid="exec-shell-body"]) {
   padding: 0 !important;
 }
 
-[class*="steps-"] [class*="group/activity-header"]:has(> button[aria-expanded="true"]) + div [data-testid="exec-shell-body"] > div {
+.steps-SF26rj [data-testid="exec-shell-body"] > div {
   background-color: transparent !important;
   padding: 6px var(--cp-tool-pad-x) 6px var(--cp-tool-indent) !important;
 }
 
 /* Keep the chevron visible immediately on nested rows like Claude Code */
-[class*="steps-"] [class*="group/activity-header"] [class*="chevronSlot-"] {
+.steps-SF26rj .group\/activity-header .chevronSlot-OoBjmj {
   opacity: 0.9;
   flex: 0 0 auto;
 }
 
-[class*="steps-"] [class*="group/activity-header"] [class*="chevronSlot-"] [class*="CompactSource-"] svg {
+.steps-SF26rj .group\/activity-header .chevronSlot-OoBjmj .CompactSource-d7ZD01 svg {
   display: block !important;
   opacity: 1 !important;
 }
 
 /* On nested rows, ensure the summary span doesn't swallow the chevron */
-[class*="steps-"] [class*="group/activity-header"] > span:not([class*="chevronSlot-"]) {
+.steps-SF26rj .group\/activity-header > span:not(.chevronSlot-OoBjmj) {
   flex: 0 1 auto;
   min-width: 0;
 }
 
 /* Slightly calm the inner command text & strip redundant focus rings */
-[class*="group/activity-header"] button[aria-expanded]:focus-visible {
+.group\/activity-header button[aria-expanded]:focus-visible {
   outline: none;
   box-shadow: none;
 }
 
-/* Ensure single-command / gallery outer wrappers don't clip the hover lift or shadow */
-[class*="activityRow-"] > *,
-[data-local-conversation-item-target-ids] > div:has([class*="group/activity-header"]),
-div:has(> [class*="group/activity-header"]:not([class*="steps-"] *)) {
+/* Prevent image-gallery outer wrapper (overflow-clip) from slicing the hover lift
+ * WITHOUT using a global div:has(...) selector. */
+[data-unmeasured-media="true"] {
   overflow: visible !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class*="group/activity-header"],
-  [class*="steps-"] [class*="group/activity-header"]::before {
+  .group\/activity-header,
+  .steps-SF26rj .group\/activity-header::before {
     transition: none !important;
   }
 }
