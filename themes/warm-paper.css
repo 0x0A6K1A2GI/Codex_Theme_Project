@@ -801,18 +801,88 @@ kbd {
   background-color: var(--cp-table-hover);
 }
 
-/* Turn disclosure chip (e.g. "用时 3分钟 36秒") */
+/* Turn disclosure — Ruled Folio Note (replaces the clunky pill with a quiet
+ * hairline divider anchored by a tiny terracotta diamond mark) */
 [data-turn-disclosure-button] {
-  color: var(--cp-ink-2);
-  background-color: var(--cp-tool-surface);
-  border: 1px solid var(--cp-tool-border);
-  border-radius: 8px;
-  box-shadow: var(--cp-tool-shadow);
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  align-items: center;
+  gap: 7px;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  color: var(--cp-ink-3);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: color var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+[data-turn-disclosure-button]::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in oklab, var(--cp-accent) 72%, transparent);
+  background-color: transparent;
+  transform: rotate(45deg);
+  margin-inline: 2px 1px;
+  transition: background-color var(--cp-dur-micro) var(--cp-ease-out), border-color var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+[data-turn-disclosure-button]::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, var(--cp-accent-line) 0%, var(--cp-border) 38%, transparent 100%);
+  opacity: 0.72;
+  transition: opacity var(--cp-dur-micro) var(--cp-ease-out), background var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+[data-turn-disclosure-button] svg {
+  flex: 0 0 auto;
+  color: var(--cp-accent);
+  opacity: 0.85;
+  transition: opacity var(--cp-dur-micro) var(--cp-ease-out);
 }
 
 [data-turn-disclosure-button]:hover {
   color: var(--cp-ink);
-  border-color: var(--cp-tool-border-strong);
+  background: transparent !important;
+}
+
+[data-turn-disclosure-button]:hover::before {
+  border-color: var(--cp-accent);
+}
+
+[data-turn-disclosure-button]:hover::after,
+[data-turn-disclosure-button][aria-expanded="true"]::after {
+  opacity: 1;
+}
+
+[data-turn-disclosure-button]:hover svg,
+[data-turn-disclosure-button][aria-expanded="true"] svg {
+  opacity: 1;
+}
+
+[data-turn-disclosure-button][aria-expanded="true"] {
+  color: var(--cp-ink-2);
+}
+
+[data-turn-disclosure-button][aria-expanded="true"]::before {
+  background-color: var(--cp-accent);
+  border-color: var(--cp-accent);
+}
+
+[data-turn-disclosure-button]:focus-visible {
+  outline: none;
+}
+
+[data-turn-disclosure-button]:focus-visible::before {
+  box-shadow: 0 0 0 2px var(--cp-focus-halo);
 }
 
 /* --------------------------------------------------------------------------
