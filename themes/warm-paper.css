@@ -1093,30 +1093,61 @@ mark {
   padding-inline: 0.1em;
 }
 
-/* Code blocks: unified warm-paper stitched slip matching tool cards & tables
- * (replaces Codex's stark cold-gray 48px header and duplicate native border). */
+/* Code blocks: crisp luminous ivory specimen card with borderless quiet header,
+ * fading hairline rule & warm fountain-pen syntax inks (completely distinct from
+ * the capped tool-slip cards — no muddy beige-on-beige split). */
 :is([data-code-block], [class*="MarkdownRoot"] pre, .prose pre) {
-  background-color: var(--cp-code-bg) !important;
+  background-color: var(--cp-card) !important;
   border: 0 !important;
   border-radius: 10px !important;
-  box-shadow: inset 0 0 0 1px var(--cp-code-border), var(--cp-shadow-s) !important;
+  box-shadow: inset 0 0 0 1px var(--cp-border), var(--cp-shadow-s) !important;
 }
 
 [data-code-block] > [data-markdown-copy="exclude"] {
-  background-color: var(--cp-tool-cap-bg) !important;
-  border-bottom: 1px solid var(--cp-tool-divider) !important;
-  min-height: 34px !important;
-  padding: 4px 8px 4px 14px !important;
-  color: var(--cp-ink-2) !important;
+  position: relative;
+  top: 0 !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  min-height: 32px !important;
+  padding: 5px 10px 4px 16px !important;
+  color: var(--cp-ink-3) !important;
+}
+
+[data-code-block] > [data-markdown-copy="exclude"]::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--cp-accent-line) 0%, var(--cp-border) 28%, var(--cp-border) 100%);
+  opacity: 0.78;
 }
 
 [data-code-block] > [data-markdown-copy="exclude"] > svg {
+  width: 13px !important;
+  height: 13px !important;
   color: var(--cp-accent) !important;
-  opacity: 0.9;
+  opacity: 0.78;
+}
+
+[data-code-block] [data-code-block-controls] {
+  opacity: 0.42;
+  transition: opacity var(--cp-dur-micro) var(--cp-ease-out);
+}
+
+[data-code-block]:hover [data-code-block-controls],
+[data-code-block]:focus-within [data-code-block-controls] {
+  opacity: 1;
 }
 
 [data-code-block] [data-code-block-controls] button {
-  color: var(--cp-ink-3) !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  color: var(--cp-ink-2) !important;
   border-radius: 6px !important;
 }
 
@@ -1126,7 +1157,7 @@ mark {
 }
 
 [data-code-block] [data-code-block-source="true"] {
-  padding: 10px 14px 12px 14px !important;
+  padding: 11px 16px 13px 16px !important;
   background-color: transparent !important;
 }
 
@@ -1137,6 +1168,36 @@ mark {
   color: var(--cp-ink);
   box-shadow: none !important;
   padding-inline: 0;
+}
+
+/* Harmonized warm fountain-pen syntax palette for hljs tokens inside code blocks
+ * (replaces Codex's jarring cold purple with theme-native light/dark inks). */
+[data-code-block] :is(.hljs-comment, .hljs-quote) {
+  color: var(--cp-ink-3) !important;
+}
+
+[data-code-block] :is(.hljs-keyword, .hljs-selector-tag, .hljs-meta) {
+  color: var(--cp-accent-ink) !important;
+}
+
+[data-code-block] :is(.hljs-title, .hljs-function, .hljs-section, .hljs-name) {
+  color: var(--cp-code-ink) !important;
+}
+
+[data-code-block] :is(.hljs-string, .hljs-attr, .hljs-addition) {
+  color: var(--cp-success) !important;
+}
+
+[data-code-block] :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-params) {
+  color: var(--cp-warning) !important;
+}
+
+[data-code-block] :is(.hljs-built_in, .hljs-type, .hljs-class) {
+  color: var(--cp-ink-2) !important;
+}
+
+[data-code-block] .hljs-deletion {
+  color: var(--cp-danger) !important;
 }
 
 /* Keyboard keycaps: tiny raised paper keys */
